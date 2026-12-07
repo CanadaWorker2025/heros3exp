@@ -35,7 +35,6 @@
 				"core:bonus.NON_LIVING": "absolute",
 				"core:bonus.SIEGE_WEAPON": "absolute",
 				"bonus.MECHANICAL" : "absolute",
-				"core:bonus.HP_REGENERATION": "absolute",
 				"core:bonus.UNDEAD": "absolute"
 			}
 	},	
@@ -65,6 +64,7 @@
 					"healNow":
 					{
 						"type":"core:heal",
+						"optional": true,
 						"healLevel":"resurrect",
 						"healPower":"permanent"
 					}
@@ -76,65 +76,85 @@
 			},
 			"none":
 			{
-				"description": "{活力重生}\n\n使一个生物获得自我复原能力。\n\n每回合回复25点生命值。\n",
+				"description": "{活力重生}\n\n立即为一支己方部队恢复生命，基础恢复量为力量×10+10，并可永久复活阵亡生物。随后在法术持续期间，每轮首次轮到该队行动前，为最上面一个受伤生物恢复最多25点生命；再生不复活。\n",
 	 
 				"cost": 15,
-				"effects":
+				"battleEffects":
 				{
-					"redeem2" :{
-						"type" : "HP_REGENERATION",
-						"val" : 25,
-						"valueType" : "BASE_NUMBER",
-						"duration": "N_TURNS"
+					"regeneration": {
+						"type": "core:timed",
+						"bonus": {
+							"redeem2": {
+								"type": "HP_REGENERATION",
+								"val": 25,
+								"valueType": "BASE_NUMBER",
+								"duration": "N_TURNS"
+							}
+						}
 					}
 				}
 			},
 			"basic":
 			{
-				"description": "{初级活力重生}\n\n使一个生物获得自我复原能力。\n\n每回合回复25点生命值。\n",
+				"description": "{初级活力重生}\n\n立即为一支己方部队恢复生命，基础恢复量为力量×10+10，并可永久复活阵亡生物。随后在法术持续期间，每轮首次轮到该队行动前，为最上面一个受伤生物恢复最多25点生命；再生不复活。\n",
 	 
 				"cost": 15,
 	 
-				"effects":
+				"battleEffects":
 				{
-					"redeem2" :{
-						"type" : "HP_REGENERATION",
-						"val" : 25,
-						"valueType" : "BASE_NUMBER",
-						"duration": "N_TURNS"
+					"regeneration": {
+						"type": "core:timed",
+						"bonus": {
+							"redeem2": {
+								"type": "HP_REGENERATION",
+								"val": 25,
+								"valueType": "BASE_NUMBER",
+								"duration": "N_TURNS"
+							}
+						}
 					}
 				}
 			},
 			"advanced":
 			{
-				"description": "{中级活力重生}\n\n使一个生物获得自我复原能力。\n\n每回合回复50点生命值。\n",
+				"description": "{中级活力重生}\n\n立即为一支己方部队恢复生命，基础恢复量为力量×10+10，并可永久复活阵亡生物。随后在法术持续期间，每轮首次轮到该队行动前，为最上面一个受伤生物恢复最多50点生命；再生不复活。\n",
 	 
 				"cost": 12,
 	 
-				"effects":
+				"battleEffects":
 				{
-					"redeem2" :{
-						"type" : "HP_REGENERATION",
-						"val" : 50,
-						"valueType" : "BASE_NUMBER",
-						"duration": "N_TURNS"
+					"regeneration": {
+						"type": "core:timed",
+						"bonus": {
+							"redeem2": {
+								"type": "HP_REGENERATION",
+								"val": 50,
+								"valueType": "BASE_NUMBER",
+								"duration": "N_TURNS"
+							}
+						}
 					}
 				}
 			},
 			"expert":
 			{
-				"description": "{高级活力重生}\n\n使所有己方生物获得自我复原能力。\n\n每回合回复75点生命值。\n",
+				"description": "{高级活力重生}\n\n立即为所有符合条件的己方部队恢复生命，每队基础恢复量为力量×10+10，并可永久复活阵亡生物。随后在法术持续期间，每轮首次轮到各队行动前，为最上面一个受伤生物恢复最多75点生命；再生不复活。\n",
 	 
 				"cost": 12,
 				"range": "X",
 	 
-				"effects":
+				"battleEffects":
 				{
-					"redeem2" :{
-						"type" : "HP_REGENERATION",
-						"val" : 75,
-						"valueType" : "BASE_NUMBER",
-						"duration": "N_TURNS"
+					"regeneration": {
+						"type": "core:timed",
+						"bonus": {
+							"redeem2": {
+								"type": "HP_REGENERATION",
+								"val": 75,
+								"valueType": "BASE_NUMBER",
+								"duration": "N_TURNS"
+							}
+						}
 					}
 				}
 			}

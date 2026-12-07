@@ -7826,34 +7826,32 @@
 
 **改动概况**
 
-- 尝试给活力重生加入施放当下的永久复活治疗。
-- 当前配置混用了新旧效果格式，启动日志已报错；不能认定“即时复活”和原有每回合再生同时生效。
-- 本条属于已写入但存在问题的改动，需要修复后再做游戏内验证。
+- 保留施放当下的永久复活治疗，基础恢复量为力量×10+10；专家作用于所有符合条件的己方部队。
+- 2026-12-06将持续再生迁移到新版 `core:timed`，与 `core:heal` 统一使用 `battleEffects`，消除旧格式被忽略的问题。
+- 持续期间，每队每轮首次轮到行动前恢复最多25／25／50／75点生命；只治疗最上面一个受伤生物，不逐回合复活，不恢复整队阵亡数量。
 
-**最终效果与范围**：当前配置加入施法当下的core:heal永久复活治疗，但与旧式effects中的HP_REGENERATION混用；启动日志已报混用错误，当前引擎选择battleEffects机制，不会同时按旧格式挂上持续再生。表中25／25／50／75是仍留在文件里的旧式配置值，不代表当前已经生效的每回合恢复。需要统一效果格式后重新验证；本次只更正文档，不修改游戏配置。
+**最终效果与范围**：各级继承 `levels.base.battleEffects.healNow`（`core:heal`、`healLevel=resurrect`、`healPower=permanent`），各熟练度另配 `battleEffects.regeneration`（`core:timed`），通过 `bonus.redeem2` 挂上固定数值的 `HP_REGENERATION`，持续时间使用原生法术时长。力量影响即时治疗基础量，不改变每轮固定再生量。即时治疗设为 `optional=true`，避免满血目标因没有即时治疗空间而无法获得再生。没有改成每回合自动重复施放复活术。
 
-| 熟练度 | 消耗 | power | 范围 | 效果 | 当前描述 |
+| 熟练度 | 消耗 | 等级power | 范围 | 即时基础治疗 | 每轮再生上限 |
 |---|---|---|---|---|---|
-| 普通 | 15 | 10 | `0` | {"effects":{"redeem2":{"type":"HP_REGENERATION","val":25,"valueType":"BASE_NUMBER","duration":"N_TURNS"}},"battleEffects":{"healNow":{"type":"core:heal","healLevel":"resurrect","healPower":"permanent"}}} | {活力重生}<br><br>使一个生物获得自我复原能力。<br><br>每回合回复25点生命值。<br> |
-| 初级 | 15 | 10 | `0` | {"effects":{"redeem2":{"type":"HP_REGENERATION","val":25,"valueType":"BASE_NUMBER","duration":"N_TURNS"}},"battleEffects":{"healNow":{"type":"core:heal","healLevel":"resurrect","healPower":"permanent"}}} | {初级活力重生}<br><br>使一个生物获得自我复原能力。<br><br>每回合回复25点生命值。<br> |
-| 中级 | 12 | 10 | `0` | {"effects":{"redeem2":{"type":"HP_REGENERATION","val":50,"valueType":"BASE_NUMBER","duration":"N_TURNS"}},"battleEffects":{"healNow":{"type":"core:heal","healLevel":"resurrect","healPower":"permanent"}}} | {中级活力重生}<br><br>使一个生物获得自我复原能力。<br><br>每回合回复50点生命值。<br> |
-| 专家 | 12 | 10 | `X` | {"effects":{"redeem2":{"type":"HP_REGENERATION","val":75,"valueType":"BASE_NUMBER","duration":"N_TURNS"}},"battleEffects":{"healNow":{"type":"core:heal","healLevel":"resurrect","healPower":"permanent"}}} | {高级活力重生}<br><br>使所有己方生物获得自我复原能力。<br><br>每回合回复75点生命值。<br> |
+| 普通 | 15 | 10 | `0` | 力量×10+10，可永久复活 | 25 |
+| 初级 | 15 | 10 | `0` | 力量×10+10，可永久复活 | 25 |
+| 中级 | 12 | 10 | `0` | 力量×10+10，可永久复活 | 50 |
+| 专家 | 12 | 10 | `X` | 每队力量×10+10，可永久复活 | 每队75 |
 
-**目标条件**：`{"allOf":{},"anyOf":{},"noneOf":{"core:bonus.NON_LIVING":"absolute","core:bonus.SIEGE_WEAPON":"absolute","bonus.MECHANICAL":"absolute","core:bonus.HP_REGENERATION":"absolute","core:bonus.UNDEAD":"absolute"}}`。
+**目标条件**：保留原有非生命、战争机器、机械、亡灵和已带 `HP_REGENERATION` 的目标排除规则；不放开亡灵，不改变原有费用、范围或水系归属。最上面一个生物满血时不会触发回血，哪怕整队仍有阵亡；例如单只最大生命10，受伤至3时，再生最多只补7。
 
-**描述检查**：不一致：说明仍承诺25／50／75点持续再生，实际存在新旧效果格式混用，不能把该说明当作当前可用效果；即时治疗也未写入说明。
+**描述检查与验证**：四级说明已写明即时永久复活及后续再生的触发时机、上限和不复活限制。用户反馈旧版仅首次复活生效；本次完成配置格式、基础继承、熟练度数值和文档快照静态检查，尚未进行游戏内验收。无需编译；完全退出重启后在新战斗中重新施法验证，不用已经挂上的旧法术效果作依据。
 
-**文件与覆盖顺序**：
-
-- [Hero3Expasion1.83/Mods/NewOldSpells+/Content/config/NewOldSpells/Regeneration.json](<Hero3Expasion1.83/Mods/NewOldSpells+/Content/config/NewOldSpells/Regeneration.json>)
+**维护文件**：[Hero3Expasion1.83/Mods/NewOldSpells+/Content/config/NewOldSpells/Regeneration.json](<Hero3Expasion1.83/Mods/NewOldSpells+/Content/config/NewOldSpells/Regeneration.json>)。
 
 <details>
 <summary>法术改动历史</summary>
 
-- 2026-07-15 `562fb433`：`levels.base.battleEffects.healNow.healLevel`：`null` → `"resurrect"`；`levels.base.battleEffects.healNow.healPower`：`null` → `"permanent"`；`levels.base.battleEffects.healNow.type`：`null` → `"core:heal"`。
+- 2026-07-15 `562fb433`：加入 `core:heal` 即时永久复活，但仍保留旧式 `effects.HP_REGENERATION`，导致新版机制忽略持续再生。
+- 2026-12-06（当前工作区）：移除四级旧式 `effects`，改为 `battleEffects.regeneration.bonus`；即时治疗改为可选子效果，补齐法术说明。
 
 </details>
-
 
 <details>
 <summary>当前完整法术定义</summary>
@@ -7916,6 +7914,7 @@
    "battleEffects": {
     "healNow": {
      "type": "core:heal",
+     "optional": true,
      "healLevel": "resurrect",
      "healPower": "permanent"
     }
@@ -7925,51 +7924,71 @@
    }
   },
   "none": {
-   "description": "{活力重生}\n\n使一个生物获得自我复原能力。\n\n每回合回复25点生命值。\n",
+   "description": "{活力重生}\n\n立即为一支己方部队恢复生命，基础恢复量为力量×10+10，并可永久复活阵亡生物。随后在法术持续期间，每轮首次轮到该队行动前，为最上面一个受伤生物恢复最多25点生命；再生不复活。\n",
    "cost": 15,
-   "effects": {
-    "redeem2": {
-     "type": "HP_REGENERATION",
-     "val": 25,
-     "valueType": "BASE_NUMBER",
-     "duration": "N_TURNS"
+   "battleEffects": {
+    "regeneration": {
+     "type": "core:timed",
+     "bonus": {
+      "redeem2": {
+       "type": "HP_REGENERATION",
+       "val": 25,
+       "valueType": "BASE_NUMBER",
+       "duration": "N_TURNS"
+      }
+     }
     }
    }
   },
   "basic": {
-   "description": "{初级活力重生}\n\n使一个生物获得自我复原能力。\n\n每回合回复25点生命值。\n",
+   "description": "{初级活力重生}\n\n立即为一支己方部队恢复生命，基础恢复量为力量×10+10，并可永久复活阵亡生物。随后在法术持续期间，每轮首次轮到该队行动前，为最上面一个受伤生物恢复最多25点生命；再生不复活。\n",
    "cost": 15,
-   "effects": {
-    "redeem2": {
-     "type": "HP_REGENERATION",
-     "val": 25,
-     "valueType": "BASE_NUMBER",
-     "duration": "N_TURNS"
+   "battleEffects": {
+    "regeneration": {
+     "type": "core:timed",
+     "bonus": {
+      "redeem2": {
+       "type": "HP_REGENERATION",
+       "val": 25,
+       "valueType": "BASE_NUMBER",
+       "duration": "N_TURNS"
+      }
+     }
     }
    }
   },
   "advanced": {
-   "description": "{中级活力重生}\n\n使一个生物获得自我复原能力。\n\n每回合回复50点生命值。\n",
+   "description": "{中级活力重生}\n\n立即为一支己方部队恢复生命，基础恢复量为力量×10+10，并可永久复活阵亡生物。随后在法术持续期间，每轮首次轮到该队行动前，为最上面一个受伤生物恢复最多50点生命；再生不复活。\n",
    "cost": 12,
-   "effects": {
-    "redeem2": {
-     "type": "HP_REGENERATION",
-     "val": 50,
-     "valueType": "BASE_NUMBER",
-     "duration": "N_TURNS"
+   "battleEffects": {
+    "regeneration": {
+     "type": "core:timed",
+     "bonus": {
+      "redeem2": {
+       "type": "HP_REGENERATION",
+       "val": 50,
+       "valueType": "BASE_NUMBER",
+       "duration": "N_TURNS"
+      }
+     }
     }
    }
   },
   "expert": {
-   "description": "{高级活力重生}\n\n使所有己方生物获得自我复原能力。\n\n每回合回复75点生命值。\n",
+   "description": "{高级活力重生}\n\n立即为所有符合条件的己方部队恢复生命，每队基础恢复量为力量×10+10，并可永久复活阵亡生物。随后在法术持续期间，每轮首次轮到各队行动前，为最上面一个受伤生物恢复最多75点生命；再生不复活。\n",
    "cost": 12,
    "range": "X",
-   "effects": {
-    "redeem2": {
-     "type": "HP_REGENERATION",
-     "val": 75,
-     "valueType": "BASE_NUMBER",
-     "duration": "N_TURNS"
+   "battleEffects": {
+    "regeneration": {
+     "type": "core:timed",
+     "bonus": {
+      "redeem2": {
+       "type": "HP_REGENERATION",
+       "val": 75,
+       "valueType": "BASE_NUMBER",
+       "duration": "N_TURNS"
+      }
+     }
     }
    }
   }
@@ -9532,6 +9551,20 @@
 
 
 ## 建筑与战役
+
+### 黑暗天幕（2026-12-06）
+
+**改动概况**
+
+- 取消遮蔽敌方地图，改为与塔楼瞭望塔相同的城镇视野加成：额外增加15格。
+- 来访英雄永久获得力量+1；每位英雄在每座城的该建筑只能领取一次，重复进城不能刷属性，不同城镇可分别领取。
+- 保留黑暗天幕的名称、外观、费用和原有堡垒前置条件；建筑说明及领取提示同步更新。
+
+**完整状态与范围**：修改墓园 `core:necropolis.town.buildings.special1`，原 `DARKNESS=20` 替换为 `SIGHT_RADIUS=15`。视野作用于城镇，不是给英雄额外视野；城镇基础视野为5时合计20格。新增 `configuration.visitMode=hero`、`rewards[0].primary.spellpower=1`，按英雄及城镇建筑实例记录领取，不设置周期重置。
+
+**维护文件**：`Hero3Expasion1.83/config/factions/necropolis.json`，直接修改原建筑定义，不新增覆盖模组，不修改引擎源码，不需要编译。手机端需另行部署该根目录配置改动，单独同步Mods目录不会包含此更新。
+
+**验证状态**：已对照塔楼瞭望塔及地狱烈火之柱的原生配置、建筑奖励加载与访问记录逻辑，并完成JSON语法和关键参数静态检查；尚未进行游戏内验收。需完全退出后重启，以新地图验证视野、首次力量奖励及重复访问不再奖励；旧存档已经初始化的建筑奖励与加成不保证自动迁移。
 
 ### 禁林学者小屋
 
@@ -11274,7 +11307,7 @@ Actions `42463657558`已构建并部署；历史记录称64个EXE／DLL哈希及
 | 法术 `core:sorrow` | 未同步：继承描述与-2／-4／-8的新数值不一致。 |
 | 法术 `courtyard:quagmire` | 未同步：效果持续3／6／12回合，描述1／2／3回合。 |
 | 法术 `fairy:summonBoneHook` | 需复核：描述允许死灵，但仍排除NON_LIVING；对同时带此标记的死灵目标不可用。 |
-| 法术 `newoldspells+:regeneration` | 配置混用新旧效果格式，不能认定持续再生生效；说明仍承诺再生且漏写即时复活治疗。 |
+| 法术 `newoldspells+:regeneration` | 2026-12-06已统一为新版battleEffects，补齐即时复活与持续再生说明；仍需实机验证每轮首次行动前触发、只恢复最上面一个生物且不逐回合复活。 |
 | 法术 `preserve:choir` | 各熟练度已同步为士气+1、幸运+1、减耗5。 |
 
 ### 已关闭的历史风险

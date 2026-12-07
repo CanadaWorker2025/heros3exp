@@ -183,7 +183,20 @@
 				"resourceSilo":   { "produce": { "ore": 1, "wood": 1 } },
 				"blacksmith":     { "warMachine" : "firstAidTent" },
 
-				"special1":       { "requires" : [ "fort" ], "bonuses": [ { "type": "DARKNESS", "val": 20  } ] },
+				"special1":       {
+					"requires" : [ "fort" ],
+					"description" : "黑暗天幕使城镇视野范围增加15格。每位英雄首次访问每座城的黑暗天幕时，永久增加1点力量。",
+					"bonuses": [ { "type": "SIGHT_RADIUS", "val": 15 } ],
+					"configuration" : {
+						"visitMode" : "hero",
+						"rewards" : [
+							{
+								"message" : "你登上黑暗天幕，远眺四周，并从汇聚的魔力中获得启迪。力量永久增加1点。",
+								"primary" : { "spellpower" : 1 }
+							}
+						]
+					}
+				},
 				"horde1":         { "upgrades" : "dwellingLvl1", "requires" : [ "special3" ] },
 				"horde1Upgr":     { "upgrades" : "dwellingUpLvl1", "requires" : [ "horde1" ] },
 				"ship":           { },
