@@ -347,20 +347,20 @@
 		},
 		"basic" : {
 			"effects" : {
-				"main" : { "val" : 40 },
-				"val2" : { "val" : 2 }
+				"main" : { "val" : 100 },
+				"val2" : { "val" : 3 }
 			}
 		},
 		"advanced" : {
 			"effects" : {
-				"main" : { "val" : 50 },
-				"val2" : { "val" : 3 }
+				"main" : { "val" : 100 },
+				"val2" : { "val" : 4 }
 			}
 		},
 		"expert" : {
 			"effects" : {
-				"main" : { "val" : 60 },
-				"val2" : { "val" : 4 }
+				"main" : { "val" : 100 },
+				"val2" : { "val" : 5 }
 			}
 		}
 	},
