@@ -414,12 +414,13 @@
 **改动概况**
 
 - 凯瑟琳可将枪兵、戟兵、弓箭手、神射手和剑士升级为十字军，仍需支付升级费用。
+- 2026-12-26新增十字军产金：每日按凯瑟琳当前部队中的十字军总数，每个提供5金币；拆分队伍不增加倍率。
 - 保留剑士／十字军原有兵种特长；通用40%成长不重复算作她的独立增强。
 - 取消默认特殊英雄限制，但地图自身仍可禁用她。
 
 **改动性质**：配置／能力或可用性调整（含后续文字维护）。
 
-**最终效果与范围**：保留剑士／十字军通用兵种特长；新增枪兵、戟兵、弓箭手、神射手、剑士转十字军。特殊升级不是免费转化，仍走升级收费流程。通用特长默认成长40%，速度+1；12级配4级剑士时，裸攻10／防12的特长额外攻12／防15，再加英雄攻防。
+**最终效果与范围**：每日新增金币为凯瑟琳部队中十字军总数×5；仅统计精确兵种 `core:crusader`，不包含剑士、其他升级形态、其他英雄带兵和独立城防部队。无十字军时此项收入为0，100个为500金币。使用英雄原生每日收入结算，既有收入让利／handicap规则仍适用，不依赖英雄等级或理财术。保留剑士／十字军通用兵种特长；新增枪兵、戟兵、弓箭手、神射手、剑士转十字军。特殊升级不是免费转化，仍走升级收费流程。通用特长默认成长40%，速度+1；12级配4级剑士时，裸攻10／防12的特长额外攻12／防15，再加英雄攻防。
 
 - 通用兵种特长目标：`swordsman`；成长参数：`40`；未显式重写时按通用机制给予目标及升级形态速度+1。
 - 可用性：`special=false`（缺省按非特殊）；职业：`knight`。地图英雄白名单仍可能禁用。
@@ -433,14 +434,17 @@
 | `archer2crusader` | 特殊兵种升级 `SPECIAL_UPGRADE`；对象／属性：`"creature.archer"`；附加参数：`"creature.crusader"` |
 | `marksman2crusader` | 特殊兵种升级 `SPECIAL_UPGRADE`；对象／属性：`"creature.marksman"`；附加参数：`"creature.crusader"` |
 | `swordsman2crusader` | 特殊兵种升级 `SPECIAL_UPGRADE`；对象／属性：`"creature.swordsman"`；附加参数：`"creature.crusader"` |
+| `crusaderIncome` | 每日金币 `GENERATE_RESOURCE`，基础值5；`TIMES_ARMY_SIZE`按`core:crusader`数量计算，`stepSize=1`，所有分队合计 |
 
 **描述检查**：已读取最终覆盖后的描述；未发现本轮规则可确认的通用成长／文本缺失问题。复杂自定义特长仍需对照下方参数和实战，不等于完整验收。
 
 - 当前特长名：剑士。
-- 当前说明：剑士及十字军随英雄等级提升攻击力和防御力，速度+1。<br><br>可将枪兵、戟兵、弓箭手、神射手和剑士升级为十字军。
-- 当前tooltip：生物奖励：剑士
+- 当前说明：剑士及十字军随英雄等级提升攻击力和防御力，速度+1。<br><br>可将枪兵、戟兵、弓箭手、神射手和剑士升级为十字军。<br><br>每天按凯瑟琳当前部队中的十字军总数，每个提供5金币；分队不影响总收入，剑士及其他英雄带领的十字军不计入。
+- 当前tooltip：{剑士}<br>强化剑士和十字军，速度+1。可将指定兵种升级为十字军。麾下每个十字军每天提供5金币。
 
 **维护位置（2026-11-15）**：五项十字军升级及特长名称／说明已迁回config/heroes/special.json的catherine节点，原有剑士特长和special=false保留。对应英雄覆盖已删除，不需要新增模组依赖，能力和数值保持不变。这次仅调整配置来源，不重复计作新增能力。
+
+**新增产金维护与验证（2026-12-26）**：直接写入原英雄节点 `specialty.bonuses.crusaderIncome`，不新增覆盖模组，不改兵种本体。description及tooltip同步。已核对原生每日收入、指定兵种数量updater及JSON配置，并完成0／1／100／分队合计的计算规则检查；不需要编译，尚未实机验证。重启游戏后建议新地图测试，新日按结算时实际带兵数量发钱，旧存档英雄可能保留旧能力。
 
 **当前生效文件**：
 
@@ -448,6 +452,8 @@
 
 <details>
 <summary>该英雄的逐次改动详情（旧值 → 新值）</summary>
+
+- 2026-12-26（当前工作区）：新增 `crusaderIncome`，凯瑟琳麾下每个十字军每天提供5金币；原有五项升级及兵种特长不变。
 
 - 2026-11-08 `61910a66`：`specialty.bonuses.archer2crusader.addInfo`：`null` → `"creature.crusader"`；`specialty.bonuses.archer2crusader.subtype`：`null` → `"creature.archer"`；`specialty.bonuses.archer2crusader.type`：`null` → `"SPECIAL_UPGRADE"`；`specialty.bonuses.halberdier2crusader.addInfo`：`null` → `"creature.crusader"`；`specialty.bonuses.halberdier2crusader.subtype`：`null` → `"creature.halberdier"`；`specialty.bonuses.halberdier2crusader.type`：`null` → `"SPECIAL_UPGRADE"`；`specialty.bonuses.marksman2crusader.addInfo`：`null` → `"creature.crusader"`；`specialty.bonuses.marksman2crusader.subtype`：`null` → `"creature.marksman"`；`specialty.bonuses.marksman2crusader.type`：`null` → `"SPECIAL_UPGRADE"`；`specialty.bonuses.pikeman2crusader.addInfo`：`null` → `"creature.crusader"`；`specialty.bonuses.pikeman2crusader.subtype`：`null` → `"creature.pikeman"`；`specialty.bonuses.pikeman2crusader.type`：`null` → `"SPECIAL_UPGRADE"`；`specialty.bonuses.swordsman2crusader.addInfo`：`null` → `"creature.crusader"`；`specialty.bonuses.swordsman2crusader.subtype`：`null` → `"creature.swordsman"`；`specialty.bonuses.swordsman2crusader.type`：`null` → `"SPECIAL_UPGRADE"`；`specialty.creature`：`null` → `"swordsman"`；`texts.specialty.description`：`"每4级提高剑士及其升级形态20%的攻击力和防御力。速度+1。"` → `"剑士及十字军随英雄等级提升攻击力和防御力，速度+1。\n\n可将枪兵、戟兵、弓箭手、神射手和剑士升级为十字军。"`。
 - 2026-11-08 `61910a66`：`special`：`true` → `false`。
@@ -464,8 +470,8 @@
   "name": "凯瑟琳",
   "specialty": {
    "name": "剑士",
-   "tooltip": "生物奖励：剑士",
-   "description": "剑士及十字军随英雄等级提升攻击力和防御力，速度+1。\n\n可将枪兵、戟兵、弓箭手、神射手和剑士升级为十字军。"
+   "tooltip": "{剑士}\n强化剑士和十字军，速度+1。可将指定兵种升级为十字军。麾下每个十字军每天提供5金币。",
+   "description": "剑士及十字军随英雄等级提升攻击力和防御力，速度+1。\n\n可将枪兵、戟兵、弓箭手、神射手和剑士升级为十字军。\n\n每天按凯瑟琳当前部队中的十字军总数，每个提供5金币；分队不影响总收入，剑士及其他英雄带领的十字军不计入。"
   }
  },
  "index": 146,
@@ -509,6 +515,17 @@
     "type": "SPECIAL_UPGRADE",
     "subtype": "creature.swordsman",
     "addInfo": "creature.crusader"
+   },
+   "crusaderIncome": {
+    "type": "GENERATE_RESOURCE",
+    "subtype": "resource.gold",
+    "val": 5,
+    "valueType": "BASE_NUMBER",
+    "updater": {
+     "type": "TIMES_ARMY_SIZE",
+     "filteredCreature": "core:crusader",
+     "stepSize": 1
+    }
    }
   }
  }
@@ -522,10 +539,10 @@
 **改动概况**
 
 - 兵种特长由剑士改为骑士，强化骑士及其升级形态（包括冠军骑士），速度+1；不再强化剑士和十字军。
-- 可将僧侣和祭司升级为基础骑士，不是直接升级成冠军骑士；费用按游戏升级差价规则结算。
+- 可将僧侣、祭司、剑士和十字军升级为基础骑士，不是直接升级成冠军骑士；费用按游戏升级差价规则结算。剑士、十字军为本次补充的两个来源，原有僧侣和祭司保留。
 - 保留初级领导术、初级防御术；保留用户已经设置的 `special=false`，不重新限制为战役专用英雄。
 
-**改动后的完整能力状态**：职业仍为骑士 `knight`，男性，原始索引152。`specialty.creature=cavalier`，沿用全局通用兵种特长成长40%，按6级兵种计算成长，说明同步为“每6级提高40%攻击力和防御力，速度+1”；通用成长不是罗兰德额外增加的独立倍率。新增两项 `SPECIAL_UPGRADE`：`creature.monk` → `creature.cavalier`、`creature.zealot` → `creature.cavalier`，不包含其他模组新增的僧侣形态。骑士正常后续升级不受此配置修改。
+**改动后的完整能力状态**：职业仍为骑士 `knight`，男性，原始索引152。`specialty.creature=cavalier`，沿用全局通用兵种特长成长40%，按6级兵种计算成长，说明同步为“每6级提高40%攻击力和防御力，速度+1”；通用成长不是罗兰德额外增加的独立倍率。四项 `SPECIAL_UPGRADE` 来源为 `creature.monk`、`creature.zealot`、`creature.swordsman`、`creature.crusader`，均指向 `creature.cavalier`，不包含其他模组新增形态。骑士正常后续升级不受此配置修改。
 
 **改动范围与文件**：能力直接维护在 `Hero3Expasion1.83/config/heroes/special.json` 的 `roland`，不新增英雄覆盖模组、不增加依赖。既有特长名称、tooltip及说明在 `Hero3Expasion1.83/Mods/extra creatures specialty/content/config/heroes/castle.json` 同步，后加载的 `specialtyDescriptions.json` 中罗兰德说明也同步，避免旧剑士描述覆盖。未修改其他英雄、兵种本体或全局成长数值。
 
@@ -534,12 +551,14 @@
  "creature": "cavalier",
  "bonuses": {
   "monkToCavalier": { "type": "SPECIAL_UPGRADE", "subtype": "creature.monk", "addInfo": "creature.cavalier" },
-  "zealotToCavalier": { "type": "SPECIAL_UPGRADE", "subtype": "creature.zealot", "addInfo": "creature.cavalier" }
+  "zealotToCavalier": { "type": "SPECIAL_UPGRADE", "subtype": "creature.zealot", "addInfo": "creature.cavalier" },
+  "swordsmanToCavalier": { "type": "SPECIAL_UPGRADE", "subtype": "creature.swordsman", "addInfo": "creature.cavalier" },
+  "crusaderToCavalier": { "type": "SPECIAL_UPGRADE", "subtype": "creature.crusader", "addInfo": "creature.cavalier" }
  }
 }
 ```
 
-**验证状态**：本轮完成JSON语法、两个兵种ID、升级目标、文本覆盖一致性及其他英雄数据不变的静态检查；无需编译，尚未实机验证。重启游戏后建议新建地图测试，战役预设及旧存档可能保留初始化状态，不能保证已经加载的罗兰德立即更新。
+**验证状态**：本轮完成JSON语法、四个兵种ID、升级目标及文本覆盖一致性的静态检查；保留凯瑟琳十字军产金等已有更新。无需编译，尚未实机验证。重启游戏后建议新建地图测试，战役预设及旧存档可能保留初始化状态，不能保证已经加载的罗兰德立即更新。
 
 ### 珍尼（`core:gem`）
 

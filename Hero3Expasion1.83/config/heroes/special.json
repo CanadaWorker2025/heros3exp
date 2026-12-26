@@ -51,13 +51,25 @@
 				"halberdier2crusader" : { "type" : "SPECIAL_UPGRADE", "subtype" : "creature.halberdier", "addInfo" : "creature.crusader" },
 				"archer2crusader" : { "type" : "SPECIAL_UPGRADE", "subtype" : "creature.archer", "addInfo" : "creature.crusader" },
 				"marksman2crusader" : { "type" : "SPECIAL_UPGRADE", "subtype" : "creature.marksman", "addInfo" : "creature.crusader" },
-				"swordsman2crusader" : { "type" : "SPECIAL_UPGRADE", "subtype" : "creature.swordsman", "addInfo" : "creature.crusader" }
+				"swordsman2crusader" : { "type" : "SPECIAL_UPGRADE", "subtype" : "creature.swordsman", "addInfo" : "creature.crusader" },
+				"crusaderIncome" : {
+					"type" : "GENERATE_RESOURCE",
+					"subtype" : "resource.gold",
+					"val" : 5,
+					"valueType" : "BASE_NUMBER",
+					"updater" : {
+						"type" : "TIMES_ARMY_SIZE",
+						"filteredCreature" : "core:crusader",
+						"stepSize" : 1
+					}
+				}
 			}
 		},
 		"texts" : {
 			"specialty" : {
 				"name" : "剑士",
-				"description" : "剑士及十字军随英雄等级提升攻击力和防御力，速度+1。\n\n可将枪兵、戟兵、弓箭手、神射手和剑士升级为十字军。"
+				"tooltip" : "{剑士}\n强化剑士和十字军，速度+1。可将指定兵种升级为十字军。麾下每个十字军每天提供5金币。",
+				"description" : "剑士及十字军随英雄等级提升攻击力和防御力，速度+1。\n\n可将枪兵、戟兵、弓箭手、神射手和剑士升级为十字军。\n\n每天按凯瑟琳当前部队中的十字军总数，每个提供5金币；分队不影响总收入，剑士及其他英雄带领的十字军不计入。"
 			}
 		}
 	},
@@ -239,6 +251,16 @@
 				"zealotToCavalier" : {
 					"type" : "SPECIAL_UPGRADE",
 					"subtype" : "creature.zealot",
+					"addInfo" : "creature.cavalier"
+				},
+				"swordsmanToCavalier" : {
+					"type" : "SPECIAL_UPGRADE",
+					"subtype" : "creature.swordsman",
+					"addInfo" : "creature.cavalier"
+				},
+				"crusaderToCavalier" : {
+					"type" : "SPECIAL_UPGRADE",
+					"subtype" : "creature.crusader",
 					"addInfo" : "creature.cavalier"
 				}
 			}
