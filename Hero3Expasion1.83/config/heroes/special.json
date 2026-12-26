@@ -222,14 +222,26 @@
 		"index": 152,
 		"class" : "knight",
 		"female": false,
-		"special" : true,
+		"special" : false,
 		"skills":
 		[
 			{ "skill" : "leadership", "level": "basic" },
 			{ "skill" : "armorer", "level": "basic" }
 		],
 		"specialty" : {
-			"creature" : "swordsman"
+			"creature" : "cavalier",
+			"bonuses" : {
+				"monkToCavalier" : {
+					"type" : "SPECIAL_UPGRADE",
+					"subtype" : "creature.monk",
+					"addInfo" : "creature.cavalier"
+				},
+				"zealotToCavalier" : {
+					"type" : "SPECIAL_UPGRADE",
+					"subtype" : "creature.zealot",
+					"addInfo" : "creature.cavalier"
+				}
+			}
 		}
 	},
 	"mutareDrake":
