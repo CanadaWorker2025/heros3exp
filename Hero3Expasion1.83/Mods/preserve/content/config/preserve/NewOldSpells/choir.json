@@ -27,7 +27,7 @@
 		},
  
 		"flags" : {
-		"special": true,
+		"special": false,
 		"positive": true
 		},
  
@@ -86,7 +86,7 @@
 			},
 			"basic":
 			{
-				"description": "{初级吟唱}\r\n\r\n提升全员1点士气和运气，并使己方英雄施法消耗减少5点。",
+				"description": "{初级吟唱}\r\n\r\n提升全员2点士气和运气，并使己方英雄施法消耗减少6点。",
 	 
 				"cost": 0,
 	 
@@ -95,16 +95,16 @@
 						"type": "core:timed",
 						"cumulative": false,
 						"bonus": {
-							"morale": { "type": "MORALE", "val": 1, "duration": "PERMANENT" },
-							"luck": { "type": "LUCK", "val": 1, "duration": "PERMANENT" },
-							"reduceSpellCost": { "type": "CHANGES_SPELL_COST_FOR_ALLY", "val": 5, "duration": "PERMANENT" }
+							"morale": { "type": "MORALE", "val": 2, "duration": "PERMANENT" },
+							"luck": { "type": "LUCK", "val": 2, "duration": "PERMANENT" },
+							"reduceSpellCost": { "type": "CHANGES_SPELL_COST_FOR_ALLY", "val": 6, "duration": "PERMANENT" }
 						}
 					}
 				}
 			},
 			"advanced":
 			{
-				"description": "{中级吟唱}\r\n\r\n提升全员1点士气和运气，并使己方英雄施法消耗减少5点。",
+				"description": "{中级吟唱}\r\n\r\n提升全员3点士气和运气，并使己方英雄施法消耗减少7点。",
 	 
 				"cost": 0,
 	 
@@ -113,9 +113,9 @@
 						"type": "core:timed",
 						"cumulative": false,
 						"bonus": {
-							"morale": { "type": "MORALE", "val": 1, "duration": "PERMANENT" },
-							"luck": { "type": "LUCK", "val": 1, "duration": "PERMANENT" },
-							"reduceSpellCost": { "type": "CHANGES_SPELL_COST_FOR_ALLY", "val": 5, "duration": "PERMANENT" }
+							"morale": { "type": "MORALE", "val": 3, "duration": "PERMANENT" },
+							"luck": { "type": "LUCK", "val": 3, "duration": "PERMANENT" },
+							"reduceSpellCost": { "type": "CHANGES_SPELL_COST_FOR_ALLY", "val": 7, "duration": "PERMANENT" }
 						}
 					}
 				}
