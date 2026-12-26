@@ -122,7 +122,7 @@
 			},
 			"expert":
 			{
-				"description": "{高级吟唱}\r\n\r\n提升全员1点士气和运气，并使己方英雄施法消耗减少5点。",
+				"description": "{高级吟唱}\r\n\r\n提升全员4点士气和运气，并使己方英雄施法消耗减少8点。",
 	 
 				"cost": 0,
 	 
@@ -131,9 +131,9 @@
 						"type": "core:timed",
 						"cumulative": false,
 						"bonus": {
-							"morale": { "type": "MORALE", "val": 1, "duration": "PERMANENT" },
-							"luck": { "type": "LUCK", "val": 1, "duration": "PERMANENT" },
-							"reduceSpellCost": { "type": "CHANGES_SPELL_COST_FOR_ALLY", "val": 5, "duration": "PERMANENT" }
+							"morale": { "type": "MORALE", "val": 4, "duration": "PERMANENT" },
+							"luck": { "type": "LUCK", "val": 4, "duration": "PERMANENT" },
+							"reduceSpellCost": { "type": "CHANGES_SPELL_COST_FOR_ALLY", "val": 8, "duration": "PERMANENT" }
 						}
 					}
 				}
