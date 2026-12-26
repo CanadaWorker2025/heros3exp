@@ -2465,22 +2465,23 @@
 
 **改动概况**
 
+- 2026-12-25新增蜥蜴人、蜥蜴勇士升级为魔影猎手；不包含蜥蜴潜伏者，不增加模组依赖。
 - 指定射手的升级终点由幻影射手改为梦境的魔影猎手（`asylum:phantomhunter`）。
 - 移除“魔影猎手升级自身”的冗余选项，改为“幻影射手升级魔影猎手”；其他7个来源保留。
 - 原来只给幻影射手的生命+10和专属特技全部转给魔影猎手，并额外增加杀伤+10。
 - 原有全军杀伤+2保留，因此魔影猎手合计获得固定杀伤+12、生命+10。
 - 仅赛丽娃带领的魔影猎手，每队每场可驱役白骨弓箭手1次；其他英雄带同兵种、或赛丽娃带幻影射手，都不获得该能力。
 
-**本次配置更新**：2026-11-14，当前工作区未提交。无需编译；已完成配置与加载链静态检查，尚未游戏内验证。
+**本次配置更新**：2026-12-25新增蜥蜴人、蜥蜴勇士两种升级来源；此前2026-11-14的魔影猎手迁移及专属能力保留。无需编译，本轮静态检查通过，新增升级尚未游戏内验证。
 
-**升级来源**：弓箭手、神射手、木精灵、大精灵、白骨弓箭手、剥皮者、暗影猎手、幻影射手，共8种，全部指向魔影猎手。费用按游戏升级差价结算，目标较便宜时可能免费；本次未提高魔影猎手招募价格。
+**升级来源**：弓箭手、神射手、木精灵、大精灵、白骨弓箭手、剥皮者、暗影猎手、幻影射手、蜥蜴人、蜥蜴勇士，共10种，全部指向魔影猎手。费用按游戏升级差价结算，目标较便宜时可能免费；本次未提高魔影猎手招募价格。
 
 **专属特技**：吸血100、贴身射击、无限反击、远程反击、远程先攻、忽略敌方防御100、攻击城墙及额外攻城射击。所有原有专属限制器已从幻影射手转到魔影猎手；这些不是兵种本体的永久增强。
 
 **驱役限制**：只通过英雄特长给予魔影猎手施法授权、召唤生命额度4000000和每场1次施法次数，保留原有尸体总生命与目标限制。召唤的白骨弓箭手战后保留，排除非生命、机械、战争机器和石像鬼目标。
 
 **维护位置**：升级映射、全军杀伤、专属属性／特技、驱役三项bonus和description／tooltip全部集中在[Hero3Expasion1.83/Mods/Fairy/content/config/fairy/heroes/ft12_seliva.json](<Hero3Expasion1.83/Mods/Fairy/content/config/fairy/heroes/ft12_seliva.json>)。没有新增赛丽娃的英雄覆盖层；专用法术由Fairy自己的manifest注册。
-- 本次静态核对：8种升级来源均指向魔影猎手，无自升级；专属加成及驱役三项bonus均带魔影猎手限制；幻影射手和魔影猎手本体均不自带驱役。无需编译，尚未实机验收；旧存档已初始化的英雄／部队可能保留旧数据，应新开地图核验。
+- 本次静态核对：10种升级来源均指向魔影猎手，无自升级；专属加成及驱役三项bonus均带魔影猎手限制；幻影射手和魔影猎手本体均不自带驱役。无需编译，尚未实机验收；旧存档已初始化的英雄／部队可能保留旧数据，应新开地图核验。
 
 
 - 当前职业：`warden`；初始技能：`[{"level":"basic","skill":"wisdom"},{"level":"basic","skill":"learning"}]`。
@@ -2497,6 +2498,8 @@
 | `skel22phantomhunter` | `{"type":"SPECIAL_UPGRADE","subtype":"deathvalley:flayer","addInfo":"asylum:phantomhunter"}` |
 | `shadowhunter2phantomhunter` | `{"type":"SPECIAL_UPGRADE","subtype":"asylum:shadowhunter","addInfo":"asylum:phantomhunter"}` |
 | `sharpshooter2phantomhunter` | `{"type":"SPECIAL_UPGRADE","subtype":"creature.sharpshooter","addInfo":"asylum:phantomhunter"}` |
+| `lizardman2phantomhunter` | `{"type":"SPECIAL_UPGRADE","subtype":"creature.lizardman","addInfo":"asylum:phantomhunter"}` |
+| `lizardWarrior2phantomhunter` | `{"type":"SPECIAL_UPGRADE","subtype":"creature.lizardWarrior","addInfo":"asylum:phantomhunter"}` |
 | `phantomDamageBonus` | `{"type":"CREATURE_DAMAGE","subtype":"creatureDamageBoth","val":10,"valueType":"BASE_NUMBER","limiters":[{"type":"CREATURE_TYPE_LIMITER","creature":"asylum:phantomhunter","includeUpgrades":true}]}` |
 | `phantomBoneArcherPower` | `{"type":"SPECIFIC_SPELL_POWER","subtype":"spell.summonBoneHook","val":4000000,"limiters":[{"type":"CREATURE_TYPE_LIMITER","creature":"asylum:phantomhunter","includeUpgrades":true}]}` |
 | `phantomBoneArcherCaster` | `{"type":"SPELLCASTER","subtype":"spell.summonBoneHook","val":0,"icon":"asylum/NewOldSpells/summon.png","limiters":[{"type":"CREATURE_TYPE_LIMITER","creature":"asylum:phantomhunter","includeUpgrades":true}]}` |
@@ -2513,8 +2516,8 @@
 
 **描述检查**：当前description和tooltip已同步新的升级终点、额外杀伤、生命、特技与驱役限制。没有后续英雄覆盖改写这些配置。
 
-- 当前说明：所带领生物的最小伤害值和最大伤害值各增加2。可将弓箭手、神射手、木精灵、大精灵、白骨弓箭手、剥皮者、暗影猎手、幻影射手升级为魔影猎手，费用按游戏升级差价规则结算。赛丽娃麾下的魔影猎手额外杀伤+10、生命值+10，并获得吸取生命、贴身射击、无限反击、远程反击、抢先反击、无视防御与攻击城墙的能力。每队魔影猎手每场战斗还可施放1次驱役白骨弓箭手，利用己方阵亡部队的尸体召唤白骨弓箭手，召唤部队战后保留，数量受尸体生命与目标条件限制。这些专属加成和驱役能力仅在赛丽娃带队时生效。
-- 当前tooltip：{战争狂人}<br><br>All creatures get +2 damage. Listed archers, including Sharpshooters, can upgrade into Phantom Hunters. Seliva's Phantom Hunters gain an extra +10 damage, +10 HP, Life Drain, Point-Blank Shot, Unlimited Retaliations, Ranged Retaliation, Ranged First Strike, Ignore Defense and Wall Attack. Each Phantom Hunter stack can summon permanent Bone Archers from an allied corpse once per battle, only while led by Seliva.
+- 当前说明：所带领生物的最小伤害值和最大伤害值各增加2。可将弓箭手、神射手、木精灵、大精灵、白骨弓箭手、剥皮者、暗影猎手、幻影射手、蜥蜴人、蜥蜴勇士升级为魔影猎手，费用按游戏升级差价规则结算。赛丽娃麾下的魔影猎手额外杀伤+10、生命值+10，并获得吸取生命、贴身射击、无限反击、远程反击、抢先反击、无视防御与攻击城墙的能力。每队魔影猎手每场战斗还可施放1次驱役白骨弓箭手，利用己方阵亡部队的尸体召唤白骨弓箭手，召唤部队战后保留，数量受尸体生命与目标条件限制。这些专属加成和驱役能力仅在赛丽娃带队时生效。
+- 当前tooltip：{战争狂人}<br><br>All creatures get +2 damage. Listed archers, including Sharpshooters, Lizardmen and Lizard Warriors, can upgrade into Phantom Hunters. Seliva's Phantom Hunters gain an extra +10 damage, +10 HP, Life Drain, Point-Blank Shot, Unlimited Retaliations, Ranged Retaliation, Ranged First Strike, Ignore Defense and Wall Attack. Each Phantom Hunter stack can summon permanent Bone Archers from an allied corpse once per battle, only while led by Seliva.
 
 <details>
 <summary>历史改动（旧版本，仅供追溯）</summary>
@@ -2537,8 +2540,8 @@
   "name": "赛丽娃",
   "biography": "赛丽娃出生之时就充斥着不祥的气息。虽然她长相美丽，但没什么人愿意去接近她。她眼下血红色的印记会让人打消对于花仙善良的幻想。",
   "specialty": {
-   "description": "所带领生物的最小伤害值和最大伤害值各增加2。可将弓箭手、神射手、木精灵、大精灵、白骨弓箭手、剥皮者、暗影猎手、幻影射手升级为魔影猎手，费用按游戏升级差价规则结算。赛丽娃麾下的魔影猎手额外杀伤+10、生命值+10，并获得吸取生命、贴身射击、无限反击、远程反击、抢先反击、无视防御与攻击城墙的能力。每队魔影猎手每场战斗还可施放1次驱役白骨弓箭手，利用己方阵亡部队的尸体召唤白骨弓箭手，召唤部队战后保留，数量受尸体生命与目标条件限制。这些专属加成和驱役能力仅在赛丽娃带队时生效。",
-   "tooltip": "{战争狂人}\r\n\r\nAll creatures get +2 damage. Listed archers, including Sharpshooters, can upgrade into Phantom Hunters. Seliva's Phantom Hunters gain an extra +10 damage, +10 HP, Life Drain, Point-Blank Shot, Unlimited Retaliations, Ranged Retaliation, Ranged First Strike, Ignore Defense and Wall Attack. Each Phantom Hunter stack can summon permanent Bone Archers from an allied corpse once per battle, only while led by Seliva.",
+   "description": "所带领生物的最小伤害值和最大伤害值各增加2。可将弓箭手、神射手、木精灵、大精灵、白骨弓箭手、剥皮者、暗影猎手、幻影射手、蜥蜴人、蜥蜴勇士升级为魔影猎手，费用按游戏升级差价规则结算。赛丽娃麾下的魔影猎手额外杀伤+10、生命值+10，并获得吸取生命、贴身射击、无限反击、远程反击、抢先反击、无视防御与攻击城墙的能力。每队魔影猎手每场战斗还可施放1次驱役白骨弓箭手，利用己方阵亡部队的尸体召唤白骨弓箭手，召唤部队战后保留，数量受尸体生命与目标条件限制。这些专属加成和驱役能力仅在赛丽娃带队时生效。",
+   "tooltip": "{战争狂人}\r\n\r\nAll creatures get +2 damage. Listed archers, including Sharpshooters, Lizardmen and Lizard Warriors, can upgrade into Phantom Hunters. Seliva's Phantom Hunters gain an extra +10 damage, +10 HP, Life Drain, Point-Blank Shot, Unlimited Retaliations, Ranged Retaliation, Ranged First Strike, Ignore Defense and Wall Attack. Each Phantom Hunter stack can summon permanent Bone Archers from an allied corpse once per battle, only while led by Seliva.",
    "name": "战争狂人"
   }
  },
@@ -2778,6 +2781,16 @@
       "includeUpgrades": true
      }
     ]
+   },
+   "lizardman2phantomhunter": {
+    "type": "SPECIAL_UPGRADE",
+    "subtype": "creature.lizardman",
+    "addInfo": "asylum:phantomhunter"
+   },
+   "lizardWarrior2phantomhunter": {
+    "type": "SPECIAL_UPGRADE",
+    "subtype": "creature.lizardWarrior",
+    "addInfo": "asylum:phantomhunter"
    }
   }
  }
