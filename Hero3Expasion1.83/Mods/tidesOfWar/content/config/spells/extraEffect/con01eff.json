@@ -51,7 +51,7 @@
 				"summon":{
 					"exclusive":false,
 					"id":"tidesofwar:nwCon01",
-					"permanent":false,
+					"permanent":true,
 					"type":"core:summon"
 				}
 			}				
