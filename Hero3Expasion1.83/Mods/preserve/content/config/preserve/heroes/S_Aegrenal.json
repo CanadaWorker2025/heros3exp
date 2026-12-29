@@ -11,7 +11,7 @@
 			"biography" : "艾格瑞奈尔出生在一个位于森林边缘的村庄里，她的父母丧生于邻国发动的一次袭击中。为了通过歌曲让自己关于父母的记忆永存，也为了能够从普通人民的立场记载历史，艾格瑞奈尔选择成为一位吟游诗人。",
 			"specialty" :
 			{
-				"description" : "拥有吟唱魔法并在开场施放，持续17回合。每回合可施放2次魔法，此后每满15级再增加1次。",
+				"description" : "拥有除召唤夺心魔外的全部4、5级水系英雄法术（含特殊法术，不含生物能力）。无需学习水系魔法，所有水系法术均按专家级施放。保留吟唱及开场吟唱，持续17回合。每回合可施放2次魔法，此后每满15级再增加1次。",
 				"tooltip" : "Bonus: spell",
 				"name" : "吟唱"
 			}
@@ -27,7 +27,16 @@
     
     "spellbook" :
 		[
-			"choir"
+			"choir",
+			"core:clone",
+			"core:prayer",
+			"core:waterWalk",
+			"core:waterElemental",
+			"courtyard:reflowElemental",
+			"newoldspells+:deepFreeze",
+			"tartarus:tarspell1",
+			"tartarus:tarspell2",
+			"tidesofwar:mdtIntervention"
 		],
 
 		"army" :
@@ -76,6 +85,27 @@
 				"type" : "SPELL",
 				"val" : 1,
 				"valueType" : "BASE_NUMBER"
+				},
+				"waterMagicExpert" :
+				{
+					"type" : "MAGIC_SCHOOL_SKILL",
+					"subtype" : "spellSchool.water",
+					"val" : 3,
+					"valueType" : "BASE_NUMBER"
+				},
+				"specialClone" :
+				{
+					"type" : "SPELL",
+					"subtype" : "hota.cove:spell.specialClone",
+					"val" : 3,
+					"valueType" : "BASE_NUMBER"
+				},
+				"fear" :
+				{
+					"type" : "SPELL",
+					"subtype" : "newoldspells+:spell.oh3Fear",
+					"val" : 3,
+					"valueType" : "BASE_NUMBER"
 				},
 				"extraCast" :
 				{

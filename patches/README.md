@@ -8,3 +8,19 @@ then rebuild the client. The tests require a build with the unit test target
 enabled. This patch does not modify the save format or existing save files.
 
 The source fix has passed static checks only. No compiled client is included.
+
+## Aegrenal Water magic audit
+
+Run `python patches/check_aegrenal_water_magic.py` from the main repository.
+Use `--log PATH` to select a client log with a complete mod initialization.
+The audit reads registered spell files in the observed mod order and the local
+`Hero3Expasion1.83/Data/H3bitmap.lod` legacy spell table. It checks Aegrenal's
+learned spells, special spell grants, expert Water mastery, original bonuses,
+dependency cycles, direct provider visibility, and the version-notes snapshot.
+Fangarm summoning variants are explicitly excluded at the user's request.
+Four in-memory negative controls test missing spells, mastery, special grants,
+and missing direct dependencies. Transitive dependencies do not grant identifier
+access in the current engine.
+This is a read-only configuration audit, not gameplay verification. It does not
+write user settings or saves, launch the game, or compile anything. New spells
+added to the loaded mod set require updating the hero's static spell list.

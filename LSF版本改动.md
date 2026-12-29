@@ -4452,17 +4452,20 @@
 
 **改动概况**
 
+- 新增除召唤夺心魔外的全部4、5级水系英雄法术：当前12个ID（含原有吟唱），普通法术写入已学列表，特殊法术由专属bonus授权。
+- 无需学习水系魔法，所有水系法术均按专家级施放；不额外赠送1—3级法术。
 - 艾格瑞奈尔每回合基础可施法2次，此后每满15级再增加1次：15级3次、30级4次。
 - 开场吟唱持续时间由7回合增加到17回合，并取消默认特殊英雄限制。
 - 修正额外施法次数被同组覆盖的问题，使固定次数与等级成长能够相加。
 
 **改动性质**：配置／能力或可用性调整（含后续文字维护）。
 
-**最终效果与范围**：开放普通英雄池；开场吟唱持续17回合。每回合基础2次施法，每满15英雄等级再加1次：1—14级2次，15—29级3次，30—44级4次。固定与成长bonus使用独立stacking标识，防止被同组覆盖。
+**最终效果与范围**：拥有当前加载模组除召唤夺心魔外的全部4、5级水系英雄法术（不含生物能力）；水系熟练度至少专家，不占用水系技能槽。开放普通英雄池；开场吟唱持续17回合。每回合基础2次施法，每满15英雄等级再加1次：1—14级2次，15—29级3次，30—44级4次。固定与成长bonus使用独立stacking标识，防止被同组覆盖。
 
 - 可用性：`special=false`（缺省按非特殊）；职业：`bard`。地图英雄白名单仍可能禁用。
 - 初始技能：[{"level":"basic","skill":"wisdom"},{"level":"basic","skill":"leadership"}]。
-- 初始法术书：["choir"]。授予整系施法权限与显式已学法术书不是同一件事。
+- 初始已学10个法术（含原有吟唱），另2个特殊法术由专属 `SPELL` bonus授权，均在普通施法魔法书中显示。特殊法术不写入实际已学集合，也不承诺通过学术传授；没有修改法术全局 `special` 标记。
+- 专家水系也适用于她以后另行学会的低级水系法术；不等于自动学会全部低级水系法术。
 
 | 特长项 | 中文解释与最终参数 |
 |---|---|
@@ -4470,21 +4473,56 @@
 | `bind` | 授予施法权限／熟练度 `SPELL`；对象／属性：`"spell.choir"`；值：`1`；数值方式：`"BASE_NUMBER"` |
 | `extraCast` | 每回合额外英雄施法次数 `HERO_SPELL_CASTS_PER_COMBAT_TURN`；值：`1`；数值方式：`"ADDITIVE_VALUE"`；叠加组：`"aegrenalExtraCast"` |
 | `levelCast` | 每回合额外英雄施法次数 `HERO_SPELL_CASTS_PER_COMBAT_TURN`；值：`1`；数值方式：`"ADDITIVE_VALUE"`；成长规则：`{"type":"TIMES_HERO_LEVEL","stepSize":15}`；叠加组：`"aegrenalLevelCast"` |
+| `waterMagicExpert` | `MAGIC_SCHOOL_SKILL`，`subtype=spellSchool.water`，`val=3`，`BASE_NUMBER`；无地形、等级或水系技能前置 |
+| `specialClone / fear` | 2个特殊法术专属 `SPELL` 授权，`val=3`，`BASE_NUMBER`；不影响其他英雄 |
 
-**描述检查**：已读取最终覆盖后的描述；未发现本轮规则可确认的通用成长／文本缺失问题。复杂自定义特长仍需对照下方参数和实战，不等于完整验收。
+**描述检查**：原英雄说明已同步；注册英雄文件及中文翻译中未发现后续覆盖。这是静态检查，不等于实机验收。
 
 - 当前特长名：吟唱。
-- 当前说明：拥有吟唱魔法并在开场施放，持续17回合。每回合可施放2次魔法，此后每满15级再增加1次。
+- 当前说明：拥有除召唤夺心魔外的全部4、5级水系英雄法术（含特殊法术，不含生物能力）。无需学习水系魔法，所有水系法术均按专家级施放。保留吟唱及开场吟唱，持续17回合。每回合可施放2次魔法，此后每满15级再增加1次。
 - 当前tooltip：Bonus: spell
 
 **文件与覆盖顺序**：
 
 - [Hero3Expasion1.83/Mods/preserve/content/config/preserve/heroes/S_Aegrenal.json](<Hero3Expasion1.83/Mods/preserve/content/config/preserve/heroes/S_Aegrenal.json>)
 
+
+- 注册入口：`Hero3Expasion1.83/Mods/preserve/mod.json`；直接维护原英雄文件，不新增覆盖文件。
+- 法术提供者直接依赖：保留 `tidesOfWar`，新增 `hota.cove`、`tartarus`、`courtyard`、`newoldspells+`；原有 `cathedral`、`hota.bulwark`、`Fairy` 不变。移除本轮为夺心魔宝物版添加的 `hota.artifacts` 直接依赖。依赖传递链仅保证加载前置，不授予跨模组ID访问权限，已修正此前错误说明。当前74个加载模组依赖图检查无环。
+
+**4、5级水系法术清单（2026-12-29）**
+
+| 等级 | 法术 | 完整ID | 获取方式 |
+|---|---|---|---|
+| 4 | 镜像大法 | `core:clone` | 初始已学 |
+| 4 | 祈祷 | `core:prayer` | 初始已学 |
+| 4 | 凌波微步 | `core:waterWalk` | 初始已学，冒险法术 |
+| 4 | 回流 | `courtyard:reflowElemental` | 初始已学 |
+| 4 | 陨星冻雨 | `tartarus:tarspell1` | 初始已学 |
+| 4 | 特殊镜像（双镜像版） | `hota.cove:specialClone` | 专属授权 |
+| 5 | 召唤水元素 | `core:waterElemental` | 初始已学 |
+| 5 | 极度深寒 | `newoldspells+:deepFreeze` | 初始已学 |
+| 5 | 寒冰飓风 | `tartarus:tarspell2` | 初始已学 |
+| 5 | 神圣介入 | `tidesofwar:mdtIntervention` | 初始已学 |
+| 5 | 吟唱 | `preserve:choir` | 原有已学及授权保留 |
+| 5 | 惊恐万状 | `newoldspells+:oh3Fear` | 专属授权，四系法术也含水系 |
+
+按用户要求排除三个召唤夺心魔ID，不再写入已学列表或专属授权；两种镜像全部保留。耗蓝、目标、免疫及原有效果规则不变；专家级不等于取消这些条件。另22个4、5级水系 `type=ability` 生物能力不纳入英雄法术清单。
+
+**自证与生效边界**
+
+- 可重复执行：`python patches/check_aegrenal_water_magic.py`，可用 `--log` 指定最近完整客户端日志。依赖本地 `Data/H3bitmap.lod`；全程只读，不写存档或用户设置。
+- 按实际日志的74个模组注册入口，合并跨模组补丁，读取原版 `SPTRAITS.TXT` 补齐等级和学派，不靠名称猜测或不完整的 `validatedMods` 缓存。当前重建326个法术，排除三个召唤夺心魔ID后，目标12个ID与已学10个加特殊授权2个完全对应，无漏项、额外赠送或重复已学项。
+- 反向测试：从内存副本删除普通镜像、把水系熟练度改成0、删除特殊镜像授权，加上从模组内存副本删除 `courtyard`、`newoldspells+` 直接依赖，共四项均能检出；反向依赖测试即使法术仍在传递依赖链中也必须报错。原有4项bonus和初始技能保持不变。
+- 源码路径核对（不是运行测试）：`lib/mapObjects/CGHeroInstance.cpp::initHero` 将默认法术加入已学集合，不通过智慧等级学习检查；地图自定义 `PRESET` 可覆盖默认列表。`getSpellSchoolLevel` 读取学派熟练度并封顶3，`canCastThisSpell` 对特殊法术检查 `SPELL` 授权；`client/windows/CSpellWindow.cpp::processSpells` 普通施法界面显示获授权的非生物法术。`lib/bonuses/BonusCache.cpp::MagicSchoolMasteryCache` 从bonus读取水系熟练度。
+- 错误追溯：2026-12-29 00:43客户端日志显示禁林无法解析 `hornSpell`、`oh3Fear`、`deepFreeze`、`reflowElemental`；此前检查器错误使用传递闭包判断引用权限，已改为与 `ModDescription::getDependencies`、`IdentifierStorage` 一致的直接依赖检查。日志另有蕾娜塔 `addInfo` 的既有格式警告，本次未修改其能力，也不宣称其他警告已消除。
+- 无需编译。重启游戏后，用新地图、未被地图自定义覆盖的新英雄实例测试；不承诺旧存档自动补齐已学法术或重建特长。未启动游戏做实机回归。未来新增法术需重跑检查器并补齐静态清单，配置不会自动收集未来新法术。
+
 <details>
 <summary>该英雄的逐次改动详情（旧值 → 新值）</summary>
 
 - 2026-09-20 `5f3feea3`：`special`：`true` → `false`；`specialty.bonuses.choir.val`：`7` → `17`；`specialty.bonuses.extraCast.type`：`null` → `"HERO_SPELL_CASTS_PER_COMBAT_TURN"`；`specialty.bonuses.extraCast.val`：`null` → `1`；`specialty.bonuses.extraCast.valueType`：`null` → `"ADDITIVE_VALUE"`；`specialty.bonuses.levelCast.type`：`null` → `"HERO_SPELL_CASTS_PER_COMBAT_TURN"`；`specialty.bonuses.levelCast.updater.stepSize`：`null` → `15`；`specialty.bonuses.levelCast.updater.type`：`null` → `"TIMES_HERO_LEVEL"`；`specialty.bonuses.levelCast.val`：`null` → `1`；`specialty.bonuses.levelCast.valueType`：`null` → `"ADDITIVE_VALUE"`；`texts.specialty.description`：`"拥有吟唱魔法并且开场可以施放。"` → `"拥有吟唱魔法并在开场施放，持续17回合。每回合可施放2次魔法，此后每满15级再增加1次。"`。
+- 2026-12-29：初版加入15个水系法术ID，但漏掉直接依赖；随后按用户要求移除三个召唤夺心魔版本，最终为10个初始已学法术（新增9个，保留吟唱）加2个特殊授权；补齐 `courtyard`、`newoldspells+` 直接依赖，保留专家水系及全部原有吟唱和施法次数成长，撤销无用的宝物版直接依赖。
 - 2026-09-26 `b7d871f9`：`specialty.bonuses.extraCast.stacking`：`null` → `"aegrenalExtraCast"`；`specialty.bonuses.levelCast.stacking`：`null` → `"aegrenalLevelCast"`。
 
 </details>
@@ -4502,7 +4540,7 @@
   "name": "艾格瑞奈尔",
   "biography": "艾格瑞奈尔出生在一个位于森林边缘的村庄里，她的父母丧生于邻国发动的一次袭击中。为了通过歌曲让自己关于父母的记忆永存，也为了能够从普通人民的立场记载历史，艾格瑞奈尔选择成为一位吟游诗人。",
   "specialty": {
-   "description": "拥有吟唱魔法并在开场施放，持续17回合。每回合可施放2次魔法，此后每满15级再增加1次。",
+   "description": "拥有除召唤夺心魔外的全部4、5级水系英雄法术（含特殊法术，不含生物能力）。无需学习水系魔法，所有水系法术均按专家级施放。保留吟唱及开场吟唱，持续17回合。每回合可施放2次魔法，此后每满15级再增加1次。",
    "tooltip": "Bonus: spell",
    "name": "吟唱"
   }
@@ -4515,7 +4553,16 @@
  },
  "battleImage": "preserve/battle/heroes/CH21SP",
  "spellbook": [
-  "choir"
+  "choir",
+  "core:clone",
+  "core:prayer",
+  "core:waterWalk",
+  "core:waterElemental",
+  "courtyard:reflowElemental",
+  "newoldspells+:deepFreeze",
+  "tartarus:tarspell1",
+  "tartarus:tarspell2",
+  "tidesofwar:mdtIntervention"
  ],
  "army": [
   {
@@ -4556,6 +4603,24 @@
     "subtype": "spell.choir",
     "type": "SPELL",
     "val": 1,
+    "valueType": "BASE_NUMBER"
+   },
+   "waterMagicExpert": {
+    "type": "MAGIC_SCHOOL_SKILL",
+    "subtype": "spellSchool.water",
+    "val": 3,
+    "valueType": "BASE_NUMBER"
+   },
+   "specialClone": {
+    "type": "SPELL",
+    "subtype": "hota.cove:spell.specialClone",
+    "val": 3,
+    "valueType": "BASE_NUMBER"
+   },
+   "fear": {
+    "type": "SPELL",
+    "subtype": "newoldspells+:spell.oh3Fear",
+    "val": 3,
     "valueType": "BASE_NUMBER"
    },
    "extraCast": {
