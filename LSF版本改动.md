@@ -4579,6 +4579,7 @@
 
 **改动概况**
 
+- 初始初级领导术替换为初级学术，初级智慧术保留；水系法术及原有特长不变。
 - 新增除召唤夺心魔外的全部4、5级水系英雄法术：当前12个ID（含原有吟唱），普通法术写入已学列表，特殊法术由专属bonus授权。
 - 无需学习水系魔法，所有水系法术均按专家级施放；不额外赠送1—3级法术。
 - 艾格瑞奈尔每回合基础可施法2次，此后每满15级再增加1次：15级3次、30级4次。
@@ -4590,7 +4591,7 @@
 **最终效果与范围**：拥有当前加载模组除召唤夺心魔外的全部4、5级水系英雄法术（不含生物能力）；水系熟练度至少专家，不占用水系技能槽。开放普通英雄池；开场吟唱持续17回合。每回合基础2次施法，每满15英雄等级再加1次：1—14级2次，15—29级3次，30—44级4次。固定与成长bonus使用独立stacking标识，防止被同组覆盖。
 
 - 可用性：`special=false`（缺省按非特殊）；职业：`bard`。地图英雄白名单仍可能禁用。
-- 初始技能：[{"level":"basic","skill":"wisdom"},{"level":"basic","skill":"leadership"}]。
+- 初始技能：初级智慧术 `core:wisdom`、初级学术 `core:scholar`；不再初始携带领导术。
 - 初始已学10个法术（含原有吟唱），另2个特殊法术由专属 `SPELL` bonus授权，均在普通施法魔法书中显示。特殊法术不写入实际已学集合，也不承诺通过学术传授；没有修改法术全局 `special` 标记。
 - 专家水系也适用于她以后另行学会的低级水系法术；不等于自动学会全部低级水系法术。
 
@@ -4640,7 +4641,7 @@
 
 - 可重复执行：`python patches/check_aegrenal_water_magic.py`，可用 `--log` 指定最近完整客户端日志。依赖本地 `Data/H3bitmap.lod`；全程只读，不写存档或用户设置。
 - 按实际日志的74个模组注册入口，合并跨模组补丁，读取原版 `SPTRAITS.TXT` 补齐等级和学派，不靠名称猜测或不完整的 `validatedMods` 缓存。当前重建326个法术，排除三个召唤夺心魔ID后，目标12个ID与已学10个加特殊授权2个完全对应，无漏项、额外赠送或重复已学项。
-- 反向测试：从内存副本删除普通镜像、把水系熟练度改成0、删除特殊镜像授权，加上从模组内存副本删除 `courtyard`、`newoldspells+` 直接依赖，共四项均能检出；反向依赖测试即使法术仍在传递依赖链中也必须报错。原有4项bonus和初始技能保持不变。
+- 反向测试：从内存副本删除普通镜像、把水系熟练度改成0、删除特殊镜像授权，加上从模组内存副本删除 `courtyard`、`newoldspells+` 直接依赖，再加上把初始学术改回领导术的反向测试，共五项均能检出；反向依赖测试即使法术仍在传递依赖链中也必须报错。原有4项bonus及初级智慧术保留，初级领导术按用户要求改为初级学术。
 - 源码路径核对（不是运行测试）：`lib/mapObjects/CGHeroInstance.cpp::initHero` 将默认法术加入已学集合，不通过智慧等级学习检查；地图自定义 `PRESET` 可覆盖默认列表。`getSpellSchoolLevel` 读取学派熟练度并封顶3，`canCastThisSpell` 对特殊法术检查 `SPELL` 授权；`client/windows/CSpellWindow.cpp::processSpells` 普通施法界面显示获授权的非生物法术。`lib/bonuses/BonusCache.cpp::MagicSchoolMasteryCache` 从bonus读取水系熟练度。
 - 错误追溯：2026-12-29 00:43客户端日志显示禁林无法解析 `hornSpell`、`oh3Fear`、`deepFreeze`、`reflowElemental`；此前检查器错误使用传递闭包判断引用权限，已改为与 `ModDescription::getDependencies`、`IdentifierStorage` 一致的直接依赖检查。日志另有蕾娜塔 `addInfo` 的既有格式警告，本次未修改其能力，也不宣称其他警告已消除。
 - 无需编译。重启游戏后，用新地图、未被地图自定义覆盖的新英雄实例测试；不承诺旧存档自动补齐已学法术或重建特长。未启动游戏做实机回归。未来新增法术需重跑检查器并补齐静态清单，配置不会自动收集未来新法术。
@@ -4648,6 +4649,7 @@
 <details>
 <summary>该英雄的逐次改动详情（旧值 → 新值）</summary>
 
+- 2026-12-29（初始技能调整）：初级领导术 `leadership/basic` 改为初级学术 `scholar/basic`；初级智慧、水系法术、专家水系和其他特长保持不变。
 - 2026-09-20 `5f3feea3`：`special`：`true` → `false`；`specialty.bonuses.choir.val`：`7` → `17`；`specialty.bonuses.extraCast.type`：`null` → `"HERO_SPELL_CASTS_PER_COMBAT_TURN"`；`specialty.bonuses.extraCast.val`：`null` → `1`；`specialty.bonuses.extraCast.valueType`：`null` → `"ADDITIVE_VALUE"`；`specialty.bonuses.levelCast.type`：`null` → `"HERO_SPELL_CASTS_PER_COMBAT_TURN"`；`specialty.bonuses.levelCast.updater.stepSize`：`null` → `15`；`specialty.bonuses.levelCast.updater.type`：`null` → `"TIMES_HERO_LEVEL"`；`specialty.bonuses.levelCast.val`：`null` → `1`；`specialty.bonuses.levelCast.valueType`：`null` → `"ADDITIVE_VALUE"`；`texts.specialty.description`：`"拥有吟唱魔法并且开场可以施放。"` → `"拥有吟唱魔法并在开场施放，持续17回合。每回合可施放2次魔法，此后每满15级再增加1次。"`。
 - 2026-12-29：初版加入15个水系法术ID，但漏掉直接依赖；随后按用户要求移除三个召唤夺心魔版本，最终为10个初始已学法术（新增9个，保留吟唱）加2个特殊授权；补齐 `courtyard`、`newoldspells+` 直接依赖，保留专家水系及全部原有吟唱和施法次数成长，撤销无用的宝物版直接依赖。
 - 2026-09-26 `b7d871f9`：`specialty.bonuses.extraCast.stacking`：`null` → `"aegrenalExtraCast"`；`specialty.bonuses.levelCast.stacking`：`null` → `"aegrenalLevelCast"`。
@@ -4715,7 +4717,7 @@
   },
   {
    "level": "basic",
-   "skill": "leadership"
+   "skill": "scholar"
   }
  ],
  "specialty": {

@@ -129,7 +129,7 @@ def check(hero, candidates, manifests):
         "type": "MAGIC_SCHOOL_SKILL", "subtype": "spellSchool.water", "val": 3, "valueType": "BASE_NUMBER"
     }, "Missing unconditional expert Water mastery")
     require(hero["skills"] == [{"level": "basic", "skill": "wisdom"},
-                               {"level": "basic", "skill": "leadership"}], "Initial skills changed")
+                               {"level": "basic", "skill": "scholar"}], "Initial Wisdom/Scholar mismatch")
     require(not any(b["type"] in ("SPELLS_OF_SCHOOL", "SPELLS_OF_LEVEL") for b in bonuses.values()),
             "Unrequested school/level-wide spell access")
     expected = {
@@ -213,11 +213,15 @@ def main():
     config["depends"] = [d for d in config["depends"] if d.lower() not in ("courtyard", "newoldspells+")]
     if not any(e.startswith("Missing direct") for e in check(heroes[HERO], candidates, broken_manifests)):
         raise ValueError("Direct-dependency negative control failed")
+    broken = copy.deepcopy(heroes[HERO])
+    broken["skills"][1]["skill"] = "leadership"
+    if not check(broken, candidates, manifests):
+        raise ValueError("Initial-Scholar negative control failed")
     print(json.dumps({"status": "PASS (static configuration audit, not gameplay)",
                       "loadedMods": len(order), "registeredSpells": len(spells),
                       "learned": len(heroes[HERO]["spellbook"]),
                       "specialGrants": sum(bool(v.get("flags", {}).get("special")) for v in candidates.values()),
-                      "negativeControls": 4,
+                      "negativeControls": 5,
                       "included": {k: {"name": v.get("name"), "level": v["level"],
                                        "special": bool(v.get("flags", {}).get("special"))}
                                    for k, v in sorted(candidates.items())},

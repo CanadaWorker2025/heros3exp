@@ -18,8 +18,9 @@ The audit reads registered spell files in the observed mod order and the local
 learned spells, special spell grants, expert Water mastery, original bonuses,
 dependency cycles, direct provider visibility, and the version-notes snapshot.
 Fangarm summoning variants are explicitly excluded at the user's request.
-Four in-memory negative controls test missing spells, mastery, special grants,
-and missing direct dependencies. Transitive dependencies do not grant identifier
+Five in-memory negative controls test missing spells, mastery, special grants,
+missing direct dependencies and initial Scholar (replacing Leadership).
+Transitive dependencies do not grant identifier
 access in the current engine.
 This is a read-only configuration audit, not gameplay verification. It does not
 write user settings or saves, launch the game, or compile anything. New spells
