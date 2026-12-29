@@ -243,25 +243,30 @@
 		"specialty" : {
 			"creature" : "cavalier",
 			"bonuses" : {
-				"monkToCavalier" : {
+				"monkToChampion" : {
 					"type" : "SPECIAL_UPGRADE",
 					"subtype" : "creature.monk",
-					"addInfo" : "creature.cavalier"
+					"addInfo" : "creature.champion"
 				},
-				"zealotToCavalier" : {
+				"zealotToChampion" : {
 					"type" : "SPECIAL_UPGRADE",
 					"subtype" : "creature.zealot",
-					"addInfo" : "creature.cavalier"
+					"addInfo" : "creature.champion"
 				},
-				"swordsmanToCavalier" : {
+				"swordsmanToChampion" : {
 					"type" : "SPECIAL_UPGRADE",
 					"subtype" : "creature.swordsman",
-					"addInfo" : "creature.cavalier"
+					"addInfo" : "creature.champion"
 				},
-				"crusaderToCavalier" : {
+				"crusaderToChampion" : {
 					"type" : "SPECIAL_UPGRADE",
 					"subtype" : "creature.crusader",
-					"addInfo" : "creature.cavalier"
+					"addInfo" : "creature.champion"
+				},
+				"cavalierToChampion" : {
+					"type" : "SPECIAL_UPGRADE",
+					"subtype" : "creature.cavalier",
+					"addInfo" : "creature.champion"
 				}
 			}
 		}

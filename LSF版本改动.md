@@ -538,11 +538,12 @@
 
 **改动概况**
 
-- 兵种特长由剑士改为骑士，强化骑士及其升级形态（包括冠军骑士），速度+1；不再强化剑士和十字军。
-- 可将僧侣、祭司、剑士和十字军升级为基础骑士，不是直接升级成冠军骑士；费用按游戏升级差价规则结算。剑士、十字军为本次补充的两个来源，原有僧侣和祭司保留。
+- 兵种特长由剑士改为骑兵系，强化骑兵（`cavalier`）、骑士（`champion`）及其后续升级形态，速度+1；不再强化剑士和十字军。
+- 可将僧侣、祭司、剑士、十字军和骑兵升级为骑士（`core:champion`），费用按游戏升级差价规则结算。
+- 2026-12-29修正：此前误把 `cavalier`（本整合包显示为“骑兵”）当作骑士，导致升级终点过低；现将四个原有来源的终点改为 `champion`，补上骑兵来源。
 - 保留初级领导术、初级防御术；保留用户已经设置的 `special=false`，不重新限制为战役专用英雄。
 
-**改动后的完整能力状态**：职业仍为骑士 `knight`，男性，原始索引152。`specialty.creature=cavalier`，沿用全局通用兵种特长成长40%，按6级兵种计算成长，说明同步为“每6级提高40%攻击力和防御力，速度+1”；通用成长不是罗兰德额外增加的独立倍率。四项 `SPECIAL_UPGRADE` 来源为 `creature.monk`、`creature.zealot`、`creature.swordsman`、`creature.crusader`，均指向 `creature.cavalier`，不包含其他模组新增形态。骑士正常后续升级不受此配置修改。
+**改动后的完整能力状态**：职业仍为骑士 `knight`，男性，原始索引152。`specialty.creature=cavalier`，沿用全局通用兵种特长成长40%，按6级兵种计算成长，说明同步为“每6级提高40%攻击力和防御力，速度+1”；通用成长不是罗兰德额外增加的独立倍率。五项 `SPECIAL_UPGRADE` 来源为 `creature.monk`、`creature.zealot`、`creature.swordsman`、`creature.crusader`、`creature.cavalier`，均指向 `creature.champion`，不包含其他模组新增形态。原生城镇升级关系未修改。保留 `specialty.creature=cavalier`，用于延续整条骑兵系的特长强化，不能把这一字段与升级终点混为一谈。
 
 **改动范围与文件**：能力直接维护在 `Hero3Expasion1.83/config/heroes/special.json` 的 `roland`，不新增英雄覆盖模组、不增加依赖。既有特长名称、tooltip及说明在 `Hero3Expasion1.83/Mods/extra creatures specialty/content/config/heroes/castle.json` 同步，后加载的 `specialtyDescriptions.json` 中罗兰德说明也同步，避免旧剑士描述覆盖。未修改其他英雄、兵种本体或全局成长数值。
 
@@ -550,15 +551,16 @@
 {
  "creature": "cavalier",
  "bonuses": {
-  "monkToCavalier": { "type": "SPECIAL_UPGRADE", "subtype": "creature.monk", "addInfo": "creature.cavalier" },
-  "zealotToCavalier": { "type": "SPECIAL_UPGRADE", "subtype": "creature.zealot", "addInfo": "creature.cavalier" },
-  "swordsmanToCavalier": { "type": "SPECIAL_UPGRADE", "subtype": "creature.swordsman", "addInfo": "creature.cavalier" },
-  "crusaderToCavalier": { "type": "SPECIAL_UPGRADE", "subtype": "creature.crusader", "addInfo": "creature.cavalier" }
+  "monkToChampion": { "type": "SPECIAL_UPGRADE", "subtype": "creature.monk", "addInfo": "creature.champion" },
+  "zealotToChampion": { "type": "SPECIAL_UPGRADE", "subtype": "creature.zealot", "addInfo": "creature.champion" },
+  "swordsmanToChampion": { "type": "SPECIAL_UPGRADE", "subtype": "creature.swordsman", "addInfo": "creature.champion" },
+  "crusaderToChampion": { "type": "SPECIAL_UPGRADE", "subtype": "creature.crusader", "addInfo": "creature.champion" },
+  "cavalierToChampion": { "type": "SPECIAL_UPGRADE", "subtype": "creature.cavalier", "addInfo": "creature.champion" }
  }
 }
 ```
 
-**验证状态**：本轮完成JSON语法、四个兵种ID、升级目标及文本覆盖一致性的静态检查；保留凯瑟琳十字军产金等已有更新。无需编译，尚未实机验证。重启游戏后建议新建地图测试，战役预设及旧存档可能保留初始化状态，不能保证已经加载的罗兰德立即更新。
+**验证状态**：2026-12-29本轮完成JSON语法、五个兵种ID、升级目标及文本覆盖一致性的静态检查；保留凯瑟琳十字军产金等已有更新。无需编译，尚未实机验证本次修正。重启游戏后建议新建地图测试，战役预设及旧存档可能保留初始化状态，不能保证已经加载的罗兰德立即更新。
 
 ### 珍尼（`core:gem`）
 
@@ -7260,6 +7262,8 @@
 </details>
 
 ### 透视大气（`core:viewAir`）
+
+- 2026-12-27引擎修复：无气系、初级、中级、专家均按当前施法英雄的访问记录隐藏已访问属性建筑箭头；建筑本体和普通世界总览不变，低等级不额外揭示迷雾中的未访问建筑。实现位于独立引擎 `lib/spells/adventure/ViewWorldEffect.cpp` 与 `client/mapView/MapRendererContext.cpp`，无需额外模组依赖。提交 `e37728e16`、构建 `52235857602` 已部署，64个x64程序及依赖哈希校验通过，配置及自定义图标保留；6项静态检查通过，游戏内验收待进行。
 
 **改动概况**
 
