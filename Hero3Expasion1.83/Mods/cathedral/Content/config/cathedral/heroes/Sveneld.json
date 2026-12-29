@@ -26,7 +26,7 @@
 			},
 			{
 				"level" : "basic",
-				"skill" : "earthMagic"
+				"skill" : "hota.bulwark:runes"
 			},
 		],
 		"texts" :
@@ -35,19 +35,46 @@
 			"biography" : "加布里埃尔是一位牧师的女儿。当年还是孩子的她就目睹了这场灾难。在漆黑的小屋中，她整整度过了几个星期。没有人比她更痛恨罪恶。她选择成为一名牧师，当然是为了惩罚所有的罪恶者。",
 			"specialty" :
 			{
-				"description" : "战斗中使敌人运气-2。师从阿德拉的圣灵佑佐特长。开局依次为己方全体释放圣灵佑佐和吸血鬼化，均持续50回合。",
-				"tooltip" : "Creature Bonus: Nerubians",
+				"description" : "拥有全部4、5级土系英雄法术（含特殊法术，不含生物能力）。无需学习土系魔法，所有土系法术均按专家级施放。战斗中使敌人运气-2。师从阿德拉的圣灵佑佐特长。开局依次为己方全体释放圣灵佑佐和吸血鬼化，均持续50回合。",
+				"tooltip" : "圣灵血鬼：高阶土系法术、专家土系、敌方幸运-2及开场圣灵佑佐与吸血鬼化。",
 				"name" : "圣灵血鬼"
 			}
 		},
 		"spellbook" :
 		[
-		       "slow"
+		       "slow",
+		       "core:meteorShower",
+		       "core:resurrection",
+		       "core:sorrow",
+		       "core:townPortal",
+		       "core:earthElemental",
+		       "core:implosion",
+		       "newoldspells+:vampirism",
+		       "tidesofwar:mdtVampirism",
+		       "tidesofwar:summonGhost"
 		],
 		"specialty": 
 			{
 				"bonuses":
 				{
+					"earthMagicExpert": {
+						"type": "MAGIC_SCHOOL_SKILL",
+						"subtype": "spellSchool.earth",
+						"val": 3,
+						"valueType": "BASE_NUMBER"
+					},
+					"fear": {
+						"type": "SPELL",
+						"subtype": "newoldspells+:spell.oh3Fear",
+						"val": 3,
+						"valueType": "BASE_NUMBER"
+					},
+					"meteorWand": {
+						"type": "SPELL",
+						"subtype": "tidesofwar:spell.mdtMeteorWand",
+						"val": 3,
+						"valueType": "BASE_NUMBER"
+					},
 					"luckReduce":
 					{
 					"type" : "LUCK",

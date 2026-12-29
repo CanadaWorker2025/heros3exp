@@ -5,7 +5,7 @@
 	"version" : "1.10",
 	"contact": "mail: benyan9110@gmail.com",
 	"modType" : "Town",
-	"depends" : ["newoldspells+"],
+	"depends" : ["newoldspells+", "tidesofwar", "hota.bulwark"],
 	"factions" :
 	[
 	"config/cathedral/town/buildings.json",

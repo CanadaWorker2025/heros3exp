@@ -24,3 +24,15 @@ access in the current engine.
 This is a read-only configuration audit, not gameplay verification. It does not
 write user settings or saves, launch the game, or compile anything. New spells
 added to the loaded mod set require updating the hero's static spell list.
+
+## Gabriel Earth magic audit
+
+Run `python -B patches/check_gabriel_earth_magic.py`, optionally with `--log PATH`.
+It reuses the read-only registered-content loader above, checks all loaded level
+4/5 Earth hero spells, special grants, unconditional expert Earth mastery, direct
+dependencies, existing opening spells and bonuses, and the version-notes snapshot.
+The original Slow spell and basic Wisdom are retained; basic Earth is replaced
+with basic Runes (`hota.bulwark:runes`) while expert Earth remains an independent
+bonus. Five in-memory negative controls cover missing spells, mastery, special
+grants, direct dependencies and initial Runes. Creature abilities are excluded.
+This does not verify gameplay.

@@ -155,12 +155,9 @@ def check(hero, candidates, manifests):
     return errors
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--log", type=Path, default=Path.home() / "Documents/My Games/vcmi/logs/VCMI_Client_log.txt")
-    args = parser.parse_args()
+def load_context(log_path):
     observed = re.findall(r"Parsing mod: (?:OK|Issues found!) \(([^)]+)\)",
-                          args.log.read_text(encoding="utf-8-sig"))
+                          log_path.read_text(encoding="utf-8-sig", errors="replace"))
     if "core" not in observed:
         raise ValueError("No client initialization in log")
     order = list(dict.fromkeys(observed[len(observed) - 1 - observed[::-1].index("core"):]))
@@ -176,6 +173,14 @@ def main():
         closure(scope, manifests)
     spells = registry(order, manifests, "spells", legacy_spells())
     heroes = registry(order, manifests, "heroes", [])
+    return order, manifests, spells, heroes
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--log", type=Path, default=Path.home() / "Documents/My Games/vcmi/logs/VCMI_Client_log.txt")
+    args = parser.parse_args()
+    order, manifests, spells, heroes = load_context(args.log)
     water = {k: v for k, v in spells.items() if v.get("school", {}).get("water") and v.get("level") in (4, 5)}
     candidates = {k: v for k, v in water.items()
                   if v.get("type") in ("combat", "adventure") and k not in EXCLUDED_SPELLS}

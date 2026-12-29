@@ -266,17 +266,21 @@
 
 **改动概况**
 
+- 初始初级土系魔法改为初级符文学，初级智慧术保留；独立专家土系效果不变。
+- 初始可使用全部11个4、5级土系英雄法术（含特殊法术，不含生物能力），另保留原有迟缓大法。
+- 无需学习土系魔法，所有土系法术均按专家级施放，不额外赠送其余1—3级土系法术。
 - 战斗开场为己方全体施放圣灵佑佐和吸血鬼化，两种效果均持续50回合。
 - 敌方幸运-2；己方处于圣灵佑佐时，伤害还能随英雄等级与兵种等级增强。
 - 以上是加布里埃尔带队时的效果，不是全局修改圣灵佑佐或所有部队。
 
 **改动性质**：配置／能力或可用性调整（含后续文字维护）。
 
-**最终效果与范围**：圣灵血鬼：敌方幸运-2，开场己方全体吸血鬼化与圣灵佑佐50回合；圣灵佑佐状态下，GENERAL_DAMAGE_PREMY系数10按英雄等级／兵种等级成长。
+**最终效果与范围**：原英雄文件新增全部4、5级土系英雄法术和无技能前置的专家土系熟练度。圣灵血鬼：敌方幸运-2，开场己方全体吸血鬼化与圣灵佑佐50回合；圣灵佑佐状态下，GENERAL_DAMAGE_PREMY系数10按英雄等级／兵种等级成长。
 
 - 可用性：`special=false`（缺省按非特殊）；职业：`cthbishop`。地图英雄白名单仍可能禁用。
-- 初始技能：[{"level":"basic","skill":"wisdom"},{"level":"basic","skill":"earthMagic"}]。
-- 初始法术书：["slow"]。授予整系施法权限与显式已学法术书不是同一件事。
+- 初始技能：初级智慧术 `core:wisdom`、初级符文学 `hota.bulwark:runes`，不再初始携带土系魔法技能。
+- 初始实际已学10个法术：原有迟缓大法加9个4、5级普通土系法术；另有2个特殊土系法术通过 `SPELL` bonus授权，在魔法书显示，但不视为普通已学法术用于学术传授。
+- 初级智慧术保留，初级土系魔法替换为初级符文学；专家土系仍由无条件bonus提供，不需要学习土系技能。以后另行学会的低级土系法术同样按专家施放。
 
 | 特长项 | 中文解释与最终参数 |
 |---|---|
@@ -285,14 +289,16 @@
 | `vampirismMass` | 特殊附魔特长 `SPECIAL_PECULIAR_ENCHANT`；对象／属性：`"spell.vampirism"`；附加参数：`0` |
 | `openingBless` | 开场自动施法 `OPENING_BATTLE_SPELL`；对象／属性：`"spell.bless"`；值：`50`；数值方式：`"BASE_NUMBER"` |
 | `openingVampirism` | 开场自动施法 `OPENING_BATTLE_SPELL`；对象／属性：`"spell.vampirism"`；值：`50`；数值方式：`"BASE_NUMBER"` |
+| `earthMagicExpert` | `MAGIC_SCHOOL_SKILL`，`subtype=spellSchool.earth`，`val=3`，`BASE_NUMBER`；无技能、等级、地形条件 |
+| `fear / meteorWand` | `SPELL`，分别授权 `newoldspells+:spell.oh3Fear` 和 `tidesofwar:spell.mdtMeteorWand`，均 `val=3`、`BASE_NUMBER` |
 
-**描述检查**：已读取最终覆盖后的描述；未发现本轮规则可确认的通用成长／文本缺失问题。复杂自定义特长仍需对照下方参数和实战，不等于完整验收。
+**描述检查**：原英雄description、tooltip已同步高阶土系法术、专家土系及保留效果；未发现针对该英雄的后续配置覆盖。静态检查不等于实机验收。
 
 - 当前特长名：圣灵血鬼。
-- 当前说明：战斗中使敌人运气-2。师从阿德拉的圣灵佑佐特长。开局依次为己方全体释放圣灵佑佐和吸血鬼化，均持续50回合。
-- 当前tooltip：Creature Bonus: Nerubians
+- 当前说明：拥有全部4、5级土系英雄法术（含特殊法术，不含生物能力）。无需学习土系魔法，所有土系法术均按专家级施放。战斗中使敌人运气-2。师从阿德拉的圣灵佑佐特长。开局依次为己方全体释放圣灵佑佐和吸血鬼化，均持续50回合。
+- 当前tooltip：圣灵血鬼：高阶土系法术、专家土系、敌方幸运-2及开场圣灵佑佐与吸血鬼化。
 
-**额外校对结论**：主描述已写圣灵佑佐、吸血鬼化及50回合，但tooltip仍指向旧的兵种特长“Nerubians”，没有同步当前特长名称。
+**额外校对结论**：旧tooltip“Nerubians”已随本轮能力调整同步修正，不再指向不存在的兵种特长。
 
 **维护位置（2026-11-15）**：已将幸运-2、圣灵佑佐伤害成长、开场圣灵佑佐与吸血鬼化、特长名称和说明全部迁回原Sveneld.json；Cathedral/mod.json新增newoldspells+依赖以解析吸血鬼化。对应英雄覆盖已删除，能力和数值保持不变。这次仅调整配置来源，不重复计作新增能力。
 
@@ -300,9 +306,38 @@
 
 - [Hero3Expasion1.83/Mods/cathedral/Content/config/cathedral/heroes/Sveneld.json](<Hero3Expasion1.83/Mods/cathedral/Content/config/cathedral/heroes/Sveneld.json>)
 
+
+**4、5级土系法术清单（2026-12-29）**
+
+| 等级 | 名称 | 完整ID | 获取方式 |
+|---|---|---|---|
+| 4 | 流星火雨 | `core:meteorShower` | 初始已学 |
+| 4 | 转世重生 | `core:resurrection` | 初始已学 |
+| 4 | 悲痛欲绝 | `core:sorrow` | 初始已学 |
+| 4 | 时空之门 | `core:townPortal` | 初始已学，冒险法术 |
+| 4 | 流星火雨魔杖 | `tidesofwar:mdtMeteorWand` | 专属SPELL授权 |
+| 5 | 召唤土元素 | `core:earthElemental` | 初始已学 |
+| 5 | 雷鸣爆弹 | `core:implosion` | 初始已学 |
+| 5 | 吸血鬼化 | `newoldspells+:vampirism` | 初始已学，原有开场施放仍保留 |
+| 5 | 惊恐万状 | `newoldspells+:oh3Fear` | 专属SPELL授权，四系法术包含土系 |
+| 5 | 吸血鬼之触 | `tidesofwar:mdtVampirism` | 初始已学 |
+| 5 | 召唤恶灵 | `tidesofwar:summonGhost` | 初始已学 |
+
+原有迟缓大法 `core:slow` 继续保留。两个流星火雨ID是不同法术，均纳入，不按同名去重；原有耗蓝、目标、免疫及效果规则不变。排除4个 `type=ability` 生物能力：`bastille:barbarity`、`cathedral:cantorShot`、`cathedral:scratch`、`courtyard:vinesRevive`。
+
+**依赖、验证与生效**
+
+- `cathedral/mod.json` 保留 `newoldspells+`，新增法术所需的 `tidesofwar` 和符文技能所需的 `hota.bulwark` 直接依赖；原英雄文件集中维护，不新增覆盖模组。不依赖传递引用权限，已检查当前加载模组依赖图无环。
+- 可重复静态核验：`python -B patches/check_gabriel_earth_magic.py`，可用 `--log` 指定最近完整启动日志；复用注册入口、跨模组合并和原版法术表读取逻辑。当前加载范围内11个目标ID与9个普通已学新增加2个特殊授权对应；加原有迟缓大法共10个实际已学法术。
+- 五项内存反向测试：删除转世重生、取消专家土系数值、删除惊恐万状授权、移除 `tidesofwar` 直接依赖、将初始符文技能改回土系，均须被检出；原有开场法术50回合、幸运-2、圣灵伤害成长与全体吸血鬼化特长保留。完整合并快照与下方JSON一致。
+- 复核源码现有机制：`MAGIC_SCHOOL_SKILL` 决定土系熟练度并在施法时封顶3；普通 `spellbook` 用于初始已学法术，特殊法术需要单独 `SPELL` 授权才能显示并施放。初始法术不受初始智慧等级的学习上限拦截，但地图自定义可覆盖默认列表。
+- 无需编译；重启并用新地图、新英雄实例验证。旧存档不保证自动补齐已学法术和新特长。未启动游戏做实机回归；检查器是静态保护，不宣称游戏内已验收。未来新增模组法术需重跑检查器并补齐静态列表。
+
 <details>
 <summary>该英雄的逐次改动详情（旧值 → 新值）</summary>
 
+- 2026-12-29（后续调整）：初始 `earthMagic/basic` 替换为 `hota.bulwark:runes/basic`，新增 `hota.bulwark` 直接依赖；原有专家土系bonus、法术、特长和初级智慧均不变。
+- 2026-12-29：新增9个普通土系已学法术、2个特殊土系授权和专家土系bonus，补充战争之潮直接依赖；原有全部5项bonus、部队、初始技能、迟缓大法与图标保留。
 - 2026-08-02 `b9376775`：`specialty.bonuses.luckReduce.limiters`：`null` → `["OPPOSITE_SIDE"]`；`specialty.bonuses.luckReduce.propagationUpdater`：`null` → `"BONUS_OWNER_UPDATER"`；`specialty.bonuses.luckReduce.propagator`：`null` → `"BATTLE_WIDE"`；`specialty.bonuses.luckReduce.stacking`：`null` → `"面对-1运气特长的英雄"`；`specialty.bonuses.luckReduce.type`：`null` → `"LUCK"`；`specialty.bonuses.luckReduce.val`：`null` → `-2`；`specialty.bonuses.openingVampirism.subtype`：`null` → `"spell.vampirism"`；`specialty.bonuses.openingVampirism.type`：`null` → `"OPENING_BATTLE_SPELL"`；`specialty.bonuses.openingVampirism.val`：`null` → `50`；`specialty.bonuses.openingVampirism.valueType`：`null` → `"BASE_NUMBER"`；`specialty.bonuses.vampirismMass.addInfo`：`null` → `0`；`specialty.bonuses.vampirismMass.subtype`：`null` → `"spell.vampirism"`；`specialty.bonuses.vampirismMass.type`：`null` → `"SPECIAL_PECULIAR_ENCHANT"`；`texts.specialty.description`：`null` → `"战斗中使敌人运气-2。开局为己方全体释放吸血鬼化，持续50回合。"`；`texts.specialty.name`：`null` → `"-2运气"`。
 - 2026-09-20 `7fb29ac2`：`specialty.bonuses.bless.limiters`：`null` → `[{"type":"HAS_ANOTHER_BONUS_LIMITER","bonusSourceType":"SPELL_EFFECT","bonusSourceID":"spell.bless"}]`；`specialty.bonuses.bless.type`：`null` → `"GENERAL_DAMAGE_PREMY"`；`specialty.bonuses.bless.updater`：`null` → `"TIMES_HERO_LEVEL_DIVIDE_STACK_LEVEL"`；`specialty.bonuses.bless.val`：`null` → `10`；`specialty.bonuses.luckReduce.stacking`：`"面对-1运气特长的英雄"` → `"面对-2运气特长的英雄"`；`specialty.bonuses.openingBless.subtype`：`null` → `"spell.bless"`；`specialty.bonuses.openingBless.type`：`null` → `"OPENING_BATTLE_SPELL"`；`specialty.bonuses.openingBless.val`：`null` → `50`；`specialty.bonuses.openingBless.valueType`：`null` → `"BASE_NUMBER"`；`texts.specialty.description`：`"战斗中使敌人运气-2。开局为己方全体释放吸血鬼化，持续50回合。"` → `"战斗中使敌人运气-2。师从阿德拉的圣灵佑佐特长。开局依次为己方全体释放圣灵佑佐和吸血鬼化，均持续50回合。"`；`texts.specialty.name`：`"-2运气"` → `"圣灵血鬼"`。
 
@@ -346,23 +381,50 @@
   },
   {
    "level": "basic",
-   "skill": "earthMagic"
+   "skill": "hota.bulwark:runes"
   }
  ],
  "texts": {
   "name": "加布里埃尔",
   "biography": "加布里埃尔是一位牧师的女儿。当年还是孩子的她就目睹了这场灾难。在漆黑的小屋中，她整整度过了几个星期。没有人比她更痛恨罪恶。她选择成为一名牧师，当然是为了惩罚所有的罪恶者。",
   "specialty": {
-   "description": "战斗中使敌人运气-2。师从阿德拉的圣灵佑佐特长。开局依次为己方全体释放圣灵佑佐和吸血鬼化，均持续50回合。",
-   "tooltip": "Creature Bonus: Nerubians",
+   "description": "拥有全部4、5级土系英雄法术（含特殊法术，不含生物能力）。无需学习土系魔法，所有土系法术均按专家级施放。战斗中使敌人运气-2。师从阿德拉的圣灵佑佐特长。开局依次为己方全体释放圣灵佑佐和吸血鬼化，均持续50回合。",
+   "tooltip": "圣灵血鬼：高阶土系法术、专家土系、敌方幸运-2及开场圣灵佑佐与吸血鬼化。",
    "name": "圣灵血鬼"
   }
  },
  "spellbook": [
-  "slow"
+  "slow",
+  "core:meteorShower",
+  "core:resurrection",
+  "core:sorrow",
+  "core:townPortal",
+  "core:earthElemental",
+  "core:implosion",
+  "newoldspells+:vampirism",
+  "tidesofwar:mdtVampirism",
+  "tidesofwar:summonGhost"
  ],
  "specialty": {
   "bonuses": {
+   "earthMagicExpert": {
+    "type": "MAGIC_SCHOOL_SKILL",
+    "subtype": "spellSchool.earth",
+    "val": 3,
+    "valueType": "BASE_NUMBER"
+   },
+   "fear": {
+    "type": "SPELL",
+    "subtype": "newoldspells+:spell.oh3Fear",
+    "val": 3,
+    "valueType": "BASE_NUMBER"
+   },
+   "meteorWand": {
+    "type": "SPELL",
+    "subtype": "tidesofwar:spell.mdtMeteorWand",
+    "val": 3,
+    "valueType": "BASE_NUMBER"
+   },
    "luckReduce": {
     "type": "LUCK",
     "val": -2,
@@ -11405,7 +11467,7 @@ Actions `42463657558`已构建并部署；历史记录称64个EXE／DLL哈希及
 | 艾伦 `haven:havAhero05special` | 主描述已覆盖主要新增能力，但tooltip仍为“No description”；视野、资源和法力恢复无海上条件，应避免宣传为只在海上触发。 |
 | 埃瓦希斯 `hota.cove:10eovacius` | 描述遗漏快枪猎头者杀伤+10和快枪猎手系速度+2。 |
 | 爱丽丝 `courtyard:16aliceCourt` | 主描述遗漏魔法神镜50回合；tooltip仍为干扰术。 |
-| 加布里埃尔 `cathedral:sveneld` | 主描述已同步主要效果，tooltip仍为旧兵种“Nerubians”。 |
+| 加布里埃尔 `cathedral:sveneld` | 2026-12-29主描述和tooltip已同步高阶土系、专家土系及原有特长，移除旧兵种“Nerubians”说明。 |
 | 埃莉娜 `fairy:ftP_Arina` | 主描述未写新增死亡之握／隐形及其施法权限；tooltip沿用固定投降费用-40%，不能完整解释当前等级成长配置。 |
 | 艾瑞莎 `fairy:ftO_Elrisa` | “所有1—3级”未说明专属隐形等排除项及保留的4／5级法术 |
 | 技能 `core:archery` | 未同步：LOD描述仍为10%／25%／50%，配置15%／30%／60%。 |
