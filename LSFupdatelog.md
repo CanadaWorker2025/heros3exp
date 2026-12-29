@@ -1,5 +1,61 @@
 # LSF Update Log
 
+## 庭院英雄：沃甘德西金币特长（2026-12-29）
+
+- 用户将 `Vogundessi.json` 的金币特长 `val` 从50改为500，保留 `TIMES_HERO_LEVEL`：每日额外收入由 `50×等级` 改为 `500×等级`。
+- 同步 `Mods/Courtyard/Content/config/courtyard/heroes/heroTexts.json` 的特长描述及 `LSF版本改动.md`，未改其他英雄、初始技能或收益逻辑。无需编译，静态核对通过，未进行游戏内验收；旧存档特长可能保留初始化值。
+
+## 叶卡捷琳娜：高阶风系法术与专家风系（2026-12-29）
+
+- 原文件 `Hero3Expasion1.83/Mods/Courtyard/Content/config/courtyard/heroes/Ekaterina.json` 保留和平之歌、祈祷，新增8个普通4、5级风系已学法术；另以专家级 `SPELL` 授权泰坦之箭、惊恐万状。当前11个高阶风系法术ID全部覆盖，含原有祈祷共10个实际已学法术；特殊授权不等同于普通已学集合。
+- 新增 `MAGIC_SCHOOL_SKILL / spellSchool.air / val=3 / BASE_NUMBER`，无需学习风系技能，所有可施放的风系法术按专家级结算；不额外赠送其他低级法术。原有初级智慧与后勤、开场祈祷50回合、祈祷特长、和平之歌授权及野怪加入判定+4全部保留。
+- 用户明确确认包含泰坦之箭：这是零耗蓝宝物法术的英雄永久授权，不要求装备宝物，仍占正常施法次数。原有法术目标、免疫等规则不变，不纳入生物能力。
+- `Courtyard/mod.json` 新增 `asylum`、`newoldspells+` 直接依赖；同步 `heroTexts.json` 原说明及 `extra creatures specialty/content/config/heroes/specialtyDescriptions.json` 最终覆盖。完整清单、依赖及合并快照见 `LSF版本改动.md`。
+- `python -B patches/check_ekaterina_air_magic.py` 核对清单、原有bonus、直接依赖、依赖无环及文本快照，4项内存反向静态测试通过。无需编译，重启并用新地图、新英雄实例验证；未做实机验收，旧存档不保证自动更新。
+
+## 最近7次提交遗漏补记（2026-12-26至2026-12-29）
+
+核对主仓库 `8b6ad54a` 至 `297d2570` 的最近7次提交和当前配置，补齐以下6组此前没有完整独立记录的功能变化；保留早期阶段历史。已记录的透视大气不重复计作新增；规则和纯文字修订不计游戏功能变化。
+
+### 艾格瑞奈尔：高阶水系、移除夺心魔与直接依赖修复
+
+- 提交 `e44943e4`。原英雄文件 `Hero3Expasion1.83/Mods/preserve/content/config/preserve/heroes/S_Aegrenal.json` 新增高阶水系法术和独立专家水系bonus；保留吟唱、开场17回合及每15级增加施法次数的成长。
+- 初版曾纳入三种召唤夺心魔，随后按用户要求全部移除，最终为除夺心魔外的12个高阶水系法术ID：10个实际已学（含吟唱）加2个特殊授权（双镜像、惊恐万状）。不含生物能力，不额外赠送低级水系法术。
+- 修正把传递依赖误当引用权限的检查器错误：`preserve/mod.json` 新增 `hota.cove`、`tartarus`、`courtyard`、`newoldspells+` 直接依赖，原有依赖保留；撤销仅为夺心魔宝物版增加的 `hota.artifacts` 直接依赖。
+- 描述、快照和 `patches/check_aegrenal_water_magic.py` 已同步，4项反向静态测试通过；无需编译，未做实机验收。
+
+### 加布里埃尔：补记最初的高阶土系改动
+
+- 提交 `297d2570`。原英雄文件 `Hero3Expasion1.83/Mods/cathedral/Content/config/cathedral/heroes/Sveneld.json` 保留迟缓大法，新增9个普通4、5级土系已学法术，另授权惊恐万状、流星火雨魔杖；共11个高阶土系ID，含迟缓大法共10个实际已学法术。
+- 新增无技能前置的专家土系bonus；保留敌方幸运-2、圣灵佑佐伤害成长、全体吸血鬼化特长、开场圣灵佑佐与吸血鬼化各50回合。魔杖版仍为英雄永久授权，不需要宝物，也未设置宝物的8次充能限制。
+- `cathedral/mod.json` 保留 `newoldspells+`，新增法术所需的 `tidesofwar`，后续符文技能再新增 `hota.bulwark` 直接依赖。此前日志只写初级土系改符文，漏记高阶法术与专家土系的新增过程；初始技能最终状态见后面的专门条目。
+- 描述、tooltip、快照和 `patches/check_gabriel_earth_magic.py` 已同步，当前5项反向静态测试通过；无需编译，未做实机验收。
+
+### 罗兰德：升级目标改为骑士，加入骑兵来源
+
+- 提交 `3b57d43f`，主文件 `Hero3Expasion1.83/config/heroes/special.json`。四项升级目标由 `core:cavalier`（骑兵）改为 `core:champion`（骑士），并新增骑兵到骑士；最终可将僧侣、祭司、剑士、十字军和骑兵升级为骑士。
+- 原兵种特长仍以骑兵为基础覆盖骑兵、骑士及后续升级形态，速度+1保留；仍按升级差价规则收费。两处描述覆盖已同步，纯名称修订不另外计能力新增。
+
+### 吟唱：解除特殊标记与分档增强
+
+- 提交 `8b6ad54a`、`4d82642a`，文件 `Hero3Expasion1.83/Mods/preserve/content/config/preserve/NewOldSpells/choir.json`。`flags.special` 从true改为false，不再受特殊法术的普通学习／施放限制；默认行会出现率仍为0，不等于自动在行会出现。
+- 普通／初级／中级／专家分别增加全体士气与幸运1／2／3／4点，使己方英雄施法固定减耗5／6／7／8点；各档自身耗蓝为0，保留永久持续和 `cumulative=false`，实际士气、幸运仍受上下限与目标限制约束。
+- 早期“各档统一+1、减耗5”是2026-09-20阶段记录，不代表现在；经用户确认，本次仅更正 `LSF版本改动.md` 当前效果、说明及快照，不修改法术。学术传授仍须实际已学且满足双方技能与等级条件。
+
+### 迟缓秘法：解除特殊法术标记
+
+- 提交 `8b6ad54a`，文件 `Hero3Expasion1.83/Mods/New Pavilion/Mods/New Pavillion/Content/spellsPavilion/specSlow.json`。法术 `new pavilion.new pavillion:specialSlowPav` 的 `flags.special` 从true改为false，其余内容在该提交中仅整理格式，语义不变。
+- 不会自动把仅有 `SPELL` 授权的英雄变成实际已学，也不保证任意英雄可以用学术传授。
+
+### 妖精呼唤：召唤单位战后保留
+
+- 提交 `cfd257a6`，文件 `Hero3Expasion1.83/Mods/tidesOfWar/content/config/spells/extraEffect/con01eff.json`。内部生物能力 `tidesofwar:con01eff` 的 `core:summon.permanent` 从false改为true，目标仍为妖精 `tidesofwar:nwCon01`；数量、费用等不变。
+- 配置意图为召唤单位战后保留；不是英雄通用高阶法术。本次只核对提交与当前文件，不新增实机验证结论。
+
+### 二进制替换来源（不另计新功能）
+
+- 提交 `3b57d43f` 还替换了12个EXE/DLL，用户确认属于此前编译更新的“透视大气显示加点建筑”功能，不重复算作新引擎功能。本次未重新编译、部署或复核对应构建号／哈希，不编造新的运行验收结论。
+
 ## 加布里埃尔：初级土系改为初级符文学（2026-12-29）
 
 - 在 `Hero3Expasion1.83/Mods/cathedral/Content/config/cathedral/heroes/Sveneld.json` 中，将初始初级土系魔法替换为初级符文学（`hota.bulwark:runes`）；初级智慧术保留。

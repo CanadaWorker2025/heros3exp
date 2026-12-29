@@ -31,6 +31,12 @@
 
 ## 英雄改动
 
+### 沃甘德西（`courtyard:10vogundessi`）
+
+- 改动概况（2026-12-29）：金币特长由每日 `50×英雄等级` 提高为 `500×英雄等级`；例如20级每日额外10000金币，不含理财术等其他收入。
+- 实际配置：`Mods/Courtyard/Content/config/courtyard/heroes/Vogundessi.json`，`GENERATE_RESOURCE`、`resource.gold`、`val: 500`、`TIMES_HERO_LEVEL`。保留其他初始设置；描述同步在同目录 `heroTexts.json`，由 Courtyard 注册。
+- 本次按用户数值更新同步文本，不改引擎、无须编译。静态核对通过，未进行游戏内验收；旧存档英雄的已初始化特长不保证随配置更新。
+
 统一语义：通用兵种特长成长默认40%，通用辅助技能特长每级相对增强10%，显式stepSize或自定义bonus可例外。`TIMES_HERO_LEVEL`为随等级增长；`TIMES_HERO_LEVEL_DIVIDE_STACK_LEVEL`还除以兵种等级。`OPENING_BATTLE_SPELL.val`是持续回合，`addInfo=3`是专家级，缺省也按专家处理；`SPELL.val`是手动施法最低熟练度，0／1／2／3分别无／初／中／专家，不能与开场持续时间混淆。
 
 分类原则：本章只按英雄记录能力或其他独立配置变化；如果只有special从true改为false，则合并到“放开默认特殊英雄限制”列表，不逐人展开原有能力。不收录纯文字修订。通用兵种成长40%、通用辅助技能特长每级10%统一记入“全局参数”，不逐人重复列条目。保留英雄的完整状态可以包含原有通用特长；当前说明与描述检查仅用于解释、核对实际功能，不作为独立改动。
@@ -1880,17 +1886,20 @@
 
 **改动概况**
 
+- 初始拥有全部11个4、5级风系英雄法术ID，包含用户确认加入的泰坦之箭；原有祈祷继续保留。
+- 无需学习风系魔法，所有风系法术均按专家级施放，不额外赠送其他低级风系法术。
 - 开场为己方全体施放祈祷，持续时间由10回合延长到50回合。
 - 新增野怪加入判定+4，不等于加入概率直接提高4%。
 - 原有和平之歌和祈祷特长保留，祈祷本身的分档规则没有在这次重做。
 
 **改动性质**：配置／能力或可用性调整（含后续文字维护）。
 
-**最终效果与范围**：保留和平之歌与祈祷特长；开场全体祈祷50回合，野怪加入判定+4（不是直接+4%必加入）。祈祷的额外兵种分档增强来自 spellsNew.json，不能用英雄specialty#override抹掉已有bonus。
+**最终效果与范围**：原英雄文件新增高阶风系法术与独立专家风系熟练度。保留和平之歌与祈祷特长；开场全体祈祷50回合，野怪加入判定+4（不是直接+4%必加入）。祈祷的额外兵种分档增强来自 spellsNew.json，不能用英雄specialty#override抹掉已有bonus。
 
 - 可用性：`special=false`（缺省按非特殊）；职业：`philosopher`。地图英雄白名单仍可能禁用。
 - 初始技能：[{"level":"basic","skill":"wisdom"},{"level":"basic","skill":"logistics"}]。
-- 初始法术书：["pacifism","prayer"]。授予整系施法权限与显式已学法术书不是同一件事。
+- 初始实际已学10个法术：保留和平之歌、祈祷，新增8个普通4、5级风系法术；另新增泰坦之箭和惊恐万状两个专属 `SPELL` 授权，显示在魔法书，但不视为普通已学法术用于学术传授。
+- 原有初级智慧术、初级后勤术不变，不需要学习风系技能；后续另行学会的低级风系法术同样按专家级施放。
 
 | 特长项 | 中文解释与最终参数 |
 |---|---|
@@ -1899,21 +1908,51 @@
 | `prayer` | 特殊附魔特长 `SPECIAL_PECULIAR_ENCHANT`；对象／属性：`"spell.prayer"`；附加参数：`0` |
 | `choir` | 开场自动施法 `OPENING_BATTLE_SPELL`；对象／属性：`"spell.prayer"`；值：`50`；数值方式：`"BASE_NUMBER"` |
 | `bind` | 授予施法权限／熟练度 `SPELL`；对象／属性：`"spell.prayer"`；值：`1`；数值方式：`"BASE_NUMBER"` |
+| `airMagicExpert` | `MAGIC_SCHOOL_SKILL`，`subtype=spellSchool.air`，`val=3`，`BASE_NUMBER`；无技能、等级或地形前置条件 |
+| `titanBolt / fear` | `SPELL`，分别授权 `core:spell.titanBolt`、`newoldspells+:spell.oh3Fear`，均 `val=3`、`BASE_NUMBER` |
 
-**描述检查**：已读取最终覆盖后的描述；未发现本轮规则可确认的通用成长／文本缺失问题。复杂自定义特长仍需对照下方参数和实战，不等于完整验收。
+**描述检查**：heroTexts原描述及specialtyDescriptions最终覆盖已同步，tooltip也已更新；原有特长名称、部队、技能、图标和5项bonus保留。静态检查不等于实机验收。
 
 - 当前特长名：和平之歌。
-- 当前说明：可以施放最高等级的和平之歌魔法；保留祈祷特长，开场为己方全体施放祈祷，持续50回合。游荡生物加入判定额外+4（不是加入概率提高4%）。
-- 当前tooltip：Spell Bonus: Pacifism
+- 当前说明：拥有全部4、5级风系英雄法术（含泰坦之箭等特殊法术，不含生物能力）。无需学习风系魔法，所有风系法术均按专家级施放。可以施放最高等级的和平之歌魔法；保留祈祷特长，开场为己方全体施放祈祷，持续50回合。游荡生物加入判定额外+4（不是加入概率提高4%）。
+- 当前tooltip：和平之歌：高阶风系法术、专家风系、开场祈祷50回合及野怪加入判定+4。
 
 **文件与覆盖顺序**：
 
+- 能力维护：`Hero3Expasion1.83/Mods/Courtyard/Content/config/courtyard/heroes/Ekaterina.json`；注册入口 `Mods/Courtyard/mod.json`。原英雄文件修改，不新增覆盖模组。
 - [Hero3Expasion1.83/Mods/Courtyard/Content/config/courtyard/heroes/heroTexts.json](<Hero3Expasion1.83/Mods/Courtyard/Content/config/courtyard/heroes/heroTexts.json>)
 - [Hero3Expasion1.83/Mods/extra creatures specialty/content/config/heroes/specialtyDescriptions.json](<Hero3Expasion1.83/Mods/extra creatures specialty/content/config/heroes/specialtyDescriptions.json>)
+
+
+**4、5级风系法术清单（2026-12-29）**
+
+| 等级 | 名称 | 完整ID | 获取方式 |
+|---|---|---|---|
+| 4 | 连锁闪电 | `core:chainLightning` | 初始已学 |
+| 4 | 反戈一击 | `core:counterstrike` | 初始已学 |
+| 4 | 和平之歌 | `courtyard:pacifism` | 原有已学和专家授权保留 |
+| 5 | 召唤气元素 | `core:airElemental` | 初始已学 |
+| 5 | 异次元之门 | `core:dimensionDoor` | 初始已学，冒险法术 |
+| 5 | 飞行奇术 | `core:fly` | 初始已学，冒险法术 |
+| 5 | 魔法神镜 | `core:magicMirror` | 初始已学 |
+| 5 | 沉睡魔咒 | `asylum:seduce` | 初始已学 |
+| 5 | 傀儡大师 | `newoldspells+:puppetMaster` | 初始已学 |
+| 5 | 泰坦之箭 | `core:titanBolt` | 专属SPELL授权，已征得用户同意 |
+| 5 | 惊恐万状 | `newoldspells+:oh3Fear` | 专属SPELL授权，四系法术包含风系 |
+
+原有非风系祈祷 `core:prayer` 保留；其原有授权与开场施放不变。用户确认保留泰坦之箭零耗蓝宝物法术的英雄永久授权，不要求装备对应宝物，仍占用正常施法次数。各法术原有目标、范围、免疫、次数限制与其他规则不改动。排除4个生物能力：`cathedral:conviction`、`cathedral:punishment`、`fairy:frPacifism`、`hota.factory:teslaLightning`。
+
+**依赖、验证与生效**
+
+- 梦境原有直接依赖保留，新增 `asylum`、`newoldspells+` 两项直接依赖；按当前加载模组检查无依赖环。不能把传递依赖链当作ID引用权限。
+- 可重复执行：`python -B patches/check_ekaterina_air_magic.py`，可用 `--log` 指定最近完整启动日志。按实际加载注册入口及跨模组合并、原版法术表重建当前326个法术，目标11个风系ID无遗漏；含原有祈祷共10个实际已学法术，另新增2个特殊授权。
+- 四项内存反向测试：删除飞行奇术、取消专家风系、删除泰坦之箭授权、移除 `asylum` 直接依赖，均能检出。检查原描述与最终覆盖一致，合并快照与下方JSON一致。
+- 无需编译。重启后以新地图、新英雄实例验证；旧存档不保证自动补齐已学法术和特长。未启动游戏做实机验收。未来新增法术需重新运行检查器并更新静态列表。
 
 <details>
 <summary>该英雄的逐次改动详情（旧值 → 新值）</summary>
 
+- 2026-12-29：原有和平之歌、祈祷及全部5项bonus保留；新增8个普通已学法术、2个特殊授权和专家风系bonus，补齐2项直接依赖，同步原描述和最终覆盖。泰坦之箭纳入范围已由用户明确确认。
 - 2026-06-14 `3731a2cd`：`skills`：`[{"level":"basic","skill":"wisdom"},{"level":"basic","skill":"scouting"}]` → `[{"level":"basic","skill":"wisdom"},{"level":"basic","skill":"logistics"}]`；`specialty.bonuses.bind.subtype`：`null` → `"spell.prayer"`；`specialty.bonuses.bind.type`：`null` → `"SPELL"`；`specialty.bonuses.bind.val`：`null` → `1`；`specialty.bonuses.bind.valueType`：`null` → `"BASE_NUMBER"`；`specialty.bonuses.choir.subtype`：`null` → `"spell.prayer"`；`specialty.bonuses.choir.type`：`null` → `"OPENING_BATTLE_SPELL"`；`specialty.bonuses.choir.val`：`null` → `10`；`specialty.bonuses.choir.valueType`：`null` → `"BASE_NUMBER"`；`specialty.bonuses.prayer.addInfo`：`null` → `0`；`specialty.bonuses.prayer.subtype`：`null` → `"spell.prayer"`；`specialty.bonuses.prayer.type`：`null` → `"SPECIAL_PECULIAR_ENCHANT"`；`spellbook`：`["pacifism"]` → `["pacifism","prayer"]`。
 - 2026-08-09 `0fdf143e`：`specialty.bonuses.choir.val`：`10` → `50`；`specialty.bonuses.diplomaBonus.type`：`null` → `"WANDERING_CREATURES_JOIN_BONUS"`；`specialty.bonuses.diplomaBonus.val`：`null` → `4`；`specialty.bonuses.diplomaBonus.valueType`：`null` → `"BASE_NUMBER"`。
 
@@ -1962,11 +2001,37 @@
  ],
  "spellbook": [
   "pacifism",
-  "prayer"
+  "prayer",
+  "core:chainLightning",
+  "core:counterstrike",
+  "core:dimensionDoor",
+  "core:fly",
+  "core:magicMirror",
+  "core:airElemental",
+  "asylum:seduce",
+  "newoldspells+:puppetMaster"
  ],
  "battleImage": "courtyard/heroes/CourtAlice.def",
  "specialty": {
   "bonuses": {
+   "airMagicExpert": {
+    "type": "MAGIC_SCHOOL_SKILL",
+    "subtype": "spellSchool.air",
+    "val": 3,
+    "valueType": "BASE_NUMBER"
+   },
+   "titanBolt": {
+    "type": "SPELL",
+    "subtype": "core:spell.titanBolt",
+    "val": 3,
+    "valueType": "BASE_NUMBER"
+   },
+   "fear": {
+    "type": "SPELL",
+    "subtype": "newoldspells+:spell.oh3Fear",
+    "val": 3,
+    "valueType": "BASE_NUMBER"
+   },
    "diplomaBonus": {
     "type": "WANDERING_CREATURES_JOIN_BONUS",
     "val": 4,
@@ -2001,9 +2066,9 @@
   "biography": "作为一个铁匠的女儿，叶卡捷琳娜自小就对炼金术感兴趣。为了追寻神奇的力量，她离开了父母和年幼的妹妹，来到布拉卡达学习炼金术。但当她认为布拉卡达人并不看重炼金术的成果的时候，她离开了。最终她来到了拉尼亚追寻自己的梦想。",
   "name": "叶卡捷琳娜",
   "specialty": {
-   "description": "可以施放最高等级的和平之歌魔法；保留祈祷特长，开场为己方全体施放祈祷，持续50回合。游荡生物加入判定额外+4（不是加入概率提高4%）。",
+   "description": "拥有全部4、5级风系英雄法术（含泰坦之箭等特殊法术，不含生物能力）。无需学习风系魔法，所有风系法术均按专家级施放。可以施放最高等级的和平之歌魔法；保留祈祷特长，开场为己方全体施放祈祷，持续50回合。游荡生物加入判定额外+4（不是加入概率提高4%）。",
    "name": "和平之歌",
-   "tooltip": "Spell Bonus: Pacifism"
+   "tooltip": "和平之歌：高阶风系法术、专家风系、开场祈祷50回合及野怪加入判定+4。"
   }
  }
 }
@@ -8189,22 +8254,22 @@
 
 **改动概况**
 
-- 吟唱效果统一为己方全体士气+1、幸运+1，并让己方英雄每次施法少消耗5点魔法。
+- 吟唱按普通／初级／中级／专家分档增加己方全体士气与幸运：+1／+2／+3／+4；己方英雄施法固定减耗5／6／7／8。
 - 效果在本场战斗中永久保留，同一法术不重复叠加。
 - 各熟练度统一使用新的持续效果写法。
 
-**最终效果与范围**：吟唱：己方全体永久士气+1、幸运+1，友方英雄施法固定减耗5，不重复叠加。所有熟练度统一core:timed，描述已同步。
+**最终效果与范围**：普通／初级／中级／专家分别增加全体士气与幸运1／2／3／4点，己方英雄施法固定减耗5／6／7／8，均零耗蓝，不重复叠加；使用core:timed永久效果，实际士气、幸运仍受游戏上下限限制。`flags.special=false`，不再受特殊法术普通学习／施放限制，默认行会出现率仍为0。
 
 | 熟练度 | 消耗 | power | 范围 | 效果 | 当前描述 |
 |---|---|---|---|---|---|
 | 普通 | 0 | 10 | `X` | {"effects":{},"battleEffects":{"choirBuff":{"type":"core:timed","cumulative":false,"bonus":{"morale":{"type":"MORALE","val":1,"duration":"PERMANENT"},"luck":{"type":"LUCK","val":1,"duration":"PERMANENT"},"reduceSpellCost":{"type":"CHANGES_SPELL_COST_FOR_ALLY","val":5,"duration":"PERMANENT"}}}}} | {吟唱}<br><br>提升全员1点士气和运气，并使己方英雄施法消耗减少5点。 |
-| 初级 | 0 | 10 | `X` | {"effects":{},"battleEffects":{"choirBuff":{"type":"core:timed","cumulative":false,"bonus":{"morale":{"type":"MORALE","val":1,"duration":"PERMANENT"},"luck":{"type":"LUCK","val":1,"duration":"PERMANENT"},"reduceSpellCost":{"type":"CHANGES_SPELL_COST_FOR_ALLY","val":5,"duration":"PERMANENT"}}}}} | {初级吟唱}<br><br>提升全员1点士气和运气，并使己方英雄施法消耗减少5点。 |
-| 中级 | 0 | 10 | `X` | {"effects":{},"battleEffects":{"choirBuff":{"type":"core:timed","cumulative":false,"bonus":{"morale":{"type":"MORALE","val":1,"duration":"PERMANENT"},"luck":{"type":"LUCK","val":1,"duration":"PERMANENT"},"reduceSpellCost":{"type":"CHANGES_SPELL_COST_FOR_ALLY","val":5,"duration":"PERMANENT"}}}}} | {中级吟唱}<br><br>提升全员1点士气和运气，并使己方英雄施法消耗减少5点。 |
-| 专家 | 0 | 10 | `X` | {"effects":{},"battleEffects":{"choirBuff":{"type":"core:timed","cumulative":false,"bonus":{"morale":{"type":"MORALE","val":1,"duration":"PERMANENT"},"luck":{"type":"LUCK","val":1,"duration":"PERMANENT"},"reduceSpellCost":{"type":"CHANGES_SPELL_COST_FOR_ALLY","val":5,"duration":"PERMANENT"}}}}} | {高级吟唱}<br><br>提升全员1点士气和运气，并使己方英雄施法消耗减少5点。 |
+| 初级 | 0 | 10 | `X` | {"effects":{},"battleEffects":{"choirBuff":{"type":"core:timed","cumulative":false,"bonus":{"morale":{"type":"MORALE","val":2,"duration":"PERMANENT"},"luck":{"type":"LUCK","val":2,"duration":"PERMANENT"},"reduceSpellCost":{"type":"CHANGES_SPELL_COST_FOR_ALLY","val":6,"duration":"PERMANENT"}}}}} | {初级吟唱}<br><br>提升全员2点士气和运气，并使己方英雄施法消耗减少6点。 |
+| 中级 | 0 | 10 | `X` | {"effects":{},"battleEffects":{"choirBuff":{"type":"core:timed","cumulative":false,"bonus":{"morale":{"type":"MORALE","val":3,"duration":"PERMANENT"},"luck":{"type":"LUCK","val":3,"duration":"PERMANENT"},"reduceSpellCost":{"type":"CHANGES_SPELL_COST_FOR_ALLY","val":7,"duration":"PERMANENT"}}}}} | {中级吟唱}<br><br>提升全员3点士气和运气，并使己方英雄施法消耗减少7点。 |
+| 专家 | 0 | 10 | `X` | {"effects":{},"battleEffects":{"choirBuff":{"type":"core:timed","cumulative":false,"bonus":{"morale":{"type":"MORALE","val":4,"duration":"PERMANENT"},"luck":{"type":"LUCK","val":4,"duration":"PERMANENT"},"reduceSpellCost":{"type":"CHANGES_SPELL_COST_FOR_ALLY","val":8,"duration":"PERMANENT"}}}}} | {高级吟唱}<br><br>提升全员4点士气和运气，并使己方英雄施法消耗减少8点。 |
 
 **目标条件**：`{"noneOf":{"bonus.MIND_IMMUNITY":"normal","bonus.NON_LIVING":"normal","bonus.MECHANICAL":"normal","bonus.SIEGE_WEAPON":"absolute","bonus.UNDEAD":"absolute"}}`。
 
-**描述检查**：各熟练度已同步为士气+1、幸运+1、减耗5。
+**描述检查**：按2026-12-26提交和当前文件校对，四档说明与效果一致。此前版本文档停留在全等级+1／减耗5，本次经用户确认仅更正当前说明与快照，不改法术文件；旧阶段历史保留。
 
 **文件与覆盖顺序**：
 
@@ -8213,6 +8278,8 @@
 <details>
 <summary>法术改动历史</summary>
 
+- 2026-12-26 `8b6ad54a`：`flags.special` 改为false；初级士气／幸运+2、减耗6，中级+3、减耗7。
+- 2026-12-26 `4d82642a`：专家改为士气／幸运+4、减耗8。普通仍+1、减耗5。
 - 2026-09-20 `5f3feea3`：`levels.advanced.battleEffects.choirBuff.bonus.luck.duration`：`null` → `"PERMANENT"`；`levels.advanced.battleEffects.choirBuff.bonus.luck.type`：`null` → `"LUCK"`；`levels.advanced.battleEffects.choirBuff.bonus.luck.val`：`null` → `1`；`levels.advanced.battleEffects.choirBuff.bonus.morale.duration`：`null` → `"PERMANENT"`；`levels.advanced.battleEffects.choirBuff.bonus.morale.type`：`null` → `"MORALE"`；`levels.advanced.battleEffects.choirBuff.bonus.morale.val`：`null` → `1`；`levels.advanced.battleEffects.choirBuff.bonus.reduceSpellCost.duration`：`null` → `"PERMANENT"`；`levels.advanced.battleEffects.choirBuff.bonus.reduceSpellCost.type`：`null` → `"CHANGES_SPELL_COST_FOR_ALLY"`；`levels.advanced.battleEffects.choirBuff.bonus.reduceSpellCost.val`：`null` → `5`；`levels.advanced.battleEffects.choirBuff.cumulative`：`null` → `false`；`levels.advanced.battleEffects.choirBuff.type`：`null` → `"core:timed"`；`levels.advanced.description`：`"{中级吟唱}\r\n\r\n提升全员2点士气和运气。"` → `"{中级吟唱}\r\n\r\n提升全员1点士气和运气，并使己方英雄施法消耗减少5点。"`；`levels.advanced.effects.luck.duration`：`"PERMANENT"` → `null`；`levels.advanced.effects.luck.type`：`"LUCK"` → `null`；`levels.advanced.effects.luck.val`：`1` → `null`；`levels.advanced.effects.morale.duration`：`"PERMANENT"` → `null`；`levels.advanced.effects.morale.type`：`"MORALE"` → `null`；`levels.advanced.effects.morale.val`：`1` → `null`；`levels.basic.battleEffects.choirBuff.bonus.luck.duration`：`null` → `"PERMANENT"`；`levels.basic.battleEffects.choirBuff.bonus.luck.type`：`null` → `"LUCK"`；`levels.basic.battleEffects.choirBuff.bonus.luck.val`：`null` → `1`；`levels.basic.battleEffects.choirBuff.bonus.morale.duration`：`null` → `"PERMANENT"`；`levels.basic.battleEffects.choirBuff.bonus.morale.type`：`null` → `"MORALE"`；`levels.basic.battleEffects.choirBuff.bonus.morale.val`：`null` → `1`；`levels.basic.battleEffects.choirBuff.bonus.reduceSpellCost.duration`：`null` → `"PERMANENT"`；`levels.basic.battleEffects.choirBuff.bonus.reduceSpellCost.type`：`null` → `"CHANGES_SPELL_COST_FOR_ALLY"`；`levels.basic.battleEffects.choirBuff.bonus.reduceSpellCost.val`：`null` → `5`；`levels.basic.battleEffects.choirBuff.cumulative`：`null` → `false`；`levels.basic.battleEffects.choirBuff.type`：`null` → `"core:timed"`；`levels.basic.description`：`"{初级吟唱}\r\n\r\n提升全员1点士气和运气。"` → `"{初级吟唱}\r\n\r\n提升全员1点士气和运气，并使己方英雄施法消耗减少5点。"`；`levels.basic.effects.luck.duration`：`"PERMANENT"` → `null`；`levels.basic.effects.luck.type`：`"LUCK"` → `null`；`levels.basic.effects.luck.val`：`1` → `null`；`levels.basic.effects.morale.duration`：`"PERMANENT"` → `null`；`levels.basic.effects.morale.type`：`"MORALE"` → `null`；`levels.basic.effects.morale.val`：`1` → `null`；`levels.expert.battleEffects.choirBuff.bonus.luck.duration`：`null` → `"PERMANENT"`；`levels.expert.battleEffects.choirBuff.bonus.luck.type`：`null` → `"LUCK"`；`levels.expert.battleEffects.choirBuff.bonus.luck.val`：`null` → `1`；`levels.expert.battleEffects.choirBuff.bonus.morale.duration`：`null` → `"PERMANENT"`；`levels.expert.battleEffects.choirBuff.bonus.morale.type`：`null` → `"MORALE"`；`levels.expert.battleEffects.choirBuff.bonus.morale.val`：`null` → `1`；`levels.expert.battleEffects.choirBuff.bonus.reduceSpellCost.duration`：`null` → `"PERMANENT"`；`levels.expert.battleEffects.choirBuff.bonus.reduceSpellCost.type`：`null` → `"CHANGES_SPELL_COST_FOR_ALLY"`；`levels.expert.battleEffects.choirBuff.bonus.reduceSpellCost.val`：`null` → `5`；`levels.expert.battleEffects.choirBuff.cumulative`：`null` → `false`；`levels.expert.battleEffects.choirBuff.type`：`null` → `"core:timed"`；`levels.expert.description`：`"{高级吟唱}\r\n\r\n提升全员3点士气和运气。"` → `"{高级吟唱}\r\n\r\n提升全员1点士气和运气，并使己方英雄施法消耗减少5点。"`；`levels.expert.effects.luck.duration`：`"PERMANENT"` → `null`；`levels.expert.effects.luck.type`：`"LUCK"` → `null`；`levels.expert.effects.luck.val`：`1` → `null`；`levels.expert.effects.morale.duration`：`"PERMANENT"` → `null`；`levels.expert.effects.morale.type`：`"MORALE"` → `null`；`levels.expert.effects.morale.val`：`1` → `null`；`levels.none.battleEffects.choirBuff.bonus.luck.duration`：`null` → `"PERMANENT"`；`levels.none.battleEffects.choirBuff.bonus.luck.type`：`null` → `"LUCK"`；`levels.none.battleEffects.choirBuff.bonus.luck.val`：`null` → `1`；`levels.none.battleEffects.choirBuff.bonus.morale.duration`：`null` → `"PERMANENT"`；`levels.none.battleEffects.choirBuff.bonus.morale.type`：`null` → `"MORALE"`；`levels.none.battleEffects.choirBuff.bonus.morale.val`：`null` → `1`；`levels.none.battleEffects.choirBuff.bonus.reduceSpellCost.duration`：`null` → `"PERMANENT"`；`levels.none.battleEffects.choirBuff.bonus.reduceSpellCost.type`：`null` → `"CHANGES_SPELL_COST_FOR_ALLY"`；`levels.none.battleEffects.choirBuff.bonus.reduceSpellCost.val`：`null` → `5`；`levels.none.battleEffects.choirBuff.cumulative`：`null` → `false`；`levels.none.battleEffects.choirBuff.type`：`null` → `"core:timed"`；`levels.none.description`：`"{吟唱}\r\n\r\n提升全员1点士气和运气。"` → `"{吟唱}\r\n\r\n提升全员1点士气和运气，并使己方英雄施法消耗减少5点。"`；`levels.none.effects.luck.duration`：`"PERMANENT"` → `null`；`levels.none.effects.luck.type`：`"LUCK"` → `null`；`levels.none.effects.luck.val`：`1` → `null`；`levels.none.effects.morale.duration`：`"PERMANENT"` → `null`；`levels.none.effects.morale.type`：`"MORALE"` → `null`；`levels.none.effects.morale.val`：`1` → `null`。
 
 </details>
@@ -8245,7 +8312,7 @@
   ]
  },
  "flags": {
-  "special": true,
+  "special": false,
   "positive": true
  },
  "graphics": {
@@ -8303,7 +8370,7 @@
    }
   },
   "basic": {
-   "description": "{初级吟唱}\r\n\r\n提升全员1点士气和运气，并使己方英雄施法消耗减少5点。",
+   "description": "{初级吟唱}\r\n\r\n提升全员2点士气和运气，并使己方英雄施法消耗减少6点。",
    "cost": 0,
    "battleEffects": {
     "choirBuff": {
@@ -8312,17 +8379,17 @@
      "bonus": {
       "morale": {
        "type": "MORALE",
-       "val": 1,
+       "val": 2,
        "duration": "PERMANENT"
       },
       "luck": {
        "type": "LUCK",
-       "val": 1,
+       "val": 2,
        "duration": "PERMANENT"
       },
       "reduceSpellCost": {
        "type": "CHANGES_SPELL_COST_FOR_ALLY",
-       "val": 5,
+       "val": 6,
        "duration": "PERMANENT"
       }
      }
@@ -8330,7 +8397,7 @@
    }
   },
   "advanced": {
-   "description": "{中级吟唱}\r\n\r\n提升全员1点士气和运气，并使己方英雄施法消耗减少5点。",
+   "description": "{中级吟唱}\r\n\r\n提升全员3点士气和运气，并使己方英雄施法消耗减少7点。",
    "cost": 0,
    "battleEffects": {
     "choirBuff": {
@@ -8339,17 +8406,17 @@
      "bonus": {
       "morale": {
        "type": "MORALE",
-       "val": 1,
+       "val": 3,
        "duration": "PERMANENT"
       },
       "luck": {
        "type": "LUCK",
-       "val": 1,
+       "val": 3,
        "duration": "PERMANENT"
       },
       "reduceSpellCost": {
        "type": "CHANGES_SPELL_COST_FOR_ALLY",
-       "val": 5,
+       "val": 7,
        "duration": "PERMANENT"
       }
      }
@@ -8357,7 +8424,7 @@
    }
   },
   "expert": {
-   "description": "{高级吟唱}\r\n\r\n提升全员1点士气和运气，并使己方英雄施法消耗减少5点。",
+   "description": "{高级吟唱}\r\n\r\n提升全员4点士气和运气，并使己方英雄施法消耗减少8点。",
    "cost": 0,
    "battleEffects": {
     "choirBuff": {
@@ -8366,17 +8433,17 @@
      "bonus": {
       "morale": {
        "type": "MORALE",
-       "val": 1,
+       "val": 4,
        "duration": "PERMANENT"
       },
       "luck": {
        "type": "LUCK",
-       "val": 1,
+       "val": 4,
        "duration": "PERMANENT"
       },
       "reduceSpellCost": {
        "type": "CHANGES_SPELL_COST_FOR_ALLY",
-       "val": 5,
+       "val": 8,
        "duration": "PERMANENT"
       }
      }

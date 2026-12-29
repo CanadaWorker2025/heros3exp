@@ -16,11 +16,37 @@
 		"skills" : [ { "level" : "basic", "skill" : "wisdom" }, { "level" : "basic", "skill" : "logistics" } ],
 		"spellbook" :
 		[
-			"pacifism","prayer"
+			"pacifism","prayer",
+			"core:chainLightning",
+			"core:counterstrike",
+			"core:dimensionDoor",
+			"core:fly",
+			"core:magicMirror",
+			"core:airElemental",
+			"asylum:seduce",
+			"newoldspells+:puppetMaster"
 		],
 		"battleImage" :"courtyard/heroes/CourtAlice.def",
 		"specialty" : {
 			"bonuses" : {
+				"airMagicExpert" : {
+					"type" : "MAGIC_SCHOOL_SKILL",
+					"subtype" : "spellSchool.air",
+					"val" : 3,
+					"valueType" : "BASE_NUMBER"
+				},
+				"titanBolt" : {
+					"type" : "SPELL",
+					"subtype" : "core:spell.titanBolt",
+					"val" : 3,
+					"valueType" : "BASE_NUMBER"
+				},
+				"fear" : {
+					"type" : "SPELL",
+					"subtype" : "newoldspells+:spell.oh3Fear",
+					"val" : 3,
+					"valueType" : "BASE_NUMBER"
+				},
 				"diplomaBonus" : {
 						"type" : "WANDERING_CREATURES_JOIN_BONUS",
 						"val" : 4,

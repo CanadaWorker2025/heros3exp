@@ -23,7 +23,7 @@
 			"manaRegen" : {
 				"type" : "GENERATE_RESOURCE",
 				"subtype" : "resource.gold",
-				"val" : 50,
+				"val" : 500,
 				"updater" : "TIMES_HERO_LEVEL"
 				}
 			}

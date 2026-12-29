@@ -36,3 +36,14 @@ with basic Runes (`hota.bulwark:runes`) while expert Earth remains an independen
 bonus. Five in-memory negative controls cover missing spells, mastery, special
 grants, direct dependencies and initial Runes. Creature abilities are excluded.
 This does not verify gameplay.
+
+## Ekaterina Air magic audit
+
+Run `python -B patches/check_ekaterina_air_magic.py`, optionally with `--log PATH`.
+It checks all loaded level 4/5 Air hero spells, independent expert Air mastery,
+direct provider dependencies, the five original bonuses and starting skills,
+matching source/final descriptions, and the version-notes snapshot. Titan's
+Lightning Bolt is included by explicit user approval, with a permanent SPELL
+grant instead of requiring the artifact. Four in-memory negative controls cover
+missing spells, mastery, Titan authorization and direct dependencies. This is
+a static audit, not gameplay verification; it does not write user data.
