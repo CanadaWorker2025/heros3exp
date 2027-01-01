@@ -5788,6 +5788,27 @@
 
 法术以ID为准，不用相近中文名猜测。下表熟练度效果已继承levels.base；普通等级为none，初级为basic。原版名称、基础消耗和说明同时读取SPTRAITS；快照保留实际目标条件、效果类型、范围、音效与图标。
 
+### 百发百中（`core:precision`）
+
+**改动概况**
+
+- 中级和专家气系的远程攻击力加成从＋6提高到＋9。加成固定，不随英雄力量变化，也不影响近战攻击。
+
+| 气系熟练度 | 原加成 | 当前加成 | 施法范围 |
+| --- | ---: | ---: | --- |
+| 未学／初级 | +3 | +3 | 单队友方射手 |
+| 中级 | +6 | +9 | 单队友方射手 |
+| 专家 | +6 | +9 | 全体符合条件的友方射手 |
+
+- 在 `Hero3Expasion1.83/config/spells/timed.json` 的 `precision.levels` 下，`advanced` 和 `expert` 的 `effects.primarySkill.val` 均改为9。保留 `ONLY_DISTANCE_FIGHT` 和射手限制。已静态核对，未实机验证。
+
+### 烈火神盾（`core:fireShield`）
+
+**改动概况**
+
+- 专家火系由单队友军改为全体符合条件的友军。未学、初级和中级仍为单队友军，近战反伤比例和持续时间规则不变。
+- 在 `Hero3Expasion1.83/config/spells/timed.json` 中新增 `fireShield.levels.expert.range = "X"`，其余等级沿用 `base.range = "0"`。已静态核对，未实机验证。
+
 ### 死亡波纹（`core:deathRipple`）与亡灵杀手（`core:destroyUndead`）
 
 **改动概况**

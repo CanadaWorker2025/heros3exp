@@ -1,5 +1,11 @@
 # LSF Update Log
 
+## 百发百中与烈火神盾（2027-01-01）
+
+- 百发百中（`core:precision`）中级和专家气系的远程攻击力固定加成从＋6提高到＋9，未学和初级仍为＋3。中级仍作用于单队友方射手，专家仍作用于全体符合条件的友方射手。
+- 补记提交 `dee49027` 中的烈火神盾（`core:fireShield`）调整。专家火系的 `range` 从单体 `"0"` 改为全体 `"X"`，覆盖符合条件的友军。其余等级仍为单体，反伤比例和持续时间规则不变。
+- 两项配置均位于 `Hero3Expasion1.83/config/spells/timed.json`。已静态核对数值、范围和目标限制，未实机验证。
+
 ## 死亡波纹与亡灵杀手：提高力量系数（2027-01-01）
 
 - 在 `Hero3Expasion1.83/config/spells/offensive.json` 中设置两项法术的顶层 `power`。死亡波纹（`core:deathRipple`）的力量系数从5提高到15，亡灵杀手（`core:destroyUndead`）从10提高到15。
