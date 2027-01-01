@@ -7327,17 +7327,17 @@
 
 **改动概况**
 
-- 专家屠戮成性／屠龙改为群体施放，范围写法已修正为大写X。
-- 保留针对特定强力兵种的攻击增强；它不是巨龙之力。
+- 四个熟练度对符合条件的敌军提供的基础攻击力加成均从 +8 提高到 +24。
+- 未学、初级和中级仍作用于单队友军，专家仍作用于全体符合条件的友军（`range = "X"`）。
 
-**最终效果与范围**：屠龙，不是巨龙之力；当前专家范围以快照为准。历史曾用小写x，后改为大写X。
+`slayer.levels` 下的 `none`、`basic`、`advanced`、`expert` 分别设置 `power = 24`，覆盖原版 `SPTRAITS.TXT` 的各档数值。`effects.slayer.val` 依次保留 0、1、2、3。敌军须有 `KING` 标记且其值不高于该档 `val`。已静态核对配置与引擎取值逻辑，未实机验证。
 
 | 熟练度 | 消耗 | power | 范围 | 效果 | 当前描述 |
 |---|---|---|---|---|---|
-| 普通 | 16 | 8 | `0` | {"effects":{"slayer":{"type":"SLAYER","duration":"N_TURNS","val":0}},"battleEffects":{}} | {屠戮成性}<br><br>被选中的我方部队在进攻比蒙、龙和九头怪时攻击力提高。 |
-| 初级 | 12 | 8 | `0` | {"effects":{"slayer":{"type":"SLAYER","duration":"N_TURNS","val":1}},"battleEffects":{}} | {初级屠戮成性}<br><br>被选中的我方部队在进攻比蒙、龙和九头怪时攻击力提高。<br> |
-| 中级 | 12 | 8 | `0` | {"effects":{"slayer":{"type":"SLAYER","duration":"N_TURNS","val":2}},"battleEffects":{}} | {中级屠戮成性}<br><br>被选中的我方部队在进攻比蒙、龙、九头怪、恶魔和天使时攻击力提高。<br> |
-| 专家 | 12 | 8 | `X` | {"effects":{"slayer":{"type":"SLAYER","duration":"N_TURNS","val":3}},"battleEffects":{}} | {高级屠戮成性}<br><br>被选中的我方部队在进攻比蒙、龙、九头怪、恶魔、天使及泰坦巨人时攻击力提高。<br> |
+| 普通 | 16 | 24 | `0` | {"effects":{"slayer":{"type":"SLAYER","duration":"N_TURNS","val":0}},"battleEffects":{}} | {屠戮成性}<br><br>被选中的我方部队在进攻比蒙、龙和九头怪时攻击力提高。 |
+| 初级 | 12 | 24 | `0` | {"effects":{"slayer":{"type":"SLAYER","duration":"N_TURNS","val":1}},"battleEffects":{}} | {初级屠戮成性}<br><br>被选中的我方部队在进攻比蒙、龙和九头怪时攻击力提高。<br> |
+| 中级 | 12 | 24 | `0` | {"effects":{"slayer":{"type":"SLAYER","duration":"N_TURNS","val":2}},"battleEffects":{}} | {中级屠戮成性}<br><br>被选中的我方部队在进攻比蒙、龙、九头怪、恶魔和天使时攻击力提高。<br> |
+| 专家 | 12 | 24 | `X` | {"effects":{"slayer":{"type":"SLAYER","duration":"N_TURNS","val":3}},"battleEffects":{}} | {高级屠戮成性}<br><br>被选中的我方部队在进攻比蒙、龙、九头怪、恶魔、天使及泰坦巨人时攻击力提高。<br> |
 
 **目标条件**：`{}`。
 
@@ -7351,6 +7351,7 @@
 <summary>法术改动历史</summary>
 
 - 2026-06-12 `15186f5b`：`levels.expert.range`：`null` → `"x"`。
+- 2027-01-01 将四档攻击力基础加成统一提高到 +24，保留目标限制和施法范围。
 
 </details>
 
@@ -7390,7 +7391,7 @@
     }
    },
    "cost": 16,
-   "power": 8,
+   "power": 24,
    "description": "{屠戮成性}\n\n被选中的我方部队在进攻比蒙、龙和九头怪时攻击力提高。"
   },
   "basic": {
@@ -7400,7 +7401,7 @@
     }
    },
    "cost": 12,
-   "power": 8,
+   "power": 24,
    "description": "{初级屠戮成性}\n\n被选中的我方部队在进攻比蒙、龙和九头怪时攻击力提高。\n"
   },
   "advanced": {
@@ -7410,7 +7411,7 @@
     }
    },
    "cost": 12,
-   "power": 8,
+   "power": 24,
    "description": "{中级屠戮成性}\n\n被选中的我方部队在进攻比蒙、龙、九头怪、恶魔和天使时攻击力提高。\n"
   },
   "expert": {
@@ -7421,7 +7422,7 @@
     }
    },
    "cost": 12,
-   "power": 8,
+   "power": 24,
    "description": "{高级屠戮成性}\n\n被选中的我方部队在进攻比蒙、龙、九头怪、恶魔、天使及泰坦巨人时攻击力提高。\n"
   }
  },

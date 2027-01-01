@@ -1090,6 +1090,7 @@
 				}
 			},
 			"none":{
+				"power" : 24,
 				"effects" : {
 					"slayer" : {
 						"val" : 0
@@ -1097,6 +1098,7 @@
 				}
 			},
 			"basic":{
+				"power" : 24,
 				"effects" : {
 					"slayer" : {
 						"val" : 1
@@ -1104,6 +1106,7 @@
 				}
 			},
 			"advanced":{
+				"power" : 24,
 				"effects" : {
 					"slayer" : {
 						"val" : 2
@@ -1111,6 +1114,7 @@
 				}
 			},
 			"expert":{
+				"power" : 24,
 				"range" : "X",
 				"effects" : {
 					"slayer" : {
