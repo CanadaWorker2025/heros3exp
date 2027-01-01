@@ -1,5 +1,11 @@
 # LSF Update Log
 
+## 全神贯注：延长初级效果，扩大中级和专家施法范围（2027-01-01）
+
+- NewOldSpells+ 模组的全神贯注（`newoldspells+:vigour`）初级移除 `UNTIL_ATTACK`，按回合持续。未学火系时仍在攻击后或持续回合结束时失效。
+- 中级从单队改为目标格及周围一圈内的友军（`0-1`），专家从一圈改为全体符合条件的友军（`X`）。同步更新法术说明。各档仍额外攻击一次，耗魔和目标限制不变。
+- 配置位于 `Hero3Expasion1.83/Mods/NewOldSpells+/Content/config/NewOldSpells/Vigour.json`。已静态核对，未实机验证。
+
 ## 屠戮成性：四档攻击力加成统一提高到 +24（2027-01-01）
 
 - 在 `Hero3Expasion1.83/config/spells/timed.json` 中，`core:slayer` 的 `levels.none`、`basic`、`advanced`、`expert` 各自设置 `power = 24`，覆盖原版各档的 +8。引擎按熟练度读取攻击力加成，顶层 `power` 不参与这项计算。
@@ -17,6 +23,8 @@
 - 各档固定伤害和耗魔仍取自原版 `SPTRAITS.TXT`，范围和目标限制不变。已静态核对配置与原版数据，未实机验证。
 
 ## 中文魔法书：动态法术预览第一阶段（2027-01-01，源码阶段）
+
+- 构建补记：`1e8c6c4b2` 构建 53204175792 因 Point 类型不完整报 C2027。修复提交 `3575fd612` 补入 Point.h，同步本地补丁和检查；74个模组、40项参考值静态检查通过。独立 x64 构建 53207838609 已启动，编译结果与实机验证待确认。
 
 - 在原说明后追加英雄当前熟练度对应的公式、基础效果或额度，保留原生右键预计伤害。支持常规直接伤害、增益、减益、治疗与复活、召唤、部分控制效果。不改变实际结算。
 - 引擎客户端入口：`client/windows/CSpellWindow.cpp`，解析器：`client/windows/SpellPreview.cpp`；主仓库保存 `patches/spell-preview.patch` 和 `patches/check_spell_preview.py`。特殊复合效果未统一支持，未选目标时不承诺最终伤害或复活数量。
