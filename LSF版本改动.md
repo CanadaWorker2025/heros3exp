@@ -5856,6 +5856,20 @@
 - 在 [other.json](<Hero3Expasion1.83/config/spells/other.json>) 的 `earthquake.levels` 下，`battleEffects.catapult.targetsToAttack` 控制攻击次数。未学和初级继承 `base`。普通命中率仍为100%，暴击率仍为0%。
 - 原版 `SPTRAITS.TXT` 的中级和专家说明仍写着破坏3处和4处城墙，尚未同步。已静态核对配置与引擎逻辑，未实机验证。
 
+### 大力神盾（`core:forceField`）
+
+**改动概况**
+
+- 中级和专家土系的屏障持续时间从2回合延长至3回合。未学和初级仍持续2回合。攻守双方的屏障形状、长度和通行规则不变。
+
+| 土系熟练度 | 屏障长度 | 原持续时间 | 当前持续时间 |
+| --- | ---: | ---: | ---: |
+| 未学／初级 | 2格 | 2回合 | 2回合 |
+| 中级 | 3格 | 2回合 | 3回合 |
+| 专家 | 3格 | 2回合 | 3回合 |
+
+- 在 [other.json](<Hero3Expasion1.83/config/spells/other.json>) 的 `forceField.levels` 下，`advanced` 和 `expert` 的 `battleEffects.obstacle.turnsRemaining` 均设为3。未学和初级继承 `base` 的2回合。已静态核对配置和引擎取值，未实机验证。
+
 ### 流沙陷阱（`core:quicksand`）
 
 **改动概况**

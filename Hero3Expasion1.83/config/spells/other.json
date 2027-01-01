@@ -7,6 +7,8 @@
 			"cast": "" // no casting sound, only obstacle placement sound
 		},
 		"levels" : {
+			"none" : { "description" : "{流沙陷阱}\n\n在战场可用位置随机布置最多10片流沙。敌方有本土地形生物时无法施放。\n\n施法方可见流沙。部队踏入后立即停止本次移动，并暴露该片流沙。流沙可反复触发，持续至战斗结束。" },
+			"basic" : { "description" : "{初级流沙陷阱}\n\n在战场可用位置随机布置最多10片流沙。敌方有本土地形生物时无法施放。\n\n施法方可见流沙。部队踏入后立即停止本次移动，并暴露该片流沙。流沙可反复触发，持续至战斗结束。" },
 			"base":{
 				"range" : "X",
 				"battleEffects" : {
@@ -33,6 +35,7 @@
 				}
 			},
 			"advanced":{
+				"description" : "{中级流沙陷阱}\n\n在战场可用位置随机布置最多20片流沙。敌方有本土地形生物时无法施放。\n\n施法方可见流沙。部队踏入后立即停止本次移动，并暴露该片流沙。流沙可反复触发，持续至战斗结束。",
 				"battleEffects":{
 					"obstacle":{
 						"patchCount" : 20
@@ -40,6 +43,7 @@
 				}
 			},
 			"expert":{
+				"description" : "{高级流沙陷阱}\n\n在战场可用位置随机布置最多40片流沙。敌方有本土地形生物时无法施放。\n\n施法方可见流沙。部队踏入后立即停止本次移动，并暴露该片流沙。流沙可反复触发，持续至战斗结束。",
 				"battleEffects":{
 					"obstacle":{
 						"patchCount" : 40
@@ -203,6 +207,7 @@
 			"advanced":{
 				"battleEffects":{
 					"obstacle":{
+						"turnsRemaining" : 3,
 						"attacker" :{
 							"shape" : [[""], ["TR"], ["TR", "TL"]],
 							"animation" : "C15SPE10",
@@ -219,6 +224,7 @@
 			"expert":{
 				"battleEffects":{
 					"obstacle":{
+						"turnsRemaining" : 3,
 						"attacker" :{
 							"shape" : [[""], ["TR"], ["TR", "TL"]],
 							"animation" : "C15SPE10",

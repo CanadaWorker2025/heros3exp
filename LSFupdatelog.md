@@ -1,5 +1,10 @@
 # LSF Update Log
 
+## 大力神盾：延长中级和专家屏障持续时间（2027-01-01）
+
+- 在 `Hero3Expasion1.83/config/spells/other.json` 中，将大力神盾（`core:forceField`）中级和专家土系的 `turnsRemaining` 从继承的2回合改为3回合。未学和初级仍持续2回合。
+- 各档屏障长度和通行规则不变。已静态核对配置和引擎取值，未实机验证。
+
 ## 地动山摇：增加中级和专家的攻城次数（2027-01-01）
 
 - 在 `Hero3Expasion1.83/config/spells/other.json` 中调整地动山摇（`core:earthquake`）的 `targetsToAttack`。未学和初级土系保持2次，中级从3次提高到4次，专家从4次提高到8次。
