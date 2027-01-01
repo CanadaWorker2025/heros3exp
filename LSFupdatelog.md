@@ -1,5 +1,16 @@
 # LSF Update Log
 
+## 中文魔法书：动态法术预览第一阶段（2027-01-01，源码阶段）
+
+- 在原说明后追加英雄当前熟练度对应的公式、基础效果或额度，保留原生右键预计伤害。支持常规直接伤害、增益、减益、治疗与复活、召唤、部分控制效果。不改变实际结算。
+- 引擎客户端入口：`client/windows/CSpellWindow.cpp`，解析器：`client/windows/SpellPreview.cpp`；主仓库保存 `patches/spell-preview.patch` 和 `patches/check_spell_preview.py`。特殊复合效果未统一支持，未选目标时不承诺最终伤害或复活数量。
+- 仅源码与配置静态检查，尚未编译、部署或实机验证。当前安装包不包含此功能。
+
+## 埋设地雷：增加布雷数量并提高单颗伤害（2027-01-01）
+
+- 在 `Hero3Expasion1.83/config/spells/other.json` 中，`core:landMine` 的 `patchCount` 按未学／初级、中级、专家火系分别从4、6、8提高到20、40、80。实际布雷数量受战场可用格数限制。
+- `core:landMineTrigger` 的力量系数 `power` 从10提高到100，单颗固定伤害仍为25、50、100。已静态核对配置和引擎源码，未实机验证。
+
 ## 连珠火球与地狱烈焰：提高力量系数（2027-01-01）
 
 - 补记提交 `b9a6bc1a` 中的两项改动：`Hero3Expasion1.83/config/spells/offensive.json` 将连珠火球（`core:fireball`）的力量系数从10提高到15，地狱烈焰（`core:inferno`）从10提高到20。

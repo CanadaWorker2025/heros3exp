@@ -64,7 +64,7 @@
 			"water": false
 		},
 		"level": 3,
-		"power": 10,
+		"power": 100,
 		"gainChance": {},
 		"animation" : {
 			"hit" : ["C09SPF3"]
@@ -124,7 +124,7 @@
 						"trap" : false,
 						"triggerAbility" : "core:landMineTrigger",
 						"removeOnTrigger" : true,
-						"patchCount" : 4,
+						"patchCount" : 20,
 						"turnsRemaining" : -1,
 						"attacker" :{
 							"animation" : "C09SPF1",
@@ -142,14 +142,14 @@
 			"advanced":{
 				"battleEffects":{
 					"obstacle":{
-						"patchCount" : 6
+						"patchCount" : 40
 					}
 				}
 			},
 			"expert":{
 				"battleEffects":{
 					"obstacle":{
-						"patchCount" : 8
+						"patchCount" : 80
 					}
 				}
 			}
