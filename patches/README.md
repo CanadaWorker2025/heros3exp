@@ -1,5 +1,12 @@
 # Engine patches
 
+`spell-preview.patch` adds a Chinese, client-only spellbook preview to engine
+revision `e37728e16`. From a clean matching engine checkout, run
+`git apply --check <path-to-patch>` before applying and rebuilding the client.
+The working engine tree here already contains these changes. Do not apply twice.
+Run `python -B patches/check_spell_preview.py` from the main repository for
+source and local configuration checks, not as a substitute for running the game.
+
 `save-name-utf8.patch` fixes the save dialog filename field on Windows and adds
 UTF-8/native-path regression tests. Paths are relative to the engine repository.
 

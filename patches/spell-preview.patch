@@ -1,0 +1,260 @@
+diff --git a/client/CMakeLists.txt b/client/CMakeLists.txt
+index 9f2827ea9..a449eedfc 100644
+--- a/client/CMakeLists.txt
++++ b/client/CMakeLists.txt
+@@ -179,2 +179,3 @@ set(vcmiclientcommon_SRCS
+ 	windows/CSpellWindow.cpp
++	windows/SpellPreview.cpp
+ 	windows/CTutorialWindow.cpp
+@@ -427,2 +428,3 @@ set(vcmiclientcommon_HEADERS
+ 	windows/CSpellWindow.h
++	windows/SpellPreview.h
+ 	windows/CTutorialWindow.h
+diff --git a/client/windows/CSpellWindow.cpp b/client/windows/CSpellWindow.cpp
+index 53e061352..a420b5841 100644
+--- a/client/windows/CSpellWindow.cpp
++++ b/client/windows/CSpellWindow.cpp
+@@ -11,2 +11,3 @@
+ #include "CSpellWindow.h"
++#include "SpellPreview.h"
+ 
+@@ -725,3 +726,3 @@ void CSpellWindow::SpellArea::clickPressed(const Point & cursorPosition)
+ 			std::vector<std::shared_ptr<CComponent>> hlp(1, std::make_shared<CComponent>(ComponentType::SPELL, mySpell->id));
+-			GAME->interface()->showInfoDialog(mySpell->getDescriptionTranslated(schoolLevel), hlp);
++			GAME->interface()->showInfoDialog(spellBookDescription(*mySpell, owner->myHero, schoolLevel), hlp);
+ 		}
+@@ -795,3 +796,3 @@ void CSpellWindow::SpellArea::showPopupWindow(const Point & cursorPosition)
+ 
+-		CRClickPopup::createAndPush(mySpell->getDescriptionTranslated(schoolLevel) + dmgInfo, std::make_shared<CComponent>(ComponentType::SPELL, mySpell->id));
++		CRClickPopup::createAndPush(spellBookDescription(*mySpell, owner->myHero, schoolLevel) + dmgInfo, std::make_shared<CComponent>(ComponentType::SPELL, mySpell->id));
+ 	}
+diff --git a/client/windows/SpellPreview.cpp b/client/windows/SpellPreview.cpp
+new file mode 100644
+index 000000000..5f103e915
+--- /dev/null
++++ b/client/windows/SpellPreview.cpp
+@@ -0,0 +1,210 @@
++#include "StdInc.h"
++#include "SpellPreview.h"
++
++#include "../GameEngine.h"
++#include "../../lib/constants/NumericConstants.h"
++#include "../../lib/mapObjects/CGHeroInstance.h"
++#include "../../lib/spells/CSpellHandler.h"
++#include "../../lib/texts/CGeneralTextHandler.h"
++
++namespace
++{
++std::string signedValue(int64_t value)
++{
++	return (value > 0 ? "+" : "") + std::to_string(value);
++}
++
++std::string formula(const CSpell & spell, int level)
++{
++	const auto coefficient = spell.getBasePower();
++	const auto fixed = spell.getLevelPower(level);
++	if(!coefficient)
++		return std::to_string(fixed);
++	return "力量×" + std::to_string(coefficient) + (fixed ? signedValue(fixed) : "");
++}
++
++std::string describeBonus(const CSpell & spell, const Bonus & bonus)
++{
++	if(bonus.limiter || bonus.updater || bonus.propagator)
++		return {};
++
++	std::string label;
++	bool percent = false;
++	int64_t value = bonus.val;
++	switch(bonus.type)
++	{
++	case BonusType::MORALE: label = "士气"; break;
++	case BonusType::LUCK: label = "幸运"; break;
++	case BonusType::STACKS_SPEED: label = "速度"; break;
++	case BonusType::STACK_HEALTH: label = "生命上限"; break;
++	case BonusType::ADDITIONAL_RETALIATION: label = "反击次数"; break;
++	case BonusType::HP_REGENERATION: label = "每回合再生"; break;
++	case BonusType::PRIMARY_SKILL:
++		if(bonus.effectRange == BonusLimitEffect::ONLY_MELEE_FIGHT)
++			label = "近战";
++		else if(bonus.effectRange == BonusLimitEffect::ONLY_DISTANCE_FIGHT)
++			label = "远程";
++		if(bonus.subtype == BonusSubtypeID(PrimarySkill::ATTACK))
++			label += "攻击";
++		else if(bonus.subtype == BonusSubtypeID(PrimarySkill::DEFENSE))
++			label += "防御";
++		else
++			return {};
++		break;
++	case BonusType::GENERAL_DAMAGE_REDUCTION:
++		// Keep the legacy remaining-damage conversion in sync with Timed::convertBonus.
++		if(spell.id == SpellID::SHIELD || spell.id == SpellID::AIR_SHIELD)
++			value = 100 - value;
++		if(bonus.subtype == BonusCustomSubtype::damageTypeMelee)
++			label = "近战减伤";
++		else if(bonus.subtype == BonusCustomSubtype::damageTypeRanged)
++			label = "远程减伤";
++		else if(bonus.subtype == BonusCustomSubtype::damageTypeAll)
++			label = "物理减伤";
++		else
++			return {};
++		percent = true;
++		break;
++	case BonusType::SPELL_DAMAGE_REDUCTION: label = "对应魔法减伤"; percent = true; break;
++	case BonusType::MAGIC_MIRROR: label = "反射概率"; percent = true; break;
++	case BonusType::FIRE_SHIELD: label = "火盾反伤"; percent = true; break;
++	case BonusType::NOT_ACTIVE: return "无法行动";
++	case BonusType::FORGETFULL: return value > 1 ? "无法射击" : "远程伤害-50%";
++	case BonusType::ATTACKS_NEAREST_CREATURE: return "攻击最近部队";
++	default: return {};
++	}
++	if(!percent && bonus.valType == BonusValueType::PERCENT_TO_BASE)
++		return label + "基础值" + signedValue(value) + "%";
++	if(!percent && bonus.valType == BonusValueType::PERCENT_TO_ALL)
++		percent = true;
++	else if(bonus.valType != BonusValueType::ADDITIVE_VALUE && bonus.valType != BonusValueType::BASE_NUMBER)
++		return {};
++	return label + signedValue(value) + (percent ? "%" : "");
++}
++
++std::string describeTimed(const CSpell & spell, const CGHeroInstance & hero, const CSpell::LevelInfo & info, int level)
++{
++	const auto & effects = info.cumulativeEffects.empty() ? info.effects : info.cumulativeEffects;
++	std::string result;
++	int turns = -1;
++	for(const auto & bonus : effects)
++	{
++		if(!bonus || bonus->limiter || bonus->updater)
++			continue;
++		auto part = describeBonus(spell, *bonus);
++		if(bonus->type == BonusType::HYPNOTIZED)
++		{
++			const auto & condition = spell.targetCondition["allOf"]["healthValueSpecial"];
++			if(!condition.isString() || condition.String() != "absolute")
++				continue;
++			const auto raw = spell.calculateRawEffectValue(level, hero.getEffectPower(&spell), 1);
++			part = "整队剩余生命上限：" + formula(spell, level)
++				+ "\n预估上限：" + std::to_string(hero.getSpellBonus(&spell, raw, nullptr)) + "（未计目标修正）";
++		}
++		if(part.empty())
++			continue;
++		if(!result.empty())
++			result += "，";
++		result += part;
++		if(result.size() > 180)
++			return {};
++		const int current = (bonus->duration & BonusDuration::N_TURNS)
++			? (bonus->turnsRemain ? bonus->turnsRemain : std::max(0, hero.getEnchantPower(&spell))) : 0;
++		turns = turns < 0 || turns == current ? current : 0;
++	}
++	if(result.empty())
++		return {};
++	result = (info.cumulativeEffects.empty() ? "基础效果：" : "每次叠加：") + result;
++	if(turns > 0)
++		result += "\n最长持续：" + std::to_string(turns) + "回合";
++	return result;
++}
++
++std::string describeBattle(const CSpell & spell, const CGHeroInstance & hero, const CSpell::LevelInfo & info, int level)
++{
++	std::string result;
++	const auto power = hero.getEffectPower(&spell);
++	const auto raw = spell.calculateRawEffectValue(level, power, 1);
++	for(const auto & entry : info.battleEffects.Struct())
++	{
++		const auto & effect = entry.second;
++		if(!effect.isStruct())
++			return {};
++		const auto & type = effect["type"].String();
++		if(type == "core:dispel")
++			continue;
++		// Do not combine independent components into a misleading total.
++		if(!result.empty() || effect["indirect"].Bool())
++			return {};
++		if(type == "core:damage" && !effect["killByPercentage"].Bool() && !effect["killByCount"].Bool())
++		{
++			result = effect["chainLength"].Integer() > 1 ? "首击基础伤害：" : "基础伤害：";
++			result += formula(spell, level) + "＝" + std::to_string(raw);
++		}
++		else if(type == "core:heal")
++		{
++			const auto & mode = effect["healLevel"].String();
++			if(mode == "resurrect")
++				result = effect["healPower"].String() == "oneBattle" ? "战斗内复活额度：" : "永久复活额度：";
++			else if(mode.empty() || mode == "heal")
++				result = "治疗额度：";
++			else
++				return {};
++			result += formula(spell, level) + "＝" + std::to_string(raw) + "点生命";
++		}
++		else if(type == "core:summon" && !effect["summonSameUnit"].Bool())
++		{
++			const auto amount = hero.getSpecificSpellBonus(&spell, spell.calculateRawEffectValue(level, 0, power));
++			const bool byHealth = effect["summonByHealth"].Bool();
++			result = byHealth ? "召唤生命额度：" : "召唤数量：";
++			result += "力量×" + std::to_string(info.power) + "，含加成：" + std::to_string(amount);
++			result += effect["permanent"].Bool() ? "\n战后保留存活单位" : "\n仅本场战斗有效";
++		}
++		else
++			return {};
++	}
++	return result;
++}
++}
++
++std::string spellBookDescription(const CSpell & spell, const CGHeroInstance * hero, int mastery)
++{
++	if(mastery < 0 || mastery >= GameConstants::SPELL_SCHOOL_LEVELS)
++		return spell.getDescriptionTranslated(0);
++	const auto original = spell.getDescriptionTranslated(mastery);
++	if(!hero || !spell.isCombat() || CGeneralTextHandler::getPreferredLanguage() != "chinese")
++		return original;
++
++	const auto & info = spell.getLevelInfo(mastery);
++	std::string preview;
++	if(info.battleEffects.isStruct() && !info.battleEffects.Struct().empty())
++		preview = describeBattle(spell, *hero, info, mastery);
++	else if(spell.isOffensive() && info.effects.empty() && info.cumulativeEffects.empty())
++		preview = "基础伤害：" + formula(spell, mastery) + "＝"
++			+ std::to_string(spell.calculateRawEffectValue(mastery, hero->getEffectPower(&spell), 1));
++	else
++		preview = describeTimed(spell, *hero, info, mastery);
++	if(preview.empty())
++		return original;
++
++	if(info.range.empty() && spell.getTargetType() == spells::AimType::CREATURE && info.smartTarget)
++	{
++		if(spell.isPositive())
++			preview += "（己方全体有效目标）";
++		else if(spell.isNegative())
++			preview += "（敌方全体有效目标）";
++	}
++	else if(spell.getTargetType() == spells::AimType::LOCATION)
++	{
++		if(info.range == std::vector<int>{0, 1})
++			preview += "\n范围：中心及周围一圈（最多7格）";
++		else if(info.range == std::vector<int>{0, 1, 2})
++			preview += "\n范围：中心及周围两圈（最多19格）";
++	}
++	// Keep native text intact on compact screens with already long descriptions.
++	const auto screen = ENGINE->screenDimensions();
++	if((screen.x < 800 || screen.y < 600) && (original.size() + preview.size() > 420
++		|| std::count(original.begin(), original.end(), '\n') > 5))
++		return original;
++	return original + "\n\n" + preview;
++}
+diff --git a/client/windows/SpellPreview.h b/client/windows/SpellPreview.h
+new file mode 100644
+index 000000000..c743b4ca6
+--- /dev/null
++++ b/client/windows/SpellPreview.h
+@@ -0,0 +1,8 @@
++#pragma once
++
++VCMI_LIB_NAMESPACE_BEGIN
++class CSpell;
++class CGHeroInstance;
++VCMI_LIB_NAMESPACE_END
++
++std::string spellBookDescription(const CSpell & spell, const CGHeroInstance * hero, int mastery);
