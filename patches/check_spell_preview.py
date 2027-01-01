@@ -10,6 +10,7 @@ def main():
     engine = ROOT / "temp/vcmi-source-1.7.4"
     client = engine / "client"
     source = (client / "windows/SpellPreview.cpp").read_text(encoding="utf8")
+    assert '#include "../../lib/Point.h"' in source
     window = (client / "windows/CSpellWindow.cpp").read_text(encoding="utf8")
     assert window.count("spellBookDescription(*mySpell, owner->myHero, schoolLevel)") == 2
     assert " + dmgInfo" in window and "estimateSpellDamage(" in window
