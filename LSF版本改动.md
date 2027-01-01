@@ -5841,6 +5841,20 @@
 - 在 `Hero3Expasion1.83/config/spells/offensive.json` 中新增 `deathRipple.power = 15`（索引24）和 `destroyUndead.power = 15`（索引25），覆盖原版力量系数。
 - 各档固定伤害和耗魔沿用原版 `SPTRAITS.TXT`，范围和目标限制不变。已静态核对配置与原版数据，未实机验证。
 
+### 流沙陷阱（`core:quicksand`）
+
+**改动概况**
+
+- 提高每次施法随机布置的流沙陷阱数量。可用格不足时，实际数量以可用格数为限。陷阱的隐藏、触发和持续时间规则不变。
+
+| 土系熟练度 | 原数量 | 当前数量 | 配置层级 |
+| --- | ---: | ---: | --- |
+| 未学／初级 | 4 | 10 | `base` |
+| 中级 | 6 | 20 | `advanced` |
+| 专家 | 8 | 40 | `expert` |
+
+- 在 [other.json](<Hero3Expasion1.83/config/spells/other.json>) 的 `quicksand.levels` 下，各档通过 `battleEffects.obstacle.patchCount` 控制数量。未学和初级继承 `base`。已静态核对，未实机验证。
+
 ### 埋设地雷（`core:landMine`）
 
 **改动概况**

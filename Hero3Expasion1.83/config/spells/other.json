@@ -15,7 +15,7 @@
 						"hidden" : true,
 						"passable" : true,
 						"trap" : true,
-						"patchCount" : 4,
+						"patchCount" : 10,
 						"turnsRemaining" : -1,
 						"attacker" :{
 							"animation" : "C17SPE1",
@@ -35,14 +35,14 @@
 			"advanced":{
 				"battleEffects":{
 					"obstacle":{
-						"patchCount" : 6
+						"patchCount" : 20
 					}
 				}
 			},
 			"expert":{
 				"battleEffects":{
 					"obstacle":{
-						"patchCount" : 8
+						"patchCount" : 40
 					}
 				}
 			}
