@@ -72,6 +72,9 @@
 			"cast": "FIRESHLD"
 		},
 		"levels" : {
+			"none" : { "description" : "{烈火神盾}\n\n使一支己方部队获得烈火神盾。受到近战攻击时，对攻击者造成反伤。" },
+			"basic" : { "description" : "{初级烈火神盾}\n\n使一支己方部队获得烈火神盾。受到近战攻击时，对攻击者造成反伤。" },
+			"advanced" : { "description" : "{中级烈火神盾}\n\n使一支己方部队获得烈火神盾。受到近战攻击时，对攻击者造成反伤。" },
 			"base":{
 				"range" : "0",
 				"targetModifier":{"smart":true},
@@ -83,6 +86,7 @@
 				}
 			},
 			"expert": {
+				"description" : "{高级烈火神盾}\n\n使所有符合条件的己方部队获得烈火神盾。受到近战攻击时，对攻击者造成反伤。",
 				"range": "X"
 			}
 		},
@@ -273,6 +277,8 @@
 			"cast": "ANTIMAGK"
 		},
 		"levels" : {
+			"none" : { "description" : "{抗魔大法}\n\n驱散一支己方部队身上可解除的负面和中性魔法，并使其免疫3级及以下的魔法。" },
+			"basic" : { "description" : "{初级抗魔大法}\n\n驱散一支己方部队身上可解除的负面和中性魔法，并使其免疫3级及以下的魔法。" },
 			"base":{
 				"range" : "0",
 				"targetModifier":{"smart":true},
@@ -298,6 +304,7 @@
 				}
 			},
 			"advanced":{
+				"description" : "{中级抗魔大法}\n\n驱散一支己方部队身上可解除的负面和中性魔法，并使其免疫4级及以下的魔法。",
 				"battleEffects":{
 					"spellImmunity":{
 						"bonus" :{
@@ -309,6 +316,7 @@
 				}
 			},
 			"expert":{
+				"description" : "{高级抗魔大法}\n\n驱散所有符合条件的己方部队身上可解除的负面和中性魔法，并使其免疫5级及以下的魔法。",
 				"range" : "X",
 				"battleEffects":{
 					"spellImmunity":{
@@ -336,6 +344,8 @@
 			"cast": "BACKLASH"
 		},
 		"levels" : {
+			"none" : { "description" : "{魔法神镜}\n\n一支己方部队受到可反射的敌方法术时，有20%的概率将其反射给随机敌军。" },
+			"basic" : { "description" : "{初级魔法神镜}\n\n一支己方部队受到可反射的敌方法术时，有20%的概率将其反射给随机敌军。" },
 			"base":{
 				"range" : "0",
 				"targetModifier":{"smart":true},
@@ -347,11 +357,13 @@
 					}
 				}
 			},
-			"advanced": { 
+			"advanced": {
+				"description" : "{中级魔法神镜}\n\n所有符合条件的己方部队受到可反射的敌方法术时，有80%的概率将其反射给随机敌军。",
 				"power" : 80,
 				"range" : "X" 
 			},
-			"expert": { 
+			"expert": {
+				"description" : "{高级魔法神镜}\n\n所有符合条件的己方部队受到可反射的敌方法术时，有99%的概率将其反射给随机敌军。",
 				"power" : 99,
 				"range" : "X" 
 			}
@@ -371,6 +383,8 @@
 			"cast": "BLESS"
 		},
 		"levels" : {
+			"none" : { "description" : "{圣灵佑佐}\n\n使一支己方部队的基础杀伤力固定为每个生物的最大杀伤力。" },
+			"basic" : { "description" : "{初级圣灵佑佐}\n\n使一支己方部队的基础杀伤力固定为每个生物的最大杀伤力。" },
 			"base":{
 				"range" : "0",
 				"targetModifier":{"smart":true},
@@ -383,7 +397,8 @@
 					}
 				}
 			},
-			"advanced":{ 
+			"advanced":{
+				"description" : "{中级圣灵佑佐}\n\n使一支己方部队的基础杀伤力固定为每个生物的最大杀伤力再加1点。",
 				"effects" : {
 					"alwaysMaximumDamage" : {
 						"val" : 1
@@ -391,6 +406,7 @@
 				}
 			},
 			"expert":{
+				"description" : "{高级圣灵佑佐}\n\n使所有符合条件的己方部队的基础杀伤力固定为每个生物的最大杀伤力再加1点。",
 				"range" : "X",
 				"effects" : {
 					"alwaysMaximumDamage" : {
@@ -423,6 +439,8 @@
 			"cast": "CURSE"
 		},
 		"levels" : {
+			"none" : { "description" : "{恶咒附身}\n\n使一支敌军的基础杀伤力固定为每个生物的最小杀伤力。" },
+			"basic" : { "description" : "{初级恶咒附身}\n\n使一支敌军的基础杀伤力固定为每个生物的最小杀伤力。" },
 			"base":{
 				"range" : "0",
 				"targetModifier":{"smart":true},
@@ -435,7 +453,8 @@
 					}
 				}
 			},
-			"advanced":{ 
+			"advanced":{
+				"description" : "{中级恶咒附身}\n\n使一支敌军的基础杀伤力固定为每个生物的最小杀伤力再减1点，最低为1点。",
 				"effects" : {
 					"alwaysMinimumDamage" : {
 						"val" : 1
@@ -443,6 +462,7 @@
 				}
 			},
 			"expert":{
+				"description" : "{高级恶咒附身}\n\n使所有符合条件的敌军的基础杀伤力固定为每个生物的最小杀伤力再减1点，最低为1点。",
 				"range" : "X",
 				"effects" : {
 					"alwaysMinimumDamage" : {
@@ -477,6 +497,8 @@
 			"cast": "BLOODLUS"
 		},
 		"levels" : {
+			"none" : { "description" : "{嗜血奇术}\n\n提高一支己方部队的近战攻击力。" },
+			"basic" : { "description" : "{初级嗜血奇术}\n\n提高一支己方部队的近战攻击力。" },
 			"base":{
 				"range" : "0",
 				"targetModifier":{"smart":true},
@@ -491,6 +513,7 @@
 				}
 			},
 			"advanced":{
+				"description" : "{中级嗜血奇术}\n\n提高一支己方部队的近战攻击力。",
 				"effects" : {
 					"primarySkill" : {
 						"val" : 6
@@ -498,6 +521,7 @@
 				}
 			},
 			"expert":{
+				"description" : "{高级嗜血奇术}\n\n提高所有符合条件的己方部队的近战攻击力。",
 				"range" : "X",
 				"effects" : {
 					"primarySkill" : {
@@ -529,6 +553,8 @@
 			"cast": "PRECISON"
 		},
 		"levels" : {
+			"none" : { "description" : "{百发百中}\n\n提高一支己方部队的远程攻击力。" },
+			"basic" : { "description" : "{初级百发百中}\n\n提高一支己方部队的远程攻击力。" },
 			"base":{
 				"range" : "0",
 				"targetModifier":{"smart":true},
@@ -543,6 +569,7 @@
 				}
 			},
 			"advanced":{
+				"description" : "{中级百发百中}\n\n提高一支己方部队的远程攻击力。",
 				"effects" : {
 					"primarySkill" : {
 						"val" : 9
@@ -550,6 +577,7 @@
 				}
 			},
 			"expert":{
+				"description" : "{高级百发百中}\n\n提高所有符合条件的己方部队的远程攻击力。",
 				"range" : "X",
 				"effects" : {
 					"primarySkill" : {
@@ -578,6 +606,8 @@
 			"cast": "WEAKNESS"
 		},
 		"levels" : {
+			"none" : { "description" : "{虚弱无力}\n\n降低一支敌军的攻击力。" },
+			"basic" : { "description" : "{初级虚弱无力}\n\n降低一支敌军的攻击力。" },
 			"base":{
 				"range" : "0",
 				"targetModifier":{"smart":true},
@@ -592,6 +622,7 @@
 			},
 
 			"advanced":{
+				"description" : "{中级虚弱无力}\n\n降低一支敌军的攻击力。",
 				"effects" : {
 					"primarySkill" : {
 						"val" : -6
@@ -599,6 +630,7 @@
 				}
 			},
 			"expert":{
+				"description" : "{高级虚弱无力}\n\n降低所有符合条件的敌军的攻击力。",
 				"range" : "X",
 				"effects" : {
 					"primarySkill" : {
@@ -625,6 +657,8 @@
 			"cast": "TUFFSKIN"
 		},
 		"levels" : {
+			"none" : { "description" : "{护体石肤}\n\n提高一支己方部队的防御力。" },
+			"basic" : { "description" : "{初级护体石肤}\n\n提高一支己方部队的防御力。" },
 			"base":{
 				"range" : "0",
 				"targetModifier":{"smart":true},
@@ -638,6 +672,7 @@
 				}
 			},
 			"advanced":{
+				"description" : "{中级护体石肤}\n\n提高一支己方部队的防御力。",
 				"effects" : {
 					"primarySkill" : {
 						"val" : 6
@@ -645,6 +680,7 @@
 				}
 			},
 			"expert":{
+				"description" : "{高级护体石肤}\n\n提高所有符合条件的己方部队的防御力。",
 				"range" : "X",
 				"effects" : {
 					"primarySkill" : {
@@ -669,6 +705,8 @@
 			"cast": "DISRUPTR"
 		},
 		"levels" : {
+			"none" : { "description" : "{毁灭之光}\n\n降低一支敌军的防御力。本场战斗内可重复施放，效果叠加。" },
+			"basic" : { "description" : "{初级毁灭之光}\n\n降低一支敌军的防御力。本场战斗内可重复施放，效果叠加。" },
 			"base":{
 				"range" : "0",
 				"targetModifier":{"smart":true},
@@ -683,6 +721,7 @@
 				}
 			},
 			"advanced":{
+				"description" : "{中级毁灭之光}\n\n降低一支敌军的防御力。本场战斗内可重复施放，效果叠加。",
 				"cumulativeEffects" : {
 					"primarySkill" : {
 						"val" : -4
@@ -690,6 +729,7 @@
 				}
 			},
 			"expert":{
+				"description" : "{高级毁灭之光}\n\n降低所有符合条件的敌军的防御力。本场战斗内可重复施放，效果叠加。",
 				"range" : "X",
 				"cumulativeEffects" : {
 					"primarySkill" : {
@@ -714,6 +754,8 @@
 			"cast": "PRAYER"
 		},
 		"levels" : {
+			"none" : { "description" : "{祈祷}\n\n提高一支己方部队的攻击、防御和速度。具有祈祷专属法术伤害加成的部队，三项属性还会按兵种等级额外提高：1至4级、5至6级、7级及以上分别加5、4、3点。" },
+			"basic" : { "description" : "{初级祈祷}\n\n提高一支己方部队的攻击、防御和速度。具有祈祷专属法术伤害加成的部队，三项属性还会按兵种等级额外提高：1至4级、5至6级、7级及以上分别加5、4、3点。" },
 			"base":{
 				"range" : "0",
 				"targetModifier":{"smart":true},
@@ -738,6 +780,7 @@
 				}
 			},
 			"advanced":{
+				"description" : "{中级祈祷}\n\n提高一支己方部队的攻击、防御和速度。具有祈祷专属法术伤害加成的部队，三项属性还会按兵种等级额外提高：1至4级、5至6级、7级及以上分别加7、6、5点。",
 				"effects" : {
 					"attack" : {
 						"val" : 4
@@ -751,6 +794,7 @@
 				}
 			},
 			"expert":{
+				"description" : "{高级祈祷}\n\n提高所有符合条件的己方部队的攻击、防御和速度。具有祈祷专属法术伤害加成的部队，三项属性还会按兵种等级额外提高：1至4级、5至6级、7级及以上分别加7、6、5点。",
 				"range" : "X",
 				"effects" : {
 					"attack" : {
@@ -780,6 +824,8 @@
 			"cast": "MIRTH"
 		},
 		"levels" : {
+			"none" : { "description" : "{欢欣鼓舞}\n\n提高一支己方部队的士气。" },
+			"basic" : { "description" : "{初级欢欣鼓舞}\n\n提高一支己方部队的士气。" },
 			"base":{
 				"range" : "0",
 				"targetModifier":{"smart":true},
@@ -792,6 +838,7 @@
 				}
 			},
 			"advanced":{
+				"description" : "{中级欢欣鼓舞}\n\n提高一支己方部队的士气。",
 				"effects" : {
 					"morale" : {
 						"val" : 4
@@ -799,6 +846,7 @@
 				}
 			},
 			"expert":{
+				"description" : "{高级欢欣鼓舞}\n\n提高所有符合条件的己方部队的士气。",
 				"range" : "X",
 				"effects" : {
 					"morale" : {
@@ -834,6 +882,8 @@
 			"cast": "SORROW"
 		},
 		"levels" : {
+			"none" : { "description" : "{悲痛欲绝}\n\n降低一支敌军的士气。" },
+			"basic" : { "description" : "{初级悲痛欲绝}\n\n降低一支敌军的士气。" },
 			"base":{
 				"range" : "0",
 				"targetModifier":{"smart":true},
@@ -846,6 +896,7 @@
 				}
 			},
 			"advanced":{
+				"description" : "{中级悲痛欲绝}\n\n降低一支敌军的士气。",
 				"effects" : {
 					"morale" : {
 						"val" : -4
@@ -853,6 +904,7 @@
 				}
 			},
 			"expert":{
+				"description" : "{高级悲痛欲绝}\n\n降低所有符合条件的敌军的士气。",
 				"range" : "X",
 				"effects" : {
 					"morale" : {
@@ -888,6 +940,8 @@
 			"cast": "FORTUNE"
 		},
 		"levels" : {
+			"none" : { "description" : "{幸运之神}\n\n提高一支己方部队的幸运。" },
+			"basic" : { "description" : "{初级幸运之神}\n\n提高一支己方部队的幸运。" },
 			"base":{
 				"range" : "0",
 				"targetModifier":{"smart":true},
@@ -900,6 +954,7 @@
 				}
 			},
 			"advanced":{
+				"description" : "{中级幸运之神}\n\n提高一支己方部队的幸运。",
 				"effects" : {
 					"luck" : {
 						"val" : 4
@@ -907,6 +962,7 @@
 				}
 			},
 			"expert":{
+				"description" : "{高级幸运之神}\n\n提高所有符合条件的己方部队的幸运。",
 				"range" : "X",
 				"effects" : {
 					"luck" : {
@@ -933,6 +989,8 @@
 			"cast": "MISFORT"
 		},
 		"levels" : {
+			"none" : { "description" : "{大难临头}\n\n降低一支敌军的幸运。" },
+			"basic" : { "description" : "{初级大难临头}\n\n降低一支敌军的幸运。" },
 			"base":{
 				"range" : "0",
 				"targetModifier":{"smart":true},
@@ -945,6 +1003,7 @@
 				}
 			},
 			"advanced":{
+				"description" : "{中级大难临头}\n\n降低一支敌军的幸运。",
 				"effects" : {
 					"luck" : {
 						"val" : -4
@@ -952,6 +1011,7 @@
 				}
 			},
 			"expert":{
+				"description" : "{高级大难临头}\n\n降低所有符合条件的敌军的幸运。",
 				"range" : "X",
 				"effects" : {
 					"luck" : {
@@ -978,6 +1038,8 @@
 			"cast": "TAILWIND"
 		},
 		"levels" : {
+			"none" : { "description" : "{攻击加速}\n\n提高一支己方部队的速度。" },
+			"basic" : { "description" : "{初级攻击加速}\n\n提高一支己方部队的速度。" },
 			"base":{
 				"range" : "0",
 				"targetModifier":{"smart":true},
@@ -990,6 +1052,7 @@
 				}
 			},
 			"advanced":{
+				"description" : "{中级攻击加速}\n\n提高一支己方部队的速度。",
 				"effects" : {
 					"stacksSpeed" : {
 						"val" : 5
@@ -997,6 +1060,7 @@
 				}
 			},
 			"expert":{
+				"description" : "{高级攻击加速}\n\n提高所有符合条件的己方部队的速度。",
 				"range" : "X",
 				"effects" : {
 					"stacksSpeed" : {
@@ -1028,6 +1092,8 @@
 			"cast": "MUCKMIRE"
 		},
 		"levels" : {
+			"none" : { "description" : "{迟缓大法}\n\n降低一支敌军的速度。" },
+			"basic" : { "description" : "{初级迟缓大法}\n\n降低一支敌军的速度。" },
 			"base":{
 				"range" : "0",
 				"targetModifier":{"smart":true},
@@ -1041,6 +1107,7 @@
 				}
 			},
 			"advanced":{
+				"description" : "{中级迟缓大法}\n\n降低一支敌军的速度。",
 				"effects" : {
 					"stacksSpeed" : {
 						"val" : -50
@@ -1048,6 +1115,7 @@
 				}
 			},
 			"expert":{
+				"description" : "{高级迟缓大法}\n\n降低所有符合条件的敌军的速度。",
 				"range" : "X",
 				"effects" : {
 					"stacksSpeed" : {
@@ -1090,6 +1158,7 @@
 				}
 			},
 			"none":{
+				"description" : "{屠戮成性}\n\n使一支己方部队攻击符合条件的强敌时，攻击力提高24点。适用于比蒙、龙、九头怪等，具体取决于目标的王者标记等级。",
 				"power" : 24,
 				"effects" : {
 					"slayer" : {
@@ -1098,6 +1167,7 @@
 				}
 			},
 			"basic":{
+				"description" : "{初级屠戮成性}\n\n使一支己方部队攻击符合条件的强敌时，攻击力提高24点。适用于比蒙、龙、九头怪等，具体取决于目标的王者标记等级。",
 				"power" : 24,
 				"effects" : {
 					"slayer" : {
@@ -1106,6 +1176,7 @@
 				}
 			},
 			"advanced":{
+				"description" : "{中级屠戮成性}\n\n使一支己方部队攻击符合条件的强敌时，攻击力提高24点。适用于比蒙、龙、九头怪、恶魔、天使等，具体取决于目标的王者标记等级。",
 				"power" : 24,
 				"effects" : {
 					"slayer" : {
@@ -1114,6 +1185,7 @@
 				}
 			},
 			"expert":{
+				"description" : "{高级屠戮成性}\n\n使所有符合条件的己方部队攻击符合条件的强敌时，攻击力提高24点。适用于比蒙、龙、九头怪、恶魔、天使、泰坦等，具体取决于目标的王者标记等级。",
 				"power" : 24,
 				"range" : "X",
 				"effects" : {
@@ -1138,6 +1210,8 @@
 			"cast": "FRENZY"
 		},
 		"levels" : {
+			"none" : { "description" : "{孤注一掷}\n\n使目标的防御力降至0，攻击力增加原防御力的100%（向下取整），直到目标发动攻击。" },
+			"basic" : { "description" : "{初级孤注一掷}\n\n使目标的防御力降至0，攻击力增加原防御力的100%（向下取整），直到目标发动攻击。" },
 			"base":{
 				"range" : "0",
 				"targetModifier":{"smart":true},
@@ -1150,6 +1224,7 @@
 				}
 			},
 			"advanced":{
+				"description" : "{中级孤注一掷}\n\n使目标的防御力降至0，攻击力增加原防御力的150%（向下取整），直到目标发动攻击。",
 				"effects" : {
 					"inFrenzy" : {
 						"val" : 150
@@ -1157,6 +1232,7 @@
 				}
 			},
 			"expert":{
+				"description" : "{高级孤注一掷}\n\n使目标的防御力降至0，攻击力增加原防御力的200%（向下取整），直到目标发动攻击。",
 				"effects" : {
 					"inFrenzy" : {
 						"val" : 200
@@ -1235,6 +1311,8 @@
 			"cast": "BERSERK"
 		},
 		"levels" : {
+			"none" : { "description" : "{丧心病狂}\n\n使目标格内受影响的部队不分敌我，攻击最近的部队。攻击后解除。" },
+			"basic" : { "description" : "{初级丧心病狂}\n\n使目标格内受影响的部队不分敌我，攻击最近的部队。攻击后解除。" },
 			"base":{
 				"range" : "0",
 				"targetModifier":{"smart":false},
@@ -1246,9 +1324,11 @@
 				}
 			},
 			"advanced":{
+				"description" : "{中级丧心病狂}\n\n使目标格及周围一圈内受影响的部队不分敌我，攻击最近的部队。攻击后解除。",
 				"range" : "0-1"
 			},
 			"expert":{
+				"description" : "{高级丧心病狂}\n\n使目标格及周围两圈内受影响的部队不分敌我，攻击最近的部队。攻击后解除。",
 				"range" : "0-2"
 			}
 		},
@@ -1291,6 +1371,7 @@
 				}
 			},
 			"none":{
+				"description" : "{蛊惑人心}\n\n暂时控制一支敌军。整队当前剩余生命值不能超过控制上限，无法只控制其中一部分。",
 				"effects" : {
 					"hypnotized" : {
 						"val" : 0
@@ -1298,6 +1379,7 @@
 				}
 			},
 			"basic":{
+				"description" : "{初级蛊惑人心}\n\n暂时控制一支敌军。整队当前剩余生命值不能超过控制上限，无法只控制其中一部分。",
 				"power": 50,
 				"effects" : {
 					"hypnotized" : {
@@ -1306,6 +1388,7 @@
 				}
 			},
 			"advanced":{
+				"description" : "{中级蛊惑人心}\n\n暂时控制一支敌军。整队当前剩余生命值不能超过控制上限，无法只控制其中一部分。",
 				"power": 100,
 				"effects" : {
 					"hypnotized" : {
@@ -1314,6 +1397,7 @@
 				}
 			},
 			"expert":{
+				"description" : "{高级蛊惑人心}\n\n暂时控制一支敌军。整队当前剩余生命值不能超过控制上限，无法只控制其中一部分。",
 				"power": 200,
 				"effects" : {
 					"hypnotized" : {

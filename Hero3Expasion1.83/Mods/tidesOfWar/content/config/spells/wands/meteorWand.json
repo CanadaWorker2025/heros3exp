@@ -47,7 +47,7 @@
 		{
 			"base":
 			{	 
-				"description": "{流星火雨魔杖}\r\n\r\n发射流星火雨对敌方选中单位造成伤害。",	 
+				"description": "{流星火雨魔杖}\n\n向目标区域召来陨石，范围内的敌我部队都会受到伤害。",
 				"cost": 0,
 				"range": "0,1",
 				"targetModifier":{"smart":false},

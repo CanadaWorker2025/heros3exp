@@ -202,6 +202,10 @@
 			"cast": "SPONTCOMB"
 		},
 		"levels" : {
+			"none" : { "description" : "{连珠火球}\n\n火球在目标格爆炸，伤及范围内的敌我部队。" },
+			"basic" : { "description" : "{初级连珠火球}\n\n火球在目标格爆炸，伤及范围内的敌我部队。" },
+			"advanced" : { "description" : "{中级连珠火球}\n\n火球在目标格爆炸，伤及范围内的敌我部队。" },
+			"expert" : { "description" : "{高级连珠火球}\n\n火球在目标格爆炸，伤及范围内的敌我部队。" },
 			"base":{
 				"range" : "0,1",
 				"battleEffects" : {
@@ -231,6 +235,10 @@
 			"cast": "FIREBLST"
 		},
 		"levels" : {
+			"none" : { "description" : "{地狱烈焰}\n\n烈焰席卷目标区域，伤及范围内的敌我部队。" },
+			"basic" : { "description" : "{初级地狱烈焰}\n\n烈焰席卷目标区域，伤及范围内的敌我部队。" },
+			"advanced" : { "description" : "{中级地狱烈焰}\n\n烈焰席卷目标区域，伤及范围内的敌我部队。" },
+			"expert" : { "description" : "{高级地狱烈焰}\n\n烈焰席卷目标区域，伤及范围内的敌我部队。" },
 			"base":{
 				"range" : "0-2",
 				"battleEffects" : {
@@ -259,6 +267,10 @@
 			"cast": "METEOR"
 		},
 		"levels" : {
+			"none" : { "description" : "{流星火雨}\n\n陨石落入目标区域，伤及范围内的敌我部队。" },
+			"basic" : { "description" : "{初级流星火雨}\n\n陨石落入目标区域，伤及范围内的敌我部队。" },
+			"advanced" : { "description" : "{中级流星火雨}\n\n陨石落入目标区域，伤及范围内的敌我部队。" },
+			"expert" : { "description" : "{高级流星火雨}\n\n陨石落入目标区域，伤及范围内的敌我部队。" },
 			"base":{
 				"range" : "0,1",
 				"battleEffects" : {
@@ -288,6 +300,10 @@
 			"cast": "DEATHRIP"
 		},
 		"levels" : {
+			"none" : { "description" : "{死亡波纹}\n\n攻击战场上双方的非亡灵部队，战争机器不受影响。" },
+			"basic" : { "description" : "{初级死亡波纹}\n\n攻击战场上双方的非亡灵部队，战争机器不受影响。" },
+			"advanced" : { "description" : "{中级死亡波纹}\n\n攻击战场上双方的非亡灵部队，战争机器不受影响。" },
+			"expert" : { "description" : "{高级死亡波纹}\n\n攻击战场上双方的非亡灵部队，战争机器不受影响。" },
 			"base":{
 				"range" : "X",
 				"battleEffects" : {
@@ -319,6 +335,10 @@
 			"cast": "SACBRETH"
 		},
 		"levels" : {
+			"none" : { "description" : "{亡灵杀手}\n\n攻击战场上双方的亡灵部队。" },
+			"basic" : { "description" : "{初级亡灵杀手}\n\n攻击战场上双方的亡灵部队。" },
+			"advanced" : { "description" : "{中级亡灵杀手}\n\n攻击战场上双方的亡灵部队。" },
+			"expert" : { "description" : "{高级亡灵杀手}\n\n攻击战场上双方的亡灵部队。" },
 			"base":{
 				"range" : "X",
 				"battleEffects" : {

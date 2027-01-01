@@ -24,7 +24,8 @@
 			"core:magicMirror",
 			"core:airElemental",
 			"asylum:seduce",
-			"newoldspells+:puppetMaster"
+			"newoldspells+:puppetMaster",
+			"deathGrasp"
 		],
 		"battleImage" :"courtyard/heroes/CourtAlice.def",
 		"specialty" : {

@@ -1886,7 +1886,7 @@
 
 **改动概况**
 
-- 初始拥有全部11个4、5级风系英雄法术ID，包含用户确认加入的泰坦之箭；原有祈祷继续保留。
+- 初始拥有全部12个4、5级风系英雄法术ID，包含泰坦之箭和死亡触摸；原有祈祷继续保留。
 - 无需学习风系魔法，所有风系法术均按专家级施放，不额外赠送其他低级风系法术。
 - 开场为己方全体施放祈祷，持续时间由10回合延长到50回合。
 - 新增野怪加入判定+4，不等于加入概率直接提高4%。
@@ -1898,7 +1898,7 @@
 
 - 可用性：`special=false`（缺省按非特殊）；职业：`philosopher`。地图英雄白名单仍可能禁用。
 - 初始技能：[{"level":"basic","skill":"wisdom"},{"level":"basic","skill":"logistics"}]。
-- 初始实际已学10个法术：保留和平之歌、祈祷，新增8个普通4、5级风系法术；另新增泰坦之箭和惊恐万状两个专属 `SPELL` 授权，显示在魔法书，但不视为普通已学法术用于学术传授。
+- 初始实际已学11个法术：保留和平之歌、祈祷，新增9个普通4、5级风系法术；另新增泰坦之箭和惊恐万状两个专属 `SPELL` 授权，显示在魔法书，但不视为普通已学法术用于学术传授。
 - 原有初级智慧术、初级后勤术不变，不需要学习风系技能；后续另行学会的低级风系法术同样按专家级施放。
 
 | 特长项 | 中文解释与最终参数 |
@@ -1924,7 +1924,7 @@
 - [Hero3Expasion1.83/Mods/extra creatures specialty/content/config/heroes/specialtyDescriptions.json](<Hero3Expasion1.83/Mods/extra creatures specialty/content/config/heroes/specialtyDescriptions.json>)
 
 
-**4、5级风系法术清单（2026-12-29）**
+**4、5级风系法术清单（2027-01-01）**
 
 | 等级 | 名称 | 完整ID | 获取方式 |
 |---|---|---|---|
@@ -1937,6 +1937,7 @@
 | 5 | 魔法神镜 | `core:magicMirror` | 初始已学 |
 | 5 | 沉睡魔咒 | `asylum:seduce` | 初始已学 |
 | 5 | 傀儡大师 | `newoldspells+:puppetMaster` | 初始已学 |
+| 5 | 死亡触摸 | `courtyard:deathGrasp` | 初始已学，专家基础耗魔30 |
 | 5 | 泰坦之箭 | `core:titanBolt` | 专属SPELL授权，已征得用户同意 |
 | 5 | 惊恐万状 | `newoldspells+:oh3Fear` | 专属SPELL授权，四系法术包含风系 |
 
@@ -1945,7 +1946,7 @@
 **依赖、验证与生效**
 
 - 梦境原有直接依赖保留，新增 `asylum`、`newoldspells+` 两项直接依赖；按当前加载模组检查无依赖环。不能把传递依赖链当作ID引用权限。
-- 可重复执行：`python -B patches/check_ekaterina_air_magic.py`，可用 `--log` 指定最近完整启动日志。按实际加载注册入口及跨模组合并、原版法术表重建当前326个法术，目标11个风系ID无遗漏；含原有祈祷共10个实际已学法术，另新增2个特殊授权。
+- 可重复执行：`python -B patches/check_ekaterina_air_magic.py`，可用 `--log` 指定最近完整启动日志。按实际加载注册入口及跨模组合并、原版法术表重建当前326个法术，目标12个风系ID无遗漏；含原有祈祷共11个实际已学法术，另新增2个特殊授权。
 - 四项内存反向测试：删除飞行奇术、取消专家风系、删除泰坦之箭授权、移除 `asylum` 直接依赖，均能检出。检查原描述与最终覆盖一致，合并快照与下方JSON一致。
 - 无需编译。重启后以新地图、新英雄实例验证；旧存档不保证自动补齐已学法术和特长。未启动游戏做实机验收。未来新增法术需重新运行检查器并更新静态列表。
 
@@ -2009,7 +2010,8 @@
   "core:magicMirror",
   "core:airElemental",
   "asylum:seduce",
-  "newoldspells+:puppetMaster"
+  "newoldspells+:puppetMaster",
+  "deathGrasp"
  ],
  "battleImage": "courtyard/heroes/CourtAlice.def",
  "specialty": {
@@ -5884,6 +5886,19 @@
 | 专家 | 力量×10＋80 | 力量×20＋80 |
 
 - 配置：`Hero3Expasion1.83/config/spells/offensive.json` → `inferno.power = 20`（索引22）。固定伤害沿用原版 `SPTRAITS.TXT`，耗魔不变。已静态核对，未实测。
+
+### 死亡触摸（`courtyard:deathGrasp`）
+
+五级单体伤害法术由无系改为气系。击杀基数从全档等于力量，改为力量加固定值；专家基础耗魔减半。叶卡捷琳娜初始学会。
+
+| 气系熟练度 | 击杀基数 | 基础耗魔 |
+| --- | --- | --- |
+| 未学 | 力量＋1 | 60 |
+| 初级 | 力量＋2 | 60 |
+| 中级 | 力量＋3 | 60 |
+| 专家 | 力量＋4 | 30 |
+
+保留单次 `killByCount`，伤害＝击杀基数×目标单个生物生命上限。原生魔法书预估不是最终生命伤害。配置：`Hero3Expasion1.83/Mods/Courtyard/Content/config/courtyard/spells/deathGrasp.json`。仅静态核对，未实测。
 
 ### 蛊惑人心（`core:hypnotize`）
 

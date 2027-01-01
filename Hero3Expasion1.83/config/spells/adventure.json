@@ -231,6 +231,8 @@
 			"cast": "VIEW"
 		},
 		"levels" : {
+			"none" : { "description" : "{透视大气}\n\n显示地图上宝物的位置。" },
+			"basic" : { "description" : "{初级透视大气}\n\n显示地图上宝物的位置。" },
 			"base":{
 				"range" : "X",
 				"adventureEffect" : {
@@ -242,6 +244,7 @@
 				}
 			},
 			"advanced":{
+				"description" : "{中级透视大气}\n\n显示地图上宝物和英雄的位置。",
 				"adventureEffect" : {
 					"objects" : {
 						"artifact" : true,
@@ -250,6 +253,7 @@
 				}
 			},
 			"expert":{
+				"description" : "{高级透视大气}\n\n显示宝物、英雄和城镇的位置，并标出当前英雄尚未访问的属性建筑。",
 				"adventureEffect" : {
 					"objects" : {
 						"artifact" : true,
@@ -280,6 +284,8 @@
 			"cast": "FLYSPELL"
 		},
 		"levels" : {
+			"none" : { "description" : "{飞行奇术}\n\n当天可飞越障碍，最终必须在可停留的位置着陆。飞行直行每格最多消耗140点移动力；道路或寻路术可使费用更低。" },
+			"basic" : { "description" : "{初级飞行奇术}\n\n当天可飞越障碍，最终必须在可停留的位置着陆。飞行直行每格最多消耗140点移动力；道路或寻路术可使费用更低。" },
 			"base":{
 				"range" : "0",
 				"adventureEffect" : {
@@ -296,6 +302,7 @@
 				}
 			},
 			"advanced":{
+				"description" : "{中级飞行奇术}\n\n当天可飞越障碍，最终必须在可停留的位置着陆。飞行直行每格最多消耗120点移动力；道路或寻路术可使费用更低。",
 				"adventureEffect" : {
 					"type" : "generic",
 					"bonuses" : {
@@ -306,6 +313,7 @@
 				}
 			},
 			"expert":{
+				"description" : "{高级飞行奇术}\n\n当天可飞越障碍，最终必须在可停留的位置着陆。飞行直行每格最多消耗100点移动力；道路或寻路术可使费用更低。",
 				"adventureEffect" : {
 					"type" : "generic",
 					"bonuses" : {
@@ -377,6 +385,7 @@
 			"cast": "TELPTOUT"
 		},
 		"levels" : {
+			"none" : { "description" : "{异次元之门}\n\n将英雄传送至范围内可落脚的地点，可选择战争迷雾中的位置。每日最多施放1次，每次最多消耗300点移动力。" },
 			"base":{
 				"range" : "X",
 				"adventureEffect" : {
@@ -394,16 +403,19 @@
 				}
 			},
 			"basic":{
+				"description" : "{初级异次元之门}\n\n将英雄传送至范围内可落脚的地点，可选择战争迷雾中的位置。每日最多施放2次，每次最多消耗300点移动力。",
 				"adventureEffect" : {
 					"castsPerDay" : 2
 				}
 			},
 			"advanced":{
+				"description" : "{中级异次元之门}\n\n将英雄传送至范围内可落脚的地点，可选择战争迷雾中的位置。每日最多施放4次，每次最多消耗300点移动力。",
 				"adventureEffect" : {
 					"castsPerDay" : 4
 				}
 			},
 			"expert":{
+				"description" : "{高级异次元之门}\n\n将英雄传送至范围内可落脚的地点，可选择战争迷雾中的位置。每日最多施放8次，每次最多消耗100点移动力。",
 				"adventureEffect" : {
 					"rangeX" : 20,
 					"rangeY" : 15,
@@ -424,6 +436,8 @@
 			"cast": "TELPTOUT"
 		},
 		"levels" : {
+			"none" : { "description" : "{时空之门}\n\n前往最近的己方城镇，若有驻访英雄则无法传送。需要并消耗300点移动力。" },
+			"basic" : { "description" : "{初级时空之门}\n\n前往最近的己方城镇，若有驻访英雄则无法传送。需要并消耗300点移动力。" },
 			"base":{
 				"range" : "X",
 				"adventureEffect" : {
@@ -435,11 +449,13 @@
 				}
 			},
 			"advanced":{
+				"description" : "{中级时空之门}\n\n选择一座可访问且没有驻访英雄的己方城镇传送。需要并消耗300点移动力。",
 				"adventureEffect" : {
 					"allowTownSelection" : true
 				}
 			},
 			"expert":{
+				"description" : "{高级时空之门}\n\n选择一座可访问且没有驻访英雄的己方城镇传送。需要并消耗200点移动力。",
 				"adventureEffect" : {
 					"allowTownSelection" : true,
 					"movementPointsRequired" : 200,

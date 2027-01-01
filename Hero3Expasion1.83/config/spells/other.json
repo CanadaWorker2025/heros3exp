@@ -114,6 +114,8 @@
 			"cast": "" // no casting sound, only obstacle placement sound
 		},
 		"levels" : {
+			"none" : { "description" : "{埋设地雷}\n\n在可用位置随机埋设最多20枚地雷。施法方和本土生物能看见地雷。踩中后地雷消失。\n每枚基础伤害：力量×100＋25。" },
+			"basic" : { "description" : "{初级埋设地雷}\n\n在可用位置随机埋设最多20枚地雷。施法方和本土生物能看见地雷。踩中后地雷消失。\n每枚基础伤害：力量×100＋25。" },
 			"base":{
 				"range" : "X",
 				"battleEffects" : {
@@ -140,6 +142,7 @@
 				}
 			},
 			"advanced":{
+				"description" : "{中级埋设地雷}\n\n在可用位置随机埋设最多40枚地雷。施法方和本土生物能看见地雷。踩中后地雷消失。\n每枚基础伤害：力量×100＋50。",
 				"battleEffects":{
 					"obstacle":{
 						"patchCount" : 40
@@ -147,6 +150,7 @@
 				}
 			},
 			"expert":{
+				"description" : "{高级埋设地雷}\n\n在可用位置随机埋设最多80枚地雷。施法方和本土生物能看见地雷。踩中后地雷消失。\n每枚基础伤害：力量×100＋100。",
 				"battleEffects":{
 					"obstacle":{
 						"patchCount" : 80
@@ -289,6 +293,8 @@
 			"cast": "FIREWALL"
 		},
 		"levels" : {
+			"none" : { "description" : "{烈火魔墙}\n\n在指定位置竖起长2格的火墙，持续2回合。经过火墙的部队会受到伤害。\n基础伤害：力量×10＋10。" },
+			"basic" : { "description" : "{初级烈火魔墙}\n\n在指定位置竖起长2格的火墙，持续2回合。经过火墙的部队会受到伤害。\n基础伤害：力量×10＋10。" },
 			"base":{
 				"range" : "0",
 				"targetModifier":{
@@ -318,6 +324,7 @@
 				}
 			},
 			"advanced":{
+				"description" : "{中级烈火魔墙}\n\n在指定位置竖起长3格的火墙，持续2回合。经过火墙的部队会受到伤害。\n基础伤害：力量×10＋20。",
 				"battleEffects":{
 					"obstacle":{
 						"attacker" :{
@@ -330,6 +337,7 @@
 				}
 			},
 			"expert":{
+				"description" : "{高级烈火魔墙}\n\n在指定位置竖起长3格的火墙，持续2回合。经过火墙的部队会受到伤害。\n基础伤害：力量×10＋50。",
 				"battleEffects":{
 					"obstacle":{
 						"attacker" :{
@@ -547,6 +555,10 @@
 			"cast": "ANIMDEAD"
 		},
 		"levels" : {
+			"none" : { "description" : "{聚灵奇术}\n\n恢复一支己方亡灵部队的生命，并补充阵亡的亡灵。" },
+			"basic" : { "description" : "{初级聚灵奇术}\n\n恢复一支己方亡灵部队的生命，并补充阵亡的亡灵。" },
+			"advanced" : { "description" : "{中级聚灵奇术}\n\n恢复一支己方亡灵部队的生命，并补充阵亡的亡灵。" },
+			"expert" : { "description" : "{高级聚灵奇术}\n\n恢复一支己方亡灵部队的生命，并补充阵亡的亡灵。" },
 			"base":{
 				"range" : "0",
 				"battleEffects":{
@@ -742,6 +754,10 @@
 			"cast": "SUMNELM"
 		},
 		"levels" : {
+			"none" : { "description" : "{召唤火元素}\n\n召唤火元素参战。本场战斗中仍可召唤其他种类的元素。" },
+			"basic" : { "description" : "{初级召唤火元素}\n\n召唤火元素参战。本场战斗中仍可召唤其他种类的元素。" },
+			"advanced" : { "description" : "{中级召唤火元素}\n\n召唤火元素参战。本场战斗中仍可召唤其他种类的元素。" },
+			"expert" : { "description" : "{高级召唤火元素}\n\n召唤火元素参战。本场战斗中仍可召唤其他种类的元素。" },
 			"base":{
 				"range" : "X",
 				"battleEffects":{
@@ -767,6 +783,10 @@
 			"cast": "SUMNELM"
 		},
 		"levels" : {
+			"none" : { "description" : "{召唤土元素}\n\n召唤土元素参战。本场战斗中仍可召唤其他种类的元素。" },
+			"basic" : { "description" : "{初级召唤土元素}\n\n召唤土元素参战。本场战斗中仍可召唤其他种类的元素。" },
+			"advanced" : { "description" : "{中级召唤土元素}\n\n召唤土元素参战。本场战斗中仍可召唤其他种类的元素。" },
+			"expert" : { "description" : "{高级召唤土元素}\n\n召唤土元素参战。本场战斗中仍可召唤其他种类的元素。" },
 			"base":{
 				"range" : "X",
 				"battleEffects":{
@@ -792,6 +812,10 @@
 			"cast": "SUMNELM"
 		},
 		"levels" : {
+			"none" : { "description" : "{召唤水元素}\n\n召唤水元素参战。本场战斗中仍可召唤其他种类的元素。" },
+			"basic" : { "description" : "{初级召唤水元素}\n\n召唤水元素参战。本场战斗中仍可召唤其他种类的元素。" },
+			"advanced" : { "description" : "{中级召唤水元素}\n\n召唤水元素参战。本场战斗中仍可召唤其他种类的元素。" },
+			"expert" : { "description" : "{高级召唤水元素}\n\n召唤水元素参战。本场战斗中仍可召唤其他种类的元素。" },
 			"base":{
 				"range" : "X",
 				"battleEffects":{
@@ -817,6 +841,10 @@
 			"cast": "SUMNELM"
 		},
 		"levels" : {
+			"none" : { "description" : "{召唤气元素}\n\n召唤气元素参战。本场战斗中仍可召唤其他种类的元素。" },
+			"basic" : { "description" : "{初级召唤气元素}\n\n召唤气元素参战。本场战斗中仍可召唤其他种类的元素。" },
+			"advanced" : { "description" : "{中级召唤气元素}\n\n召唤气元素参战。本场战斗中仍可召唤其他种类的元素。" },
+			"expert" : { "description" : "{高级召唤气元素}\n\n召唤气元素参战。本场战斗中仍可召唤其他种类的元素。" },
 			"base":{
 				"range" : "X",
 				"battleEffects":{
