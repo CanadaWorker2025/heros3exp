@@ -192,6 +192,7 @@
 	},
 	"fireball" : {
 		"index" : 21,
+		"power" : 15,
 		"targetType": "LOCATION",
 
 		"animation":{
@@ -220,6 +221,7 @@
 	},
 	"inferno" : {
 		"index" : 22,
+		"power" : 20,
 		"targetType": "LOCATION",
 
 		"animation":{

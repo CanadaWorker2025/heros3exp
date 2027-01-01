@@ -1,5 +1,11 @@
 # LSF Update Log
 
+## 蛊惑人心：提高可控制的部队生命上限（2027-01-01）
+
+- `Hero3Expasion1.83/config/spells/timed.json` 的 `core:hypnotize`：每点力量提供的控制额度从25提高到50。未学／初级／中级／专家风系的固定加值由10／10／20／50调整为10／50／100／200。
+- 以力量20、专家风系为例，不计额外加成时，能控制的整队当前总生命上限从550提高到1200。耗魔、持续时间和目标限制不变。
+- 已静态核对配置与引擎判定，未做游戏内实测。
+
 ## 寻路术：降低中级与专家移动费用下限（2026-12-30）
 
 - 用户修改 `Hero3Expasion1.83/Mods/hota/Mods/gameBalance/content/config/hotaGameBalance/skillHotA.json`：中级 `BASE_TILE_MOVEMENT_COST` 从-20改为-30，专家从-35改为-45；初级-15不变，地形费用减免25／50／75不变。

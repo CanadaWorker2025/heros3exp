@@ -1263,6 +1263,7 @@
 	},
 	"hypnotize" : {
 		"index" : 60,
+		"power": 50,
 		"targetType" : "CREATURE",
 
 		"animation":{
@@ -1290,6 +1291,7 @@
 				}
 			},
 			"basic":{
+				"power": 50,
 				"effects" : {
 					"hypnotized" : {
 						"val" : 1
@@ -1297,6 +1299,7 @@
 				}
 			},
 			"advanced":{
+				"power": 100,
 				"effects" : {
 					"hypnotized" : {
 						"val" : 2
@@ -1304,6 +1307,7 @@
 				}
 			},
 			"expert":{
+				"power": 200,
 				"effects" : {
 					"hypnotized" : {
 						"val" : 3
