@@ -380,14 +380,14 @@
 			"advanced":{
 				"battleEffects":{
 					"catapult":{
-						"targetsToAttack": 3
+						"targetsToAttack": 4
 					}
 				}
 			},
 			"expert":{
 				"battleEffects":{
 					"catapult":{
-						"targetsToAttack": 4
+						"targetsToAttack": 8
 					}
 				}
 			}

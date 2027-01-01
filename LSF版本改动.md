@@ -5841,6 +5841,21 @@
 - 在 `Hero3Expasion1.83/config/spells/offensive.json` 中新增 `deathRipple.power = 15`（索引24）和 `destroyUndead.power = 15`（索引25），覆盖原版力量系数。
 - 各档固定伤害和耗魔沿用原版 `SPTRAITS.TXT`，范围和目标限制不变。已静态核对配置与原版数据，未实机验证。
 
+### 地动山摇（`core:earthquake`）
+
+**改动概况**
+
+- 中级土系每次施法的攻城次数从3次提高到4次，专家从4次提高到8次。每次随机选择城防目标，同一处可能被多次命中。
+
+| 土系熟练度 | 原攻击次数 | 当前攻击次数 | 配置层级 |
+| --- | ---: | ---: | --- |
+| 未学／初级 | 2 | 2 | `base` |
+| 中级 | 3 | 4 | `advanced` |
+| 专家 | 4 | 8 | `expert` |
+
+- 在 [other.json](<Hero3Expasion1.83/config/spells/other.json>) 的 `earthquake.levels` 下，`battleEffects.catapult.targetsToAttack` 控制攻击次数。未学和初级继承 `base`。普通命中率仍为100%，暴击率仍为0%。
+- 原版 `SPTRAITS.TXT` 的中级和专家说明仍写着破坏3处和4处城墙，尚未同步。已静态核对配置与引擎逻辑，未实机验证。
+
 ### 流沙陷阱（`core:quicksand`）
 
 **改动概况**

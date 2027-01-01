@@ -1,5 +1,10 @@
 # LSF Update Log
 
+## 地动山摇：增加中级和专家的攻城次数（2027-01-01）
+
+- 在 `Hero3Expasion1.83/config/spells/other.json` 中调整地动山摇（`core:earthquake`）的 `targetsToAttack`。未学和初级土系保持2次，中级从3次提高到4次，专家从4次提高到8次。
+- 同一处城防可能被重复命中。原版中级和专家说明仍写着3处和4处，尚未同步。已静态核对配置与引擎逻辑，未实机验证。
+
 ## 流沙陷阱：增加每次施法的陷阱数量（2027-01-01）
 
 - 在 `Hero3Expasion1.83/config/spells/other.json` 中提高流沙陷阱（`core:quicksand`）的 `patchCount`。未学或初级土系从4个提高到10个，中级从6个提高到20个，专家从8个提高到40个。
