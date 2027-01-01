@@ -278,6 +278,7 @@
 	},
 	"deathRipple" : {
 		"index" : 24,
+		"power" : 15,
 		"targetType" : "CREATURE",
 
 		"animation":{
@@ -308,6 +309,7 @@
 	},
 	"destroyUndead" : {
 		"index" : 25,
+		"power" : 15,
 		"targetType" : "CREATURE",
 
 		"animation":{

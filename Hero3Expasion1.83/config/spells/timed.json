@@ -81,6 +81,9 @@
 						"duration" : "N_TURNS"
 					}
 				}
+			},
+			"expert": {
+				"range": "X"
 			}
 		},
 		"flags" : {
