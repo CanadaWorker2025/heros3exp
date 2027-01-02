@@ -5827,18 +5827,41 @@
 - 专家火系由单队友军改为全体符合条件的友军。未学、初级和中级仍为单队友军，近战反伤比例和持续时间规则不变。
 - 在 `Hero3Expasion1.83/config/spells/timed.json` 中新增 `fireShield.levels.expert.range = "X"`，其余等级沿用 `base.range = "0"`。已静态核对，未实机验证。
 
+### 力量光环（`tidesofwar:mdtAuraOfPower`）
+
+**改动概况**
+
+- 初级至专家的魔法增伤翻倍。光环影响敌我双方，重复施放时各层按百分点相加。例如两层专家光环合计使全系魔法减伤降低80个百分点。
+
+| 火系熟练度 | 原增伤 | 当前增伤 | `val` |
+| --- | ---: | ---: | ---: |
+| 未学 | 5% | 5% | -5 |
+| 初级 | 5% | 10% | -10 |
+| 中级 | 10% | 20% | -20 |
+| 专家 | 20% | 40% | -40 |
+
+- tidesOfWar 模组在 [auraOfPower.json](<Hero3Expasion1.83/Mods/tidesOfWar/content/config/spells/auraOfPower/auraOfPower.json>) 的各档 `battleEffects.spellsDamage.bonus.spellDamage.val` 设置全系魔法减伤。已核对数值和三档说明，未实机验证。
+
+### 寒冰魔环（`core:frostRing`）
+
+**改动概况**
+
+- 力量系数从10提高到15。仍伤害目标格周围一圈的敌我部队，中心格不受影响。
+- 未学或初级水系的单队基础伤害为力量×15＋15，中级为力量×15＋30，专家为力量×15＋60。
+- 在 `Hero3Expasion1.83/config/spells/offensive.json` 中新增 `frostRing.power = 15`（索引20）。固定伤害和耗魔沿用原版 `SPTRAITS.TXT`。已静态核对，未实机验证。
+
 ### 死亡波纹（`core:deathRipple`）与亡灵杀手（`core:destroyUndead`）
 
 **改动概况**
 
-- 死亡波纹的力量系数从5提高到15，亡灵杀手从10提高到15。力量20时，每个目标的基础伤害分别增加200点和100点。
+- 死亡波纹的力量系数从5提高到15。亡灵杀手先从10提高到15，本次再提高到20。力量20时，亡灵杀手对每个目标的基础伤害比上一版增加100点。
 
 | 法术 | 对应魔法系别 | 未学／初级 | 中级 | 专家 |
 | --- | --- | --- | --- | --- |
 | 死亡波纹 | 土系 | 力量×15＋10 | 力量×15＋20 | 力量×15＋30 |
-| 亡灵杀手 | 气系 | 力量×15＋10 | 力量×15＋20 | 力量×15＋50 |
+| 亡灵杀手 | 气系 | 力量×20＋10 | 力量×20＋20 | 力量×20＋50 |
 
-- 在 `Hero3Expasion1.83/config/spells/offensive.json` 中新增 `deathRipple.power = 15`（索引24）和 `destroyUndead.power = 15`（索引25），覆盖原版力量系数。
+- `Hero3Expasion1.83/config/spells/offensive.json` 中的 `deathRipple.power = 15`（索引24）和 `destroyUndead.power = 20`（索引25）覆盖原版力量系数。
 - 各档固定伤害和耗魔沿用原版 `SPTRAITS.TXT`，范围和目标限制不变。已静态核对配置与原版数据，未实机验证。
 
 ### 惊恐万状（`newoldspells+:oh3Fear`）

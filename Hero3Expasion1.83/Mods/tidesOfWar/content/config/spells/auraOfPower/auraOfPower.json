@@ -71,22 +71,7 @@
 			},
 			"basic":
 			{ 
-				"description": "{初级力量光环}\r\n\r\n创造一个魔法结界，使所有生物受到魔法伤害+5%。可以多次使用叠加。",
-				"battleEffects" : {
-					"spellsDamage" :
-					{
-						"bonus":
-						{
-							"spellDamage" : {
-								"val" : -5
-							}
-						}
-					}
-				}
-			},
-			"advanced":
-			{	 
-				"description": "{中级力量光环}\r\n\r\n创造一个魔法结界，使所有生物受到魔法伤害+10%。可以多次使用叠加。",
+				"description": "{初级力量光环}\r\n\r\n创造一个魔法结界，使所有生物受到魔法伤害+10%。可以多次使用叠加。",
 				"battleEffects" : {
 					"spellsDamage" :
 					{
@@ -99,9 +84,9 @@
 					}
 				}
 			},
-			"expert":
+			"advanced":
 			{	 
-				"description": "{高级力量光环}\r\n\r\n创造一个魔法结界，使所有生物受到魔法伤害+20%。可以多次使用叠加。",
+				"description": "{中级力量光环}\r\n\r\n创造一个魔法结界，使所有生物受到魔法伤害+20%。可以多次使用叠加。",
 				"battleEffects" : {
 					"spellsDamage" :
 					{
@@ -109,6 +94,21 @@
 						{
 							"spellDamage" : {
 								"val" : -20
+							}
+						}
+					}
+				}
+			},
+			"expert":
+			{	 
+				"description": "{高级力量光环}\r\n\r\n创造一个魔法结界，使所有生物受到魔法伤害+40%。可以多次使用叠加。",
+				"battleEffects" : {
+					"spellsDamage" :
+					{
+						"bonus":
+						{
+							"spellDamage" : {
+								"val" : -40
 							}
 						}
 					}

@@ -1,5 +1,11 @@
 # LSF Update Log
 
+## 力量光环、寒冰魔环与亡灵杀手增强（2027-01-01）
+
+- 力量光环（`tidesofwar:mdtAuraOfPower`）未学火系时仍增伤5%，初级、中级、专家从5%／10%／20%提高到10%／20%／40%。保留敌我双方生效和重复施放相加的规则，同步三档说明。配置位于 `Hero3Expasion1.83/Mods/tidesOfWar/content/config/spells/auraOfPower/auraOfPower.json`。
+- 在 `Hero3Expasion1.83/config/spells/offensive.json` 中，寒冰魔环（`core:frostRing`）的力量系数从原版10提高到15，亡灵杀手（`core:destroyUndead`）从上一版15提高到20。两者各档固定伤害、范围和耗魔不变。
+- 已静态核对配置、说明和原版数据，未实机验证。
+
 ## 毁灭之光：补记中级和专家减防增强（2027-01-01）
 
 - 提交 `59dcf888` 中，`Hero3Expasion1.83/config/spells/timed.json` 的 `core:disruptingRay` 中级每次减防从4点提高到6点，专家从5点提高到12点。未学和初级仍为3点。专家仍作用于全体有效敌军，其他档位为单体，本场战斗内可叠加。
