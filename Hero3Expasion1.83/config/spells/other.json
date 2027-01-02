@@ -118,8 +118,8 @@
 			"cast": "" // no casting sound, only obstacle placement sound
 		},
 		"levels" : {
-			"none" : { "description" : "{埋设地雷}\n\n在可用位置随机埋设最多20枚地雷。施法方和本土生物能看见地雷。踩中后地雷消失。\n每枚基础伤害：力量×100＋25。" },
-			"basic" : { "description" : "{初级埋设地雷}\n\n在可用位置随机埋设最多20枚地雷。施法方和本土生物能看见地雷。踩中后地雷消失。\n每枚基础伤害：力量×100＋25。" },
+			"none" : { "description" : "{埋设地雷}\n\n在可用位置随机埋设最多20枚地雷。敌方有战场本土生物时无法施放。施法方可见地雷。踩中后地雷消失。\n每枚基础伤害：力量×100＋25。" },
+			"basic" : { "description" : "{初级埋设地雷}\n\n在可用位置随机埋设最多20枚地雷。敌方有战场本土生物时无法施放。施法方可见地雷。踩中后地雷消失。\n每枚基础伤害：力量×100＋25。" },
 			"base":{
 				"range" : "X",
 				"battleEffects" : {
@@ -146,7 +146,7 @@
 				}
 			},
 			"advanced":{
-				"description" : "{中级埋设地雷}\n\n在可用位置随机埋设最多40枚地雷。施法方和本土生物能看见地雷。踩中后地雷消失。\n每枚基础伤害：力量×100＋50。",
+				"description" : "{中级埋设地雷}\n\n在可用位置随机埋设最多40枚地雷。敌方有战场本土生物时无法施放。施法方可见地雷。踩中后地雷消失。\n每枚基础伤害：力量×100＋50。",
 				"battleEffects":{
 					"obstacle":{
 						"patchCount" : 40
@@ -154,7 +154,7 @@
 				}
 			},
 			"expert":{
-				"description" : "{高级埋设地雷}\n\n在可用位置随机埋设最多80枚地雷。施法方和本土生物能看见地雷。踩中后地雷消失。\n每枚基础伤害：力量×100＋100。",
+				"description" : "{高级埋设地雷}\n\n在可用位置随机埋设最多80枚地雷。敌方有战场本土生物时无法施放。施法方可见地雷。踩中后地雷消失。\n每枚基础伤害：力量×100＋100。",
 				"battleEffects":{
 					"obstacle":{
 						"patchCount" : 80
@@ -177,6 +177,8 @@
 			"cast": "FORCEFLD"
 		},
 		"levels" : {
+			"none" : { "description" : "{大力神盾}\n\n在指定位置形成长2格的力场，阻挡地面部队通行，持续2回合。" },
+			"basic" : { "description" : "{初级大力神盾}\n\n在指定位置形成长2格的力场，阻挡地面部队通行，持续2回合。" },
 			"base":{
 				"range" : "0",
 				"targetModifier":{
@@ -205,6 +207,7 @@
 				}
 			},
 			"advanced":{
+				"description" : "{中级大力神盾}\n\n在指定位置形成长3格的力场，阻挡地面部队通行，持续3回合。",
 				"battleEffects":{
 					"obstacle":{
 						"turnsRemaining" : 3,
@@ -222,6 +225,7 @@
 				}
 			},
 			"expert":{
+				"description" : "{高级大力神盾}\n\n在指定位置形成长3格的力场，阻挡地面部队通行，持续3回合。",
 				"battleEffects":{
 					"obstacle":{
 						"turnsRemaining" : 3,
@@ -371,6 +375,8 @@
 			"cast": "ERTHQUAK"
 		},
 		"levels" : {
+			"none" : { "description" : "{地动山摇}\n\n攻城时，对城防设施随机发动最多2次攻击。攻击次数不等于摧毁的城墙数。" },
+			"basic" : { "description" : "{初级地动山摇}\n\n攻城时，对城防设施随机发动最多2次攻击。攻击次数不等于摧毁的城墙数。" },
 			"base":{
 				"targetModifier":{"smart":true},
 				"battleEffects":{
@@ -384,6 +390,7 @@
 				"range" : "X"
 			},
 			"advanced":{
+				"description" : "{中级地动山摇}\n\n攻城时，对城防设施随机发动最多4次攻击。攻击次数不等于摧毁的城墙数。",
 				"battleEffects":{
 					"catapult":{
 						"targetsToAttack": 4
@@ -391,6 +398,7 @@
 				}
 			},
 			"expert":{
+				"description" : "{高级地动山摇}\n\n攻城时，对城防设施随机发动最多8次攻击。攻击次数不等于摧毁的城墙数。",
 				"battleEffects":{
 					"catapult":{
 						"targetsToAttack": 8
@@ -434,6 +442,7 @@
 				"targetModifier":{"smart":false}
 			},
  			"expert":{
+				"description" : "{高级驱魔大法}\n\n驱散双方所有部队身上可解除的魔法效果，并清除战场上由法术生成的障碍物。",
 				"targetModifier":{"smart":false},
 				"battleEffects":{
 					"dispel":{

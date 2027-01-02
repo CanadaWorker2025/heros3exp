@@ -1773,7 +1773,7 @@
 
 **原有效果概况（非新增魔法）**
 
-- 3回合内限制目标受到的单次伤害，上限参数为生命的40%。
+- 3回合内，单次近战或远程攻击的伤害上限为单个生物生命上限的40%（向下取整），不按整队剩余生命计算。
 - 不是持续减伤60%，也不是永久无敌；药剂本身属于原有内容。
 
 - 文件：[Hero3Expasion1.83/Mods/Courtyard/Content/config/courtyard/spells/invPotion.json](<Hero3Expasion1.83/Mods/Courtyard/Content/config/courtyard/spells/invPotion.json>)
@@ -1828,7 +1828,7 @@
    }
   },
   "none": {
-   "description": "{保护药水}\n\n选定部队三个回合内受到伤害不超过当前生命值的40%。",
+   "description": "{保护药水}\n\n保护一支己方部队3回合。每次受到近战或远程攻击时，伤害上限为单个生物生命上限的40%（向下取整），每次攻击单独计算。",
    "effects": {
     "increaseDamage": {
      "val": 40,
@@ -1840,7 +1840,7 @@
    }
   },
   "basic": {
-   "description": "{保护药水}\n\n选定部队三个回合内受到伤害不超过当前生命值的40%。",
+   "description": "{保护药水}\n\n保护一支己方部队3回合。每次受到近战或远程攻击时，伤害上限为单个生物生命上限的40%（向下取整），每次攻击单独计算。",
    "effects": {
     "increaseDamage": {
      "val": 40,
@@ -1852,7 +1852,7 @@
    }
   },
   "advanced": {
-   "description": "{保护药水}\n\n选定部队三个回合内受到伤害不超过当前生命值的40%。",
+   "description": "{保护药水}\n\n保护一支己方部队3回合。每次受到近战或远程攻击时，伤害上限为单个生物生命上限的40%（向下取整），每次攻击单独计算。",
    "effects": {
     "increaseDamage": {
      "val": 40,
@@ -1864,7 +1864,7 @@
    }
   },
   "expert": {
-   "description": "{保护药水}\n\n选定部队三个回合内受到伤害不超过当前生命值的40%。",
+   "description": "{保护药水}\n\n保护一支己方部队3回合。每次受到近战或远程攻击时，伤害上限为单个生物生命上限的40%（向下取整），每次攻击单独计算。",
    "effects": {
     "increaseDamage": {
      "val": 40,
@@ -5841,6 +5841,19 @@
 - 在 `Hero3Expasion1.83/config/spells/offensive.json` 中新增 `deathRipple.power = 15`（索引24）和 `destroyUndead.power = 15`（索引25），覆盖原版力量系数。
 - 各档固定伤害和耗魔沿用原版 `SPTRAITS.TXT`，范围和目标限制不变。已静态核对配置与原版数据，未实机验证。
 
+### 惊恐万状（`newoldspells+:oh3Fear`）
+
+中级和专家现在使目标造成的近战、远程攻击伤害降低50%，固定持续3回合。此前未指定数值，继承等级值1，持续时间随施法者变化。未学和初级仍只减速。
+
+| 熟练度 | 基础耗魔 | 基础速度修正 | 攻击伤害修正 |
+| --- | ---: | --- | --- |
+| 未学、初级 | 30 | −100%，3回合 | 无 |
+| 中级 | 25 | −100%，3回合 | −50%，3回合 |
+| 专家 | 20 | −100%，3回合 | −50%，3回合 |
+
+- 作用于一支符合条件的敌军，不减少目标受到的伤害或其法术伤害。基础速度修正不等于清除所有额外速度加成。
+- 文件：`Hero3Expasion1.83/Mods/NewOldSpells+/Content/config/NewOldSpells/Fear.json`，中级、专家 `effects.generalAttackReduction` 使用 `val: 50`、`duration: N_TURNS`、`turns: 3`。已静态核对，未实机验证。
+
 ### 地动山摇（`core:earthquake`）
 
 **改动概况**
@@ -5854,7 +5867,7 @@
 | 专家 | 4 | 8 | `expert` |
 
 - 在 [other.json](<Hero3Expasion1.83/config/spells/other.json>) 的 `earthquake.levels` 下，`battleEffects.catapult.targetsToAttack` 控制攻击次数。未学和初级继承 `base`。普通命中率仍为100%，暴击率仍为0%。
-- 原版 `SPTRAITS.TXT` 的中级和专家说明仍写着破坏3处和4处城墙，尚未同步。已静态核对配置与引擎逻辑，未实机验证。
+- 已在 JSON 中覆盖原版说明，按最多攻击次数显示，不承诺摧毁同等数量的城墙。已静态核对配置与引擎逻辑，未实机验证。
 
 ### 吸血鬼之触（`tidesofwar:mdtVampirism`）
 

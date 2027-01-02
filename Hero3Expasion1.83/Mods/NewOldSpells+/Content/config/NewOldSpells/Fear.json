@@ -64,7 +64,7 @@
 			},
 			"none":
 			{
-				"description": "{惊恐万状}\n\n使敌人在战场上无法移动。持续3个回合。\n",
+				"description": "{惊恐万状}\n\n使一支敌军的基础速度降低100%，持续3回合。",
 	 
 				"cost": 30,
 				"effects":
@@ -81,7 +81,7 @@
 			},
 			"basic":
 			{
-				"description": "{初级惊恐万状}\n\n使敌人在战场上无法移动。持续3个回合。\n",
+				"description": "{初级惊恐万状}\n\n使一支敌军的基础速度降低100%，持续3回合。",
 	 
 				"cost": 30,
 	 
@@ -99,7 +99,7 @@
 			},
 			"advanced":
 			{
-				"description": "{中级惊恐万状}\n\n使敌人无法移动，且伤害减半。持续3个回合。\n",
+				"description": "{中级惊恐万状}\n\n使一支敌军的基础速度降低100%，持续3回合。同时使该部队造成的近战和远程攻击伤害降低50%，持续3回合。",
 	 
 				"cost": 25,
 	 
@@ -108,7 +108,9 @@
 					"generalAttackReduction" : 
 					{
 						"type" : "GENERAL_ATTACK_REDUCTION",
-						"duration" : "N_TURNS"
+						"duration" : "N_TURNS",
+						"val" : 50,
+						"turns" : 3
 					},
 					"reduceSpeed":
 					{
@@ -122,7 +124,7 @@
 			},
 			"expert":
 			{
-				"description": "{高级惊恐万状}\n\n使敌人无法移动，且伤害减半。持续3个回合。\n",
+				"description": "{高级惊恐万状}\n\n使一支敌军的基础速度降低100%，持续3回合。同时使该部队造成的近战和远程攻击伤害降低50%，持续3回合。",
 	 
 				"cost": 20,
 	 
@@ -131,7 +133,9 @@
 					"generalAttackReduction" : 
 					{
 						"type" : "GENERAL_ATTACK_REDUCTION",
-						"duration" : "N_TURNS"
+						"duration" : "N_TURNS",
+						"val" : 50,
+						"turns" : 3
 					},
 					"reduceSpeed":
 					{

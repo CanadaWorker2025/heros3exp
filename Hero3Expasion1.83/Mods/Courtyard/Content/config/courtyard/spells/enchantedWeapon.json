@@ -65,7 +65,7 @@
 			},
 			"none":
 			{
-				"description": "{附魔武器}\n\n己方部队的杀伤力提高15%。",
+				"description": "{附魔武器}\n\n使一支己方部队的基础杀伤力下限和上限均提高15%。",
 	 
 	 
 				"effects":
@@ -83,7 +83,7 @@
 			"basic":
 			{
 				"cost": 9,
-				"description": "{初级附魔武器}\n\n己方部队的杀伤力提高20%。",
+				"description": "{初级附魔武器}\n\n使一支己方部队的基础杀伤力下限和上限均提高20%。",
 				"effects":
 				{
 					"increaseDamage" : {
@@ -98,7 +98,7 @@
 			},
 			"advanced":
 			{
-				"description": "{中级附魔武器}\n\n己方部队的杀伤力提高30%。",
+				"description": "{中级附魔武器}\n\n使一支己方部队的基础杀伤力下限和上限均提高30%。",
 
 				"effects":
 				{
@@ -114,7 +114,7 @@
 			},
 			"expert":
 			{
-				"description": "{高级附魔武器}\n\n己方部队的杀伤力提高30%。",
+				"description": "{高级附魔武器}\n\n使所有符合条件的己方部队的基础杀伤力下限和上限均提高30%。",
 				"range": "X",
 				"effects":
 				{

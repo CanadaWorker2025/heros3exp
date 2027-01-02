@@ -699,7 +699,7 @@
 
 		"animation":{
 			"affect":[{"defName" : "C07SPA1", "transparency" : 0.5}],
-			"projectile":[{"defName":"C07SPA0"}]//???
+			"projectile":[{"defName":"C07SPA0"}]
 		},
 		"sounds": {
 			"cast": "DISRUPTR"
@@ -724,7 +724,7 @@
 				"description" : "{中级毁灭之光}\n\n降低一支敌军的防御力。本场战斗内可重复施放，效果叠加。",
 				"cumulativeEffects" : {
 					"primarySkill" : {
-						"val" : -4
+						"val" : -6
 					}
 				}
 			},
@@ -733,7 +733,7 @@
 				"range" : "X",
 				"cumulativeEffects" : {
 					"primarySkill" : {
-						"val" : -5
+						"val" : -12
 					}
 				}
 			}

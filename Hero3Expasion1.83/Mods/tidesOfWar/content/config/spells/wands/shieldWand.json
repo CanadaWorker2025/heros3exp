@@ -39,7 +39,7 @@
 		{
 			"base":
 			{	 
-				"description": "{护体神盾魔杖}\r\n\r\n降低己方选中部队受到的近战攻击伤害。",	 
+				"description": "{护体神盾魔杖}\n\n为一支己方部队施加近战防护，使其基础近战减伤值提高15%。",
 				"cost": 0,
 				"power": 10,
 				"range": "0",
@@ -68,6 +68,7 @@
 			{},
 			"advanced":
 			{
+				"description" : "{护体神盾魔杖}\n\n为一支己方部队施加近战防护，使其基础近战减伤值提高30%。",
 				"battleEffects" : {
 					"shieldEffect" :
 					{
@@ -82,6 +83,7 @@
 			},
 			"expert":
 			{
+				"description" : "{护体神盾魔杖}\n\n为所有符合条件的己方部队施加近战防护，使其基础近战减伤值提高30%。",
 				"range" : "X",
 				"battleEffects" : {
 					"shieldEffect" :

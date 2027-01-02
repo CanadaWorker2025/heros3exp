@@ -1,5 +1,10 @@
 # LSF Update Log
 
+## 惊恐万状：中级和专家降低攻击伤害50%，持续3回合（2027-01-01）
+
+- `Hero3Expasion1.83/Mods/NewOldSpells+/Content/config/NewOldSpells/Fear.json` 的 `newoldspells+:oh3Fear`：中级和专家的 `GENERAL_ATTACK_REDUCTION` 从继承等级值1、按施法持续时间计算，改为显式 `val: 50`、`turns: 3`。降低目标造成的近战和远程攻击伤害，不降低法术伤害。
+- 四档基础速度降低100%、持续3回合的效果不变。已静态核对加载后的配置，未实机验证。
+
 ## 吸血鬼之触：提高初级至专家的吸血比例（2027-01-01）
 
 - 吸血鬼之触（`tidesofwar:mdtVampirism`）初级土系从30%提高到40%，中级从40%提高到60%，专家从50%提高到80%。未学时仍为20%。同步更新三档法术说明。
