@@ -84,29 +84,9 @@
 			},
 			"basic":
 			{
-				"description": "{初级吸血鬼之触}\r\n\r\n己方选定部队获得吸血能力，吸取的生命值为攻击伤害的30%。",
+				"description": "{初级吸血鬼之触}\r\n\r\n己方选定部队获得吸血能力，吸取的生命值为攻击伤害的40%。",
 	 
 				"cost": 18,			
-				"battleEffects" : {
-					"vampirismEffect" :
-					{
-						"type": "core:timed",
-						"cumulative": false,
-						"bonus":
-						{
-							"lifeDrain":
-							{
-								"val" : 30
-							}
-						}
-					}
-				}
-			},
-			"advanced":
-			{
-				"description": "{中级吸血鬼之触}\r\n\r\n己方选定部队获得吸血能力，吸取的生命值为攻击伤害的40%。",
-	 
-				"cost": 18,		
 				"battleEffects" : {
 					"vampirismEffect" :
 					{
@@ -122,9 +102,9 @@
 					}
 				}
 			},
-			"expert":
+			"advanced":
 			{
-				"description": "{高级吸血鬼之触}\r\n\r\n己方选定部队获得吸血能力，吸取的生命值为攻击伤害的50%。",
+				"description": "{中级吸血鬼之触}\r\n\r\n己方选定部队获得吸血能力，吸取的生命值为攻击伤害的60%。",
 	 
 				"cost": 18,		
 				"battleEffects" : {
@@ -136,7 +116,27 @@
 						{
 							"lifeDrain":
 							{
-								"val" : 50
+								"val" : 60
+							}
+						}
+					}
+				}
+			},
+			"expert":
+			{
+				"description": "{高级吸血鬼之触}\r\n\r\n己方选定部队获得吸血能力，吸取的生命值为攻击伤害的80%。",
+	 
+				"cost": 18,		
+				"battleEffects" : {
+					"vampirismEffect" :
+					{
+						"type": "core:timed",
+						"cumulative": false,
+						"bonus":
+						{
+							"lifeDrain":
+							{
+								"val" : 80
 							}
 						}
 					}

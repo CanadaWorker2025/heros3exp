@@ -5856,6 +5856,21 @@
 - 在 [other.json](<Hero3Expasion1.83/config/spells/other.json>) 的 `earthquake.levels` 下，`battleEffects.catapult.targetsToAttack` 控制攻击次数。未学和初级继承 `base`。普通命中率仍为100%，暴击率仍为0%。
 - 原版 `SPTRAITS.TXT` 的中级和专家说明仍写着破坏3处和4处城墙，尚未同步。已静态核对配置与引擎逻辑，未实机验证。
 
+### 吸血鬼之触（`tidesofwar:mdtVampirism`）
+
+**改动概况**
+
+- 提高初级、中级和专家土系的吸血比例，并同步三档法术说明。受术部队攻击有生命的敌军时，按造成的伤害恢复生命。仍作用于单队友军，耗魔、持续时间和目标限制不变。
+
+| 土系熟练度 | 原吸血比例 | 当前吸血比例 | 耗魔 |
+| --- | ---: | ---: | ---: |
+| 未学 | 20% | 20% | 20 |
+| 初级 | 30% | 40% | 18 |
+| 中级 | 40% | 60% | 18 |
+| 专家 | 50% | 80% | 18 |
+
+- 由 tidesOfWar 模组注册。在 [vampirism.json](<Hero3Expasion1.83/Mods/tidesOfWar/content/config/spells/vampirism/vampirism.json>) 的 `mdtVampirism.levels` 下，各档通过 `battleEffects.vampirismEffect.bonus.lifeDrain.val` 设置基础吸血百分比。未学时继承 `base`。已静态核对配置、说明和引擎计算，未实机验证。
+
 ### 大力神盾（`core:forceField`）
 
 **改动概况**
@@ -7750,20 +7765,20 @@
 **改动概况**
 
 - 禁足持续时间由初级／中级／专家1／2／3回合，延长为3／6／12回合。
-- 法术原有作用保留，但说明里的旧回合数尚未同步。
+- 未学土系时仍持续1回合，不受英雄力量影响。
 
-**最终效果与范围**：禁足：实际持续3／6／12回合，描述仍写1／2／3回合，需要同步；不同熟练度以快照为准。
+**最终效果与范围**：双方都有英雄参战时，双方英雄均无法逃跑或投降。
 
 | 熟练度 | 消耗 | power | 范围 | 效果 | 当前描述 |
 |---|---|---|---|---|---|
-| 普通 | 13 | 10 | `X` | {"effects":{"noFleeing":{"type":"BATTLE_NO_FLEEING","duration":"N_TURNS","turns":1,"propagator":"BATTLE_WIDE"}},"battleEffects":{}} | {禁足}<br><br>使英雄1回合内无法离开战场（逃跑或投降）。<br><br>若敌方有单位在禁足期间被击杀，魔法将失效。 |
-| 初级 | 12 | 10 | `X` | {"effects":{"noFleeing":{"type":"BATTLE_NO_FLEEING","duration":"N_TURNS","turns":3,"propagator":"BATTLE_WIDE"}},"battleEffects":{}} | {初级禁足}<br><br>使英雄1回合内无法离开战场（逃跑或投降）。<br><br>若敌方有单位在禁足期间被击杀，魔法将失效。 |
-| 中级 | 10 | 10 | `X` | {"effects":{"noFleeing":{"type":"BATTLE_NO_FLEEING","duration":"N_TURNS","turns":6,"propagator":"BATTLE_WIDE"}},"battleEffects":{}} | {中级禁足}<br><br>使英雄2回合内无法离开战场（逃跑或投降）。<br><br>若敌方有单位在禁足期间被击杀，魔法将失效。 |
-| 专家 | 10 | 10 | `X` | {"effects":{"noFleeing":{"type":"BATTLE_NO_FLEEING","duration":"N_TURNS","turns":12,"propagator":"BATTLE_WIDE"}},"battleEffects":{}} | {高级禁足}<br><br>使英雄3回合内无法离开战场（逃跑或投降）。<br><br>若敌方有单位在禁足期间被击杀，魔法将失效。 |
+| 普通 | 13 | 10 | `X` | {"effects":{"noFleeing":{"type":"BATTLE_NO_FLEEING","duration":"N_TURNS","turns":1,"propagator":"BATTLE_WIDE"}},"battleEffects":{}} | {禁足}<br><br>双方都有英雄参战时，双方英雄均无法逃跑或投降。持续1回合，不受英雄力量影响。 |
+| 初级 | 12 | 10 | `X` | {"effects":{"noFleeing":{"type":"BATTLE_NO_FLEEING","duration":"N_TURNS","turns":3,"propagator":"BATTLE_WIDE"}},"battleEffects":{}} | {初级禁足}<br><br>双方都有英雄参战时，双方英雄均无法逃跑或投降。持续3回合，不受英雄力量影响。 |
+| 中级 | 10 | 10 | `X` | {"effects":{"noFleeing":{"type":"BATTLE_NO_FLEEING","duration":"N_TURNS","turns":6,"propagator":"BATTLE_WIDE"}},"battleEffects":{}} | {中级禁足}<br><br>双方都有英雄参战时，双方英雄均无法逃跑或投降。持续6回合，不受英雄力量影响。 |
+| 专家 | 10 | 10 | `X` | {"effects":{"noFleeing":{"type":"BATTLE_NO_FLEEING","duration":"N_TURNS","turns":12,"propagator":"BATTLE_WIDE"}},"battleEffects":{}} | {高级禁足}<br><br>双方都有英雄参战时，双方英雄均无法逃跑或投降。持续12回合，不受英雄力量影响。 |
 
 **目标条件**：`{}`。
 
-**描述检查**：未同步：效果持续3／6／12回合，描述1／2／3回合。
+**描述检查**：已核对未学／初级／中级／专家分别为1／3／6／12回合。
 
 **文件与覆盖顺序**：
 
@@ -7843,7 +7858,7 @@
    }
   },
   "none": {
-   "description": "{禁足}\n\n使英雄1回合内无法离开战场（逃跑或投降）。\n\n若敌方有单位在禁足期间被击杀，魔法将失效。",
+   "description": "{禁足}\n\n双方都有英雄参战时，双方英雄均无法逃跑或投降。持续1回合，不受英雄力量影响。",
    "effects": {
     "noFleeing": {
      "type": "BATTLE_NO_FLEEING",
@@ -7854,7 +7869,7 @@
    }
   },
   "basic": {
-   "description": "{初级禁足}\n\n使英雄1回合内无法离开战场（逃跑或投降）。\n\n若敌方有单位在禁足期间被击杀，魔法将失效。",
+   "description": "{初级禁足}\n\n双方都有英雄参战时，双方英雄均无法逃跑或投降。持续3回合，不受英雄力量影响。",
    "cost": 12,
    "effects": {
     "noFleeing": {
@@ -7866,7 +7881,7 @@
    }
   },
   "advanced": {
-   "description": "{中级禁足}\n\n使英雄2回合内无法离开战场（逃跑或投降）。\n\n若敌方有单位在禁足期间被击杀，魔法将失效。",
+   "description": "{中级禁足}\n\n双方都有英雄参战时，双方英雄均无法逃跑或投降。持续6回合，不受英雄力量影响。",
    "cost": 10,
    "effects": {
     "noFleeing": {
@@ -7878,7 +7893,7 @@
    }
   },
   "expert": {
-   "description": "{高级禁足}\n\n使英雄3回合内无法离开战场（逃跑或投降）。\n\n若敌方有单位在禁足期间被击杀，魔法将失效。",
+   "description": "{高级禁足}\n\n双方都有英雄参战时，双方英雄均无法逃跑或投降。持续12回合，不受英雄力量影响。",
    "cost": 10,
    "effects": {
     "noFleeing": {
@@ -11758,7 +11773,7 @@ Actions `42463657558`已构建并部署；历史记录称64个EXE／DLL哈希及
 | 法术 `core:sacrifice` | 未同步：仍继承原版牺牲复活说明，实际改为百分比伤害；亡灵限制也仍存在。 |
 | 法术 `core:slayer` | 范围已修为X；专家群体范围未在原版说明完整体现。 |
 | 法术 `core:sorrow` | 未同步：继承描述与-2／-4／-8的新数值不一致。 |
-| 法术 `courtyard:quagmire` | 未同步：效果持续3／6／12回合，描述1／2／3回合。 |
+| 法术 `courtyard:quagmire` | 已核对未学／初级／中级／专家分别为1／3／6／12回合。 |
 | 法术 `fairy:summonBoneHook` | 需复核：描述允许死灵，但仍排除NON_LIVING；对同时带此标记的死灵目标不可用。 |
 | 法术 `newoldspells+:regeneration` | 2026-12-06已统一为新版battleEffects，补齐即时复活与持续再生说明；仍需实机验证每轮首次行动前触发、只恢复最上面一个生物且不逐回合复活。 |
 | 法术 `preserve:choir` | 各熟练度已同步为士气+1、幸运+1、减耗5。 |

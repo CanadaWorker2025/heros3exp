@@ -1,5 +1,10 @@
 # LSF Update Log
 
+## 吸血鬼之触：提高初级至专家的吸血比例（2027-01-01）
+
+- 吸血鬼之触（`tidesofwar:mdtVampirism`）初级土系从30%提高到40%，中级从40%提高到60%，专家从50%提高到80%。未学时仍为20%。同步更新三档法术说明。
+- 在 `Hero3Expasion1.83/Mods/tidesOfWar/content/config/spells/vampirism/vampirism.json` 中调整 `LIFE_DRAIN` 的数值，保留单队施法、耗魔、持续时间和目标限制。已静态核对配置、说明和引擎计算，未实机验证。
+
 ## 大力神盾：延长中级和专家屏障持续时间（2027-01-01）
 
 - 在 `Hero3Expasion1.83/config/spells/other.json` 中，将大力神盾（`core:forceField`）中级和专家土系的 `turnsRemaining` 从继承的2回合改为3回合。未学和初级仍持续2回合。
@@ -1595,6 +1600,7 @@
 ### 历史待验证事项
 
 - `禁足 / quagmire` 当前实际持续回合数为 `3 / 6 / 12`，但描述文本仍写作 `1 / 2 / 3 回合`。
+  2027-01-01 复核：四档说明已按1／3／6／12回合更正，删除未经证实的击杀解除说法。仅修订文字，机制不变。
 - `hotaGameBalance/skills.json` 文件存在 `core:logistics = 20 / 40 / 80`，但未确认进入 `gameBalance/mod.json` 加载链。
 - `antiMagic.expert.range: "x"` 如果引擎严格要求大写 `X`，则这里可能无效。
 - `magicMirror` 当前把 `expert` 写在了 `levels.base` 内部，而不是同级 level block，是较可能的法术配置问题来源。
