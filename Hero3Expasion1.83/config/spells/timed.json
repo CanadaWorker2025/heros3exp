@@ -10,6 +10,7 @@
 			"cast": "SHIELD"
 		},
 		"levels" : {
+			"advanced" : { "description" : "{中级护体神盾}\n\n降低一支己方部队受到的近战伤害。" },
 			"base":{
 				"range" : "0",
 				"targetModifier":{"smart":true},
@@ -23,6 +24,7 @@
 				}
 			},
 			"expert":{
+				"description" : "{高级护体神盾}\n\n降低所有符合条件的己方部队受到的近战伤害。",
 				"range" : "X"
 			}
 		},
@@ -41,6 +43,7 @@
 			"cast": "AIRSHELD"
 		},
 		"levels" : {
+			"advanced" : { "description" : "{中级大气神盾}\n\n降低一支己方部队受到的远程攻击伤害。" },
 			"base":{
 				"range" : "0",
 				"targetModifier":{"smart":true},
@@ -54,6 +57,7 @@
 				}
 			},
 			"expert":{
+				"description" : "{高级大气神盾}\n\n降低所有符合条件的己方部队受到的远程攻击伤害。",
 				"range" : "X"
 			}
 		},
@@ -118,6 +122,7 @@
 				}
 			},
 			"advanced" : {
+				"description" : "{中级御气奇术}\n\n降低一支己方部队受到的气系魔法伤害。",
 				"effects" : {
 					"spellDamageReduction" : {
 						"val" : 50
@@ -125,6 +130,7 @@
 				}
 			},
 			"expert":{
+				"description" : "{高级御气奇术}\n\n降低所有符合条件的己方部队受到的气系魔法伤害。",
 				"effects" : {
 					"spellDamageReduction" : {
 						"val" : 90
@@ -161,6 +167,7 @@
 				}
 			},
 			"advanced" : {
+				"description" : "{中级御火奇术}\n\n降低一支己方部队受到的火系魔法伤害。",
 				"effects" : {
 					"spellDamageReduction" : {
 						"val" : 50
@@ -168,6 +175,7 @@
 				}
 			},
 			"expert":{
+				"description" : "{高级御火奇术}\n\n降低所有符合条件的己方部队受到的火系魔法伤害。",
 				"effects" : {
 					"spellDamageReduction" : {
 						"val" : 90
@@ -204,6 +212,7 @@
 				}
 			},
 			"advanced" : {
+				"description" : "{中级御水奇术}\n\n降低一支己方部队受到的水系魔法伤害。",
 				"effects" : {
 					"spellDamageReduction" : {
 						"val" : 50
@@ -211,6 +220,7 @@
 				}
 			},
 			"expert":{
+				"description" : "{高级御水奇术}\n\n降低所有符合条件的己方部队受到的水系魔法伤害。",
 				"effects" : {
 					"spellDamageReduction" : {
 						"val" : 90
@@ -247,6 +257,7 @@
 				}
 			},
 			"advanced" : {
+				"description" : "{中级御土奇术}\n\n降低一支己方部队受到的土系魔法伤害。",
 				"effects" : {
 					"spellDamageReduction" : {
 						"val" : 50
@@ -254,6 +265,7 @@
 				}
 			},
 			"expert":{
+				"description" : "{高级御土奇术}\n\n降低所有符合条件的己方部队受到的土系魔法伤害。",
 				"effects" : {
 					"spellDamageReduction" : {
 						"val" : 90
@@ -705,8 +717,8 @@
 			"cast": "DISRUPTR"
 		},
 		"levels" : {
-			"none" : { "description" : "{毁灭之光}\n\n降低一支敌军的防御力。本场战斗内可重复施放，效果叠加。" },
-			"basic" : { "description" : "{初级毁灭之光}\n\n降低一支敌军的防御力。本场战斗内可重复施放，效果叠加。" },
+			"none" : { "description" : "{毁灭之光}\n\n降低一支敌军的防御力，持续至本场战斗结束。" },
+			"basic" : { "description" : "{初级毁灭之光}\n\n降低一支敌军的防御力，持续至本场战斗结束。" },
 			"base":{
 				"range" : "0",
 				"targetModifier":{"smart":true},
@@ -721,7 +733,7 @@
 				}
 			},
 			"advanced":{
-				"description" : "{中级毁灭之光}\n\n降低一支敌军的防御力。本场战斗内可重复施放，效果叠加。",
+				"description" : "{中级毁灭之光}\n\n降低一支敌军的防御力，持续至本场战斗结束。",
 				"cumulativeEffects" : {
 					"primarySkill" : {
 						"val" : -6
@@ -729,7 +741,7 @@
 				}
 			},
 			"expert":{
-				"description" : "{高级毁灭之光}\n\n降低所有符合条件的敌军的防御力。本场战斗内可重复施放，效果叠加。",
+				"description" : "{高级毁灭之光}\n\n降低所有符合条件的敌军的防御力，持续至本场战斗结束。",
 				"range" : "X",
 				"cumulativeEffects" : {
 					"primarySkill" : {
@@ -1264,6 +1276,8 @@
 			"cast": "CNTRSTRK"
 		},
 		"levels" : {
+			"none" : { "description" : "{反戈一击}\n\n增加一支己方部队每回合可反击的次数。" },
+			"basic" : { "description" : "{初级反戈一击}\n\n增加一支己方部队每回合可反击的次数。" },
 			"base":{
 				"range" : "0",
 				"targetModifier":{"smart":true},
@@ -1276,6 +1290,7 @@
 				}
 			},
 			"advanced":{
+				"description" : "{中级反戈一击}\n\n增加一支己方部队每回合可反击的次数。",
 				"effects" : {
 					"additionalRetaliation" : {
 						"val" : 2
@@ -1283,6 +1298,7 @@
 				}
 			},
 			"expert":{
+				"description" : "{高级反戈一击}\n\n增加所有符合条件的己方部队每回合可反击的次数。",
 				"range" : "X",
 				"effects" : {
 					"additionalRetaliation" : {

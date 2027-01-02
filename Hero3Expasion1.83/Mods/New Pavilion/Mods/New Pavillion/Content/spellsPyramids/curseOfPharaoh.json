@@ -49,7 +49,7 @@
 			{
 				"cost": 10,
 				"power": 20,
-			    "description": "{法老诅咒}\n\n降低敌对生物的攻击力和防御力15%，并且减少速度20%。持续3回合。",
+			    "description": "{法老诅咒}\n\n降低所有符合条件的敌军的攻击力、防御力和速度。",
 				
 				"range" : "X",
 				"targetModifier":{"smart":true},
@@ -83,7 +83,7 @@
 			{
 				"cost": 10,
 				"power": 20,
-			    "description": "{法老诅咒}\n\n降低敌对生物的攻击力和防御力15%，并且减少速度20%。持续3回合。",
+			    "description": "{法老诅咒}\n\n降低所有符合条件的敌军的攻击力、防御力和速度。",
 				
 				"range" : "X",
 				"targetModifier":{"smart":true},
@@ -117,7 +117,7 @@
 			{
 			    "cost": 10,
 				"power": 20,
-			    "description": "{法老诅咒}\n\n降低敌对生物的攻击力和防御力15%，并且减少速度30%。持续3回合。",
+			    "description": "{法老诅咒}\n\n降低所有符合条件的敌军的攻击力、防御力和速度。",
 				
 				"range" : "X",
 				"targetModifier":{"smart":true},
@@ -151,7 +151,7 @@
 			{
 			    "cost": 10,
 				"power": 20,
-			    "description": "{高级法老诅咒}\n\n降低敌对生物的攻击力和防御力20%，并且减少速度40%。持续3回合。",
+			    "description": "{高级法老诅咒}\n\n降低所有符合条件的敌军的攻击力、防御力和速度。",
 				
 				"range" : "X",
 				"targetModifier":{"smart":true},

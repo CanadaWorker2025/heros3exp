@@ -112,6 +112,7 @@
 	},
 	"landMine" : {
 		"index" : 11,
+		"power" : 100,
 		"targetType" : "NO_TARGET",
 
 		"sounds": {
@@ -472,6 +473,7 @@
 			"cast": "CURE"
 		},
 		"levels" : {
+			"advanced" : { "description" : "{中级疗伤}\n\n驱散一支己方部队身上可解除的负面魔法并恢复生命，不能复活阵亡生物。" },
 			"base":{
 				"targetModifier":{"smart":true},
 				"battleEffects":{
@@ -492,6 +494,7 @@
 				"range" : "0"
 			},
 			"expert":{
+				"description" : "{高级疗伤}\n\n驱散所有符合条件的己方部队身上可解除的负面魔法并恢复生命，不能复活阵亡生物。",
 				"range" : "X"
 			}
 		},
@@ -531,6 +534,7 @@
 				"targetModifier":{"smart":true}
 			},
 			"advanced":{
+				"description" : "{中级转世重生}\n\n恢复一支己方部队的生命，复活阵亡生物。",
 				"battleEffects":{
 					"heal":{
 						"healPower":"permanent"
@@ -538,6 +542,7 @@
 				}
 			},
 			"expert":{
+				"description" : "{高级转世重生}\n\n恢复一支己方部队的生命，复活阵亡生物。",
 				"battleEffects":{
 					"heal":{
 						"healPower":"permanent"

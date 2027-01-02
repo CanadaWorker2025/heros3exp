@@ -64,7 +64,7 @@
 			},
 			"none":
 			{
-				"description": "{再生药水}\n\n使单位获得每回合恢复5点生命值的能力。\n\n需要： 药剂车",
+				"description": "{再生药水}\n\n每回合行动前，为队中受伤的生物恢复生命，最多恢复至满血。不能复活阵亡生物。\n\n需要： 药剂车",
 	 
 	 
 				"effects":
@@ -83,7 +83,7 @@
 			},
 			"basic":
 			{
-				"description": "{浓缩再生药水}\n\n使单位获得每回合恢复15点生命值的能力。\n\n需要： 药剂车，初级急救术",
+				"description": "{浓缩再生药水}\n\n每回合行动前，为队中受伤的生物恢复生命，最多恢复至满血。不能复活阵亡生物。\n\n需要： 药剂车，初级急救术",
 				"effects":
 				{
 					"regeneration" : { "type" : "HP_REGENERATION", "val" : 15, "duration" : "N_TURNS", },
@@ -97,7 +97,7 @@
 			},
 			"advanced":
 			{
-				"description": "{蒸馏再生药水}\n\n使单位获得每回合恢复30点生命值的能力。\n\n需要： 药剂车，中级急救术",
+				"description": "{蒸馏再生药水}\n\n每回合行动前，为队中受伤的生物恢复生命，最多恢复至满血。不能复活阵亡生物。\n\n需要： 药剂车，中级急救术",
 				"effects":
 				{
 					"regeneration" : { "type" : "HP_REGENERATION", "val" : 30, "duration" : "N_TURNS",},
@@ -111,7 +111,7 @@
 			},
 			"expert":
 			{
-				"description": "{纯化再生药水}\n\n使单位获得每回合恢复全部生命值的能力。\n\n需要： 药剂车，高级急救术",
+				"description": "{纯化再生药水}\n\n每回合行动前，为队中受伤的生物恢复生命，最多恢复至满血。不能复活阵亡生物。\n\n需要： 药剂车，高级急救术",
 				"effects":
 				{
 					"regeneration" : {

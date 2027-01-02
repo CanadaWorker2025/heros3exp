@@ -1,5 +1,10 @@
 # LSF Update Log
 
+## 毁灭之光：补记中级和专家减防增强（2027-01-01）
+
+- 提交 `59dcf888` 中，`Hero3Expasion1.83/config/spells/timed.json` 的 `core:disruptingRay` 中级每次减防从4点提高到6点，专家从5点提高到12点。未学和初级仍为3点。专家仍作用于全体有效敌军，其他档位为单体，本场战斗内可叠加。
+- 四档说明保留目标范围和持续时间，每次叠加的减防数值由魔法书动态显示，未再次调整数值。仅静态核对，未实机验证。
+
 ## 惊恐万状：中级和专家降低攻击伤害50%，持续3回合（2027-01-01）
 
 - `Hero3Expasion1.83/Mods/NewOldSpells+/Content/config/NewOldSpells/Fear.json` 的 `newoldspells+:oh3Fear`：中级和专家的 `GENERAL_ATTACK_REDUCTION` 从继承等级值1、按施法持续时间计算，改为显式 `val: 50`、`turns: 3`。降低目标造成的近战和远程攻击伤害，不降低法术伤害。

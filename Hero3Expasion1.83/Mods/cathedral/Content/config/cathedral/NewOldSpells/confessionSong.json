@@ -104,7 +104,7 @@
 			{
 			    "cost": 16,
 				"power": 20,
-				"description": "{中级忏魂曲}\n\n降低对手的速度，攻击力和防御力，效果是初级的2倍。",
+				"description": "{中级忏魂曲}\n\n降低一支敌军的攻击力、防御力和速度。",
 				"range" : "0",
 				"targetModifier":{"smart":true},
 				"effects" : {

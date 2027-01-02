@@ -17,6 +17,8 @@
 			"cast": "MAGICBLT"
 		},
 		"levels" : {
+			"advanced" : { "description" : "{中级魔法神箭}\n\n向一支敌军发射魔法神箭。" },
+			"expert" : { "description" : "{高级魔法神箭}\n\n向一支敌军发射魔法神箭。" },
 			"base":{
 				"range" : "0",
 				"battleEffects" : {
@@ -50,6 +52,8 @@
 			"cast": "ICERAY"
 		},
 		"levels" : {
+			"advanced" : { "description" : "{中级霹雳寒冰}\n\n用寒冰打击一支敌军。" },
+			"expert" : { "description" : "{高级霹雳寒冰}\n\n用寒冰打击一支敌军。" },
 			"base":{
 				"range" : "0",
 				"battleEffects" : {
@@ -76,6 +80,8 @@
 			"cast": "LIGHTBLT"
 		},
 		"levels" : {
+			"advanced" : { "description" : "{中级霹雳闪电}\n\n召唤闪电打击一支敌军。" },
+			"expert" : { "description" : "{高级霹雳闪电}\n\n召唤闪电打击一支敌军。" },
 			"base":{
 				"range" : "0",
 				"battleEffects" : {
@@ -102,6 +108,8 @@
 			"cast": "DECAY"
 		},
 		"levels" : {
+			"advanced" : { "description" : "{中级雷鸣爆弹}\n\n引发爆炸，重创一支敌军。" },
+			"expert" : { "description" : "{高级雷鸣爆弹}\n\n引发爆炸，重创一支敌军。" },
 			"base":{
 				"range" : "0",
 				"battleEffects" : {
@@ -143,6 +151,7 @@
 				"targetModifier":{"smart":true}
 			},
 			"advanced" : {
+				"description" : "{中级连锁闪电}\n\n闪电击中目标后，最多再跳向附近的4支部队。每跳一次伤害减半，也可能击中友军。",
 				"battleEffects" : {
 					"directDamage" : {
 						"chainLength" : 5
@@ -150,6 +159,7 @@
 				}
 			},
 			"expert" : {
+				"description" : "{高级连锁闪电}\n\n闪电击中目标后，最多再跳向附近的4支部队。每跳一次伤害减半，也可能击中友军。",
 				"battleEffects" : {
 					"directDamage" : {
 						"chainLength" : 5
@@ -173,6 +183,8 @@
 			"cast": "FROSTING"
 		},
 		"levels" : {
+			"advanced" : { "description" : "{中级寒冰魔环}\n\n伤害目标格周围一圈的敌我部队，不伤及中心格。" },
+			"expert" : { "description" : "{高级寒冰魔环}\n\n伤害目标格周围一圈的敌我部队，不伤及中心格。" },
 			"base":{
 				"range" : "1",
 				"battleEffects" : {
@@ -368,6 +380,8 @@
 			"cast": "ARMGEDN"
 		},
 		"levels" : {
+			"advanced" : { "description" : "{中级末日审判}\n\n降下火雨，打击战场上双方所有符合条件的部队。" },
+			"expert" : { "description" : "{高级末日审判}\n\n降下火雨，打击战场上双方所有符合条件的部队。" },
 			"base":{
 				"range" : "X",
 				"battleEffects" : {
@@ -394,6 +408,10 @@
 			"cast": "LIGHTBLT"
 		},
 		"levels" : {
+			"none" : { "description" : "{泰坦之箭}\n\n以泰坦之箭打击一支敌军，不消耗魔法值。" },
+			"basic" : { "description" : "{泰坦之箭}\n\n以泰坦之箭打击一支敌军，不消耗魔法值。" },
+			"advanced" : { "description" : "{泰坦之箭}\n\n以泰坦之箭打击一支敌军，不消耗魔法值。" },
+			"expert" : { "description" : "{泰坦之箭}\n\n以泰坦之箭打击一支敌军，不消耗魔法值。" },
 			"base":{
 				"range" : "0",
 				"battleEffects" : {
