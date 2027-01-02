@@ -1,5 +1,15 @@
 # LSF Update Log
 
+## 埋设地雷与流沙陷阱：解除敌方本土生物施法限制（2027-01-01）
+
+- 在 `Hero3Expasion1.83/config/spells/other.json` 中，两项法术的 `levels.base.battleEffects.obstacle` 均设为 `hideNative = true`。各熟练度继承该设置，敌方有战场本土生物时仍可施放，本土生物无法自动看见陷阱。
+- 同步两项法术的四档说明。数量、地雷伤害和持续时间保持现有配置。已静态核对配置及引擎判定，未实机验证。
+
+## 迪奥弗斯特：提高每日木材和矿石产量（2027-01-01）
+
+- `courtyard:07teophrast` 的木材和矿石特长均将 `valPer20` 从3改为20，每日每种资源产量从向上取整（等级×3÷20）提高为英雄等级。
+- 配置位于 `Hero3Expasion1.83/Mods/Courtyard/Content/config/courtyard/heroes/Teophrast.json`。`heroTexts.json` 中的“[等级/7]”说明尚未同步。已静态核对配置和引擎公式，未实机验证。
+
 ## 力量光环、寒冰魔环与亡灵杀手增强（2027-01-01）
 
 - 力量光环（`tidesofwar:mdtAuraOfPower`）未学火系时仍增伤5%，初级、中级、专家从5%／10%／20%提高到10%／20%／40%。保留敌我双方生效和重复施放相加的规则，同步三档说明。配置位于 `Hero3Expasion1.83/Mods/tidesOfWar/content/config/spells/auraOfPower/auraOfPower.json`。
