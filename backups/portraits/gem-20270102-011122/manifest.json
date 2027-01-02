@@ -1,0 +1,15 @@
+{
+  "reason": "Replace Gem portraits with approved generated portrait",
+  "files": [
+    {
+      "path": "Hero3Expasion1.83\\Mods\\ensrick-portraits\\Mods\\ensrick-portraits-base_game\\content\\Data\\HPL027DR.png",
+      "backup": "HPL027DR.png",
+      "sha256": "03e0baf8ed12dc8659354596c72dd65b63f5953b47936a655e5eaa5da0e427c8"
+    },
+    {
+      "path": "Hero3Expasion1.83\\Mods\\ensrick-portraits\\Mods\\ensrick-portraits-base_game\\content\\Data\\HPS027DR.png",
+      "backup": "HPS027DR.png",
+      "sha256": "defe249b97affbc57ace7392b827e75aad71b2f50b9a09c269e856904f94006c"
+    }
+  ]
+}

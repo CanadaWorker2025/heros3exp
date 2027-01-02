@@ -1,5 +1,11 @@
 # LSF Update Log
 
+## 珍尼：替换大、小头像（2027-01-02）
+
+- 为德鲁伊珍尼（`core:gem`）替换用户确认的新头像，保留绿色兜帽、金发和额头宝石，面部参考 Gal Gadot。
+- 更新 ensrick-portraits 基础游戏子模组中的 `HPL027DR.png`（58×64）和 `HPS027DR.png`（48×32）。生成原图保存于 `output/portraits/gem/`，原件和备份清单位于 `backups/portraits/gem-20270102-011122/`。
+- 已核对图片尺寸并查看缩略图，未游戏内验证；需重启游戏加载资源。
+
 ## 埋设地雷与流沙陷阱：解除敌方本土生物施法限制（2027-01-01）
 
 - 在 `Hero3Expasion1.83/config/spells/other.json` 中，两项法术的 `levels.base.battleEffects.obstacle` 均设为 `hideNative = true`。各熟练度继承该设置，敌方有战场本土生物时仍可施放，本土生物无法自动看见陷阱。
