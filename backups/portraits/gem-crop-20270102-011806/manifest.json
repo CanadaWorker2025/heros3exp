@@ -1,0 +1,13 @@
+{
+  "reason": "User requested tighter portrait crop",
+  "files": [
+    {
+      "path": "Hero3Expasion1.83\\Mods\\ensrick-portraits\\Mods\\ensrick-portraits-base_game\\content\\Data\\HPL027DR.png",
+      "sha256": "7c00079672bdcdca58797251de3c8b88cb96c635ae3843e62e2755b2bd3f350e"
+    },
+    {
+      "path": "Hero3Expasion1.83\\Mods\\ensrick-portraits\\Mods\\ensrick-portraits-base_game\\content\\Data\\HPS027DR.png",
+      "sha256": "75b2d632ecb659c35634b969ffc11e6434cadbc3d3b7f8eb7cc06b771d1bd3af"
+    }
+  ]
+}

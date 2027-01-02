@@ -10088,6 +10088,8 @@
 
 ### 珍尼头像更新（2027-01-02）
 
+- 大头像按用户要求放大脸部，保留帽顶并去除肩部构图，参考图保存于 `output/portraits/gem/gem-face-crop.png`。小头像单独裁切为横向脸部特写，填满48×32区域，参考图为 `output/portraits/gem/gem-small-crop.png`。
+- 按用户后续提供的截图构图，使用同一高清原图重新裁切为更紧凑的脸部特写，再生成大、小头像。裁切参考保存于 `output/portraits/gem/gem-approved-crop.png`。
 - 为德鲁伊珍尼（`core:gem`，索引27）替换大、小头像，保留绿色兜帽、金色长发和额头宝石，面部参考 Gal Gadot。由用户确认生成预览后替换。
 - 实际资源位于 `Hero3Expasion1.83/Mods/ensrick-portraits/Mods/ensrick-portraits-base_game/content/Data/`，大头像 `HPL027DR.png` 为58×64，小头像 `HPS027DR.png` 为48×32。
 - 生成原图保存于 `output/portraits/gem/gem-gal-gadot-master.png`。原头像及哈希清单备份于 `backups/portraits/gem-20270102-011122/`。已核对输出尺寸并查看缩略图，未游戏内验证；重启游戏加载资源。

@@ -1,0 +1,13 @@
+{
+  "reason": "Enlarge face, retain hood top and remove shoulders",
+  "files": [
+    {
+      "path": "Hero3Expasion1.83\\Mods\\ensrick-portraits\\Mods\\ensrick-portraits-base_game\\content\\Data\\HPL027DR.png",
+      "sha256": "fcaa6aab6c1cfe2cd022325d0b49a66c9f58f777ce224efba37028be6d8db8ed"
+    },
+    {
+      "path": "Hero3Expasion1.83\\Mods\\ensrick-portraits\\Mods\\ensrick-portraits-base_game\\content\\Data\\HPS027DR.png",
+      "sha256": "54dd2e475d62c5c79a22c5505c42a1dc25cf0fa84ac39fa5c18b02d60623f49b"
+    }
+  ]
+}
